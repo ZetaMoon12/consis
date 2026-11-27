@@ -3,14 +3,20 @@
 
 // Red de líneas y nodos sobre blanco.
 .bg-network {
+  color: var(--c-navy);
   background-color: var(--c-white);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23cedae2'%3E%3Cpath d='M20 30L90 10L150 60L110 130L40 110ZM90 10L110 130M20 30L150 60M40 110L150 60'/%3E%3C/g%3E%3Cg fill='%2394a1ab'%3E%3Ccircle cx='20' cy='30' r='2.5'/%3E%3Ccircle cx='90' cy='10' r='2'/%3E%3Ccircle cx='150' cy='60' r='2.5'/%3E%3Ccircle cx='110' cy='130' r='2'/%3E%3Ccircle cx='40' cy='110' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 160px 160px;
-  background-repeat: repeat;
+  // Red de líneas y nodos que se desvanece hacia la izquierda + trama de puntos.
+  background-image:
+    linear-gradient(100deg, var(--c-white) 30%, rgb(255 255 255 / 55%) 70%, rgb(255 255 255 / 15%) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360'%3E%3Cg fill='none' stroke='%23c9d8ea' stroke-width='1.2'%3E%3Cpath d='M30 60L170 20L330 110L250 300L80 250ZM170 20L250 300M30 60L330 110M80 250L330 110M330 110L410 40M250 300L400 330M80 250L10 340'/%3E%3C/g%3E%3Cg fill='%23b5c9e0'%3E%3Ccircle cx='30' cy='60' r='4'/%3E%3Ccircle cx='170' cy='20' r='3'/%3E%3Ccircle cx='330' cy='110' r='5'/%3E%3Ccircle cx='250' cy='300' r='3.5'/%3E%3Ccircle cx='80' cy='250' r='4.5'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 1px 1px, rgb(181 201 224 / 55%) 1px, transparent 0);
+  background-size: 100% 100%, 420px 360px, 14px 14px;
+  background-repeat: no-repeat, repeat, repeat;
 }
 
 // Solo puntos (más sutil).
 .bg-dots {
+  color: var(--c-navy);
   background-color: var(--c-white);
   background-image: radial-gradient(circle at 1px 1px, var(--c-border) 1.2px, transparent 0);
   background-size: 24px 24px;

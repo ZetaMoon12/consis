@@ -51,6 +51,7 @@ final class Assets implements Service {
 
 		// El hash del nombre ya invalida la caché: versión null.
 		wp_enqueue_style( $handle, uri( 'dist/' . $file ), $deps, null );
+		wp_style_add_data( $handle, 'path', path( 'dist/' . $file ) );
 
 		return true;
 	}

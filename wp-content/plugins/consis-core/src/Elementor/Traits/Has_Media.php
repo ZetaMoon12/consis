@@ -271,6 +271,10 @@ trait Has_Media {
 				}
 				$priority = 'yes' === ( $settings[ "{$prefix}_priority" ] ?? '' );
 				$filter   = static function ( $attr ) use ( $priority ) {
+					if ( is_array( $attr ) ) {
+						// El medio nunca ocupa todo el ancho en escritorio.
+						$attr['sizes'] = '(max-width: 767px) 92vw, (max-width: 1024px) 70vw, 640px';
+					}
 					if ( $priority && is_array( $attr ) ) {
 						$attr['loading']       = 'eager';
 						$attr['fetchpriority'] = 'high';

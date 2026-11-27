@@ -1,0 +1,221 @@
+@use 'mixins' as *;
+
+.c-globe {
+  --globe-size: min(820px, 92vw);
+  --globe-visible: 62;
+  --globe-sphere: #1b3366;
+  --globe-rim: #9fb8dc;
+  --globe-pin: #9fd3ff;
+  --map-w: 230%;
+  --map-x: -14%;
+  --map-y: 4%;
+
+  text-align: center;
+
+  &__head {
+    max-width: 760px;
+    margin: 0 auto clamp(24px, 4vw, 48px);
+  }
+
+  &__title {
+    margin: 0 0 0.6em;
+    font-weight: 400;
+    color: inherit;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: inherit;
+    opacity: 0.92;
+  }
+
+  // Escenario: muestra solo la parte superior del globo (recortado abajo).
+  &__stage {
+    position: relative;
+    width: var(--globe-size);
+    height: calc(var(--globe-size) * var(--globe-visible) / 100);
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  &__sphere {
+    position: absolute;
+    top: 6%;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--globe-sphere) 80%, #4d7fd6) 0%, var(--globe-sphere) 55%, color-mix(in srgb, var(--globe-sphere) 70%, #000) 100%);
+    border: 6px solid var(--globe-rim);
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgb(77 127 214 / 45%), inset 0 0 50px rgb(0 0 0 / 45%);
+  }
+
+  // Mapa plano encuadrado dentro de la esfera.
+  &__media--image {
+    position: absolute;
+    top: var(--map-y);
+    left: var(--map-x);
+    width: var(--map-w);
+    max-width: none;
+
+    img { width: 100%; height: auto; }
+  }
+
+  &__media--lottie,
+  &__media--video {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 12%) 0%, transparent 45%), radial-gradient(circle at 50% 50%, transparent 55%, rgb(5 6 8 / 55%) 100%);
+    border-radius: 50%;
+  }
+
+  // ------------------------------------------------ Países
+  &__pins {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__pin {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transform: translate(-5px, -50%);
+  }
+
+  &__pin--left {
+    flex-direction: row-reverse;
+    transform: translate(calc(-100% + 5px), -50%);
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    background: var(--globe-pin);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--globe-pin) 60%, transparent);
+  }
+
+  &__pin.is-visible &__dot { animation: c-globe-ping 2.4s ease-out infinite; }
+
+  &__label {
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    color: var(--c-navy, #203669);
+    white-space: nowrap;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+    opacity: 0;
+    transform: translateY(4px) scale(0.9);
+    transition: opacity 320ms, transform 320ms var(--ease-out, ease);
+  }
+
+  &__dot { opacity: 0; transition: opacity 300ms; }
+  &__pin.is-visible &__dot { opacity: 1; }
+
+  &__pin.is-active { z-index: 1; }
+
+  &__pin.is-active &__label {
+    opacity: 1;
+    transform: none;
+  }
+
+  // Sin JS o con movimiento reducido las etiquetas se ven desde el inicio.
+  &:not(.is-ready) &__label { opacity: 1; transform: none; }
+  &:not(.is-ready) &__dot { opacity: 1; }
+
+  // ------------------------------------------------ Métricas
+  &__metrics {
+    position: absolute;
+    top: 9%;
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100%, 760px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform: translateX(-50%);
+  }
+
+  &__metric {
+    display: grid;
+    align-content: center;
+    gap: 4px;
+    min-height: 118px;
+    padding: 14px 10px;
+    color: var(--c-navy, #203669);
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--c-accent, #335dcb) 40%, #fff);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+  }
+
+  &__metric-number {
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__metric-label {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  &__cta {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
+
+    .c-btn { min-width: 240px; }
+  }
+
+  @include mobile {
+    --globe-size: 150vw;
+    --globe-visible: 70;
+
+    &__stage {
+      left: 50%;
+      width: var(--globe-size);
+      transform: translateX(-50%);
+    }
+
+    &__metrics {
+      top: 6%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(88vw, 360px);
+    }
+
+    &__metric { min-height: 88px; }
+
+    &__cta { top: 62%; }
+  }
+}
+
+@keyframes c-globe-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--globe-pin) 70%, transparent); }
+  70% { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@include reduced-motion {
+  .c-globe__pin.is-visible .c-globe__dot { animation: none; }
+}

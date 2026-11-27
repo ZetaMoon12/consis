@@ -6,10 +6,11 @@
  *   data-motion-delay="0"  data-motion-children=".c-x__item"
  *   data-motion-stagger="90"  data-motion-mobile="off"
  *
- * - GSAP + ScrollTrigger se importan bajo demanda (chunk aparte) solo si hay
- *   algo que animar fuera del primer pantallazo.
  * - Lo visible al cargar no se anima (no retrasa el LCP ni parpadea).
- * - Respeta prefers-reduced-motion.
+ * - Lo que está más abajo se oculta y se anima al acercarse al viewport
+ *   (IntersectionObserver). GSAP se importa bajo demanda (chunk aparte) la
+ *   primera vez que algo entra en pantalla: no pesa en la carga inicial.
+ * - Respeta prefers-reduced-motion y, si GSAP no carga, muestra todo.
  * - En el editor de Elementor se reinicia cada vez que un widget se renderiza.
  */
 
@@ -25,63 +26,85 @@ const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
 const isEditor = () => document.body.classList.contains('elementor-editor-active');
 
 let gsapPromise = null;
-
-function loadGsap() {
-  gsapPromise ??= Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([core, st]) => {
-    const gsap = core.gsap ?? core.default;
-    const ScrollTrigger = st.ScrollTrigger ?? st.default;
-    gsap.registerPlugin(ScrollTrigger);
-    return { gsap, ScrollTrigger };
-  });
+const loadGsap = () => {
+  gsapPromise ??= import('gsap').then((m) => m.gsap ?? m.default);
   return gsapPromise;
+};
+
+const ms = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d) / 1000;
+const targetsOf = (el) => {
+  const children = el.dataset.motionChildren ? [...el.querySelectorAll(el.dataset.motionChildren)] : [];
+  return children.length ? children : [el];
+};
+
+function reveal(el) {
+  const targets = targetsOf(el);
+
+  loadGsap()
+    .then((gsap) => {
+      el.classList.remove('is-motion-pending');
+      gsap.fromTo(
+        targets,
+        { ...FROM[el.dataset.motion] },
+        {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: ms(el.dataset.motionDuration, 800),
+          delay: ms(el.dataset.motionDelay, 0),
+          stagger: targets.length > 1 ? ms(el.dataset.motionStagger, 90) : 0,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform,filter',
+        },
+      );
+    })
+    .catch(() => el.classList.remove('is-motion-pending'));
 }
+
+const observer = new IntersectionObserver(
+  (entries) =>
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      reveal(target);
+    }),
+  { rootMargin: '0px 0px -12% 0px' },
+);
 
 function inViewport(el) {
   const r = el.getBoundingClientRect();
   return r.top < window.innerHeight && r.bottom > 0;
 }
 
-function collect(root) {
-  const list = root.matches?.(SELECTOR) ? [root] : [];
-  list.push(...root.querySelectorAll(SELECTOR));
-
-  return list.filter((el) => {
-    if (el.dataset.motionDone || !FROM[el.dataset.motion]) return false;
-    if (isMobile() && el.dataset.motionMobile === 'off') return false;
-    // Lo que ya está en pantalla al cargar se deja quieto (salvo en el editor).
-    if (!isEditor() && inViewport(el)) {
-      el.dataset.motionDone = 'skip';
-      return false;
-    }
-    return true;
-  });
-}
-
-function animate(gsap, el) {
-  el.dataset.motionDone = '1';
-
-  const ms = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d) / 1000;
-  const children = el.dataset.motionChildren ? el.querySelectorAll(el.dataset.motionChildren) : [];
-  const targets = children.length ? children : el;
-
-  gsap.from(targets, {
-    ...FROM[el.dataset.motion],
-    duration: ms(el.dataset.motionDuration, 800),
-    delay: ms(el.dataset.motionDelay, 0),
-    stagger: children.length ? ms(el.dataset.motionStagger, 90) : 0,
-    ease: 'power3.out',
-    clearProps: 'opacity,transform,filter',
-    scrollTrigger: isEditor() ? undefined : { trigger: el, start: 'top 88%', once: true },
-  });
-}
-
 export function init(root = document) {
   if (reducedMotion.matches) return;
 
-  const pending = collect(root instanceof Element || root instanceof Document ? root : document);
-  if (!pending.length) return;
+  const list = root.matches?.(SELECTOR) ? [root] : [];
+  list.push(...(root.querySelectorAll?.(SELECTOR) ?? []));
 
-  loadGsap().then(({ gsap }) => pending.forEach((el) => animate(gsap, el)));
+  list.forEach((el) => {
+    if (el.dataset.motionDone || !FROM[el.dataset.motion]) return;
+    el.dataset.motionDone = '1';
+    if (isMobile() && el.dataset.motionMobile === 'off') return;
+
+    if (isEditor()) {
+      reveal(el);
+      return;
+    }
+    // Lo que ya se ve al cargar se deja quieto.
+    if (inViewport(el)) return;
+
+    el.classList.add('is-motion-pending');
+    observer.observe(el);
+  });
+
+  // Seguridad: si algo queda pendiente demasiado tiempo (sin GSAP), se muestra.
+  setTimeout(() => {
+    if (gsapPromise) return;
+    document.querySelectorAll('.is-motion-pending').forEach((el) => {
+      if (inViewport(el)) el.classList.remove('is-motion-pending');
+    });
+  }, 4000);
 }
 
 // Editor de Elementor: re-init cada vez que se (re)renderiza un elemento.
@@ -97,6 +120,5 @@ if (window.elementorFrontend?.hooks) hookEditor();
 window.addEventListener('elementor/frontend/init', hookEditor);
 window.jQuery?.(window).on('elementor/frontend/init', hookEditor);
 
-// Módulo diferido: el DOM ya está listo.
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());
 else init();

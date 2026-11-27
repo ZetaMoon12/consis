@@ -32,6 +32,9 @@ final class Assets implements Service {
 	/** Cargador perezoso de Lottie y videos en loop. */
 	public const HANDLE_LOTTIE = 'consis-lottie';
 
+	/** Contadores animados (data-counter). */
+	public const HANDLE_COUNTER = 'consis-counter';
+
 	private const CORE_STYLES = [
 		self::HANDLE_COMMON => 'assets/src/scss/common.scss',
 	];
@@ -39,6 +42,7 @@ final class Assets implements Service {
 	private const CORE_SCRIPTS = [
 		self::HANDLE_MOTION => 'assets/src/runtime/motion.js',
 		self::HANDLE_LOTTIE => 'assets/src/runtime/lottie-loader.js',
+		self::HANDLE_COUNTER => 'assets/src/runtime/counter.js',
 	];
 
 	private const WIDGET_PATTERN = '#^src/Elementor/Widgets/[^/]+/([a-z0-9-]+)\.(scss|js)$#';
@@ -85,6 +89,7 @@ final class Assets implements Service {
 			$file = self::entry_file( $entry );
 			if ( null !== $file && ! wp_style_is( $handle, 'registered' ) ) {
 				wp_register_style( $handle, Plugin::url( 'dist/' . $file ), [], null );
+				wp_style_add_data( $handle, 'path', Plugin::path( 'dist/' . $file ) );
 			}
 		}
 
@@ -108,6 +113,9 @@ final class Assets implements Service {
 
 			if ( 'scss' === $m[2] && ! wp_style_is( $handle, 'registered' ) ) {
 				wp_register_style( $handle, Plugin::url( 'dist/' . $file ), [ self::HANDLE_COMMON ], null );
+				// Con 'path', WordPress puede incrustar el CSS en <head> (wp_maybe_inline_styles)
+				// y ahorrar una petición por widget.
+				wp_style_add_data( $handle, 'path', Plugin::path( 'dist/' . $file ) );
 			}
 
 			if ( 'js' === $m[2] && ! wp_script_is( $handle, 'registered' ) ) {

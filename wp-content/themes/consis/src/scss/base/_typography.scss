@@ -35,3 +35,14 @@ strong, b { font-weight: var(--fw-bold); }
 }
 
 .lead { font-size: var(--fs-lg); }
+
+// Enlaces dentro de textos (editor de texto de Elementor, contenido clásico).
+.entry__content a,
+.elementor-widget-text-editor a,
+.c-text-block__text a {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+
+  &:hover { color: var(--c-accent-deep); }
+}

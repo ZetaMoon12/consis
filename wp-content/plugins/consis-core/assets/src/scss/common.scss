@@ -153,3 +153,46 @@
   background-clip: text;
   color: transparent;
 }
+
+// ---------------------------------------------------------------- Secciones
+// Encabezado (título + subtítulo) y botón inferior comunes (trait Has_Section).
+.c-section__head {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.c-section__title {
+  margin: 0 0 0.35em;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.c-section__subtitle {
+  margin: 0;
+  color: inherit;
+  opacity: 0.92;
+}
+
+.c-section__foot {
+  display: flex;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+// Tarjeta base reutilizable por los widgets (métricas, casos, artículos).
+.c-card {
+  position: relative;
+  border-radius: var(--r-md, 14px);
+  transition: transform 320ms var(--ease-out, ease), box-shadow 320ms;
+}
+
+a.c-card:hover,
+.c-card--hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgb(15 29 61 / 16%);
+}
+
+// Elementos que se animarán al entrar en pantalla (runtime consis-motion).
+.is-motion-pending { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-motion-pending { opacity: 1; }
+}

@@ -81,9 +81,7 @@
 
   &__eyebrow {
     margin: 0 0 var(--sp-3, 12px);
-    color: var(--c-accent-2, #3f70dd);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: inherit;
   }
 
   &__title {

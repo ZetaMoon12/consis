@@ -1,0 +1,136 @@
+@use 'mixins' as *;
+
+.c-lines {
+  --lines-h: 300px;
+  --lines-bar: 64px;
+  --lines-icon: 36px;
+
+  display: flex;
+  gap: 10px;
+  height: var(--lines-h);
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex: 0 0 var(--lines-bar);
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(90deg, var(--line-c1) 0%, var(--line-c2) 100%);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgb(15 29 61 / 14%);
+    transition: flex 520ms var(--ease-out, ease);
+
+    &.is-active { flex: 1 1 auto; }
+
+    // Las barras cerradas usan el degradado vertical, como en el diseño.
+    &:not(.is-active) { background: linear-gradient(180deg, var(--line-c1) 0%, var(--line-c2) 100%); }
+  }
+
+  .c-lines__toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+    padding: 20px 14px;
+    color: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+  }
+
+  &__item.is-active .c-lines__toggle {
+    flex: 1;
+    justify-content: space-between;
+    padding: 24px 24px 0;
+    cursor: default;
+  }
+
+  &__icon {
+    display: inline-flex;
+    width: var(--lines-icon);
+    height: var(--lines-icon);
+
+    svg,
+    img {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+      object-fit: contain;
+    }
+  }
+
+  &__title {
+    font-weight: 400;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 240ms;
+  }
+
+  &__item.is-active &__title {
+    white-space: normal;
+    opacity: 1;
+    transition-delay: 200ms;
+  }
+
+  &__content {
+    display: none;
+    padding: 12px 24px 24px;
+    min-width: min(420px, 60vw);
+  }
+
+  &__item.is-active &__content {
+    display: block;
+    animation: c-lines-in 420ms 160ms var(--ease-out, ease) both;
+  }
+
+  &__text {
+    max-width: 52ch;
+    margin: 0 0 22px;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
+
+    svg { transition: transform 200ms; }
+    &:hover svg { transform: translateX(4px); }
+  }
+
+  // ------------------------------------------------ Mobile: acordeón vertical
+  @include mobile {
+    flex-direction: column;
+    height: auto;
+
+    &__item,
+    &__item.is-active { flex: none; }
+
+    &__item:not(.is-active) { background: linear-gradient(90deg, var(--line-c1) 0%, var(--line-c2) 100%); }
+
+    .c-lines__toggle {
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+    }
+
+    &__item.is-active .c-lines__toggle { padding: 18px 18px 0; }
+
+    &__title { white-space: normal; opacity: 1; }
+
+    &__content { min-width: 0; padding: 12px 18px 20px; }
+  }
+}
+
+@keyframes c-lines-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}

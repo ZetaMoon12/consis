@@ -98,8 +98,6 @@ final class Defaults {
 			'__globals__'     => [
 				'body_color'        => 'globals/colors?id=text',
 				'body_typography'   => 'globals/typography?id=text',
-				'link_normal_color' => 'globals/colors?id=secondary',
-				'link_hover_color'  => 'globals/colors?id=primary',
 				'h1_typography'     => 'globals/typography?id=h1',
 				'h2_typography'     => 'globals/typography?id=h2',
 				'h3_typography'     => 'globals/typography?id=h3',
@@ -107,10 +105,7 @@ final class Defaults {
 				'h5_typography'     => 'globals/typography?id=h5',
 				'h6_typography'     => 'globals/typography?id=h6',
 				'button_typography' => 'globals/typography?id=accent',
-				'button_text_color' => 'globals/colors?id=c_white',
-				'button_background_color' => 'globals/colors?id=secondary',
 			],
-			'button_border_radius' => [ 'unit' => 'px', 'top' => '999', 'right' => '999', 'bottom' => '999', 'left' => '999', 'isLinked' => true ],
 		];
 	}
 
@@ -128,6 +123,14 @@ final class Defaults {
 
 		$style                   = self::theme_style();
 		$current_globals         = is_array( $settings['__globals__'] ?? null ) ? $settings['__globals__'] : [];
+		// Sin color de enlace ni estilos de botón globales: el Kit los aplica a
+		// todos los <a> y <button> y pisa los componentes Consis (tarjetas,
+		// acordeones). Los enlaces de texto los colorea el tema.
+		foreach ( [ 'link_normal_color', 'link_hover_color', 'button_text_color', 'button_background_color' ] as $key ) {
+			unset( $current_globals[ $key ], $settings[ $key ] );
+		}
+		unset( $settings['button_border_radius'] );
+
 		$settings['__globals__'] = array_merge( $current_globals, $style['__globals__'] );
 		unset( $style['__globals__'] );
 

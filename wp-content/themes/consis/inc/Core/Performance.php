@@ -21,7 +21,11 @@ final class Performance implements Service {
 		add_action( 'init', [ $this, 'disable_emojis' ] );
 		add_action( 'init', [ $this, 'disable_embeds' ], 9999 );
 		add_action( 'wp_enqueue_scripts', [ $this, 'dequeue_unused' ], 100 );
+		add_action( 'wp_enqueue_scripts', [ $this, 'jquery_to_footer' ], 1 );
 		add_filter( 'emoji_svg_url', '__return_false' );
+		// CSS pequeño (base del tema y widgets Consis) incrustado en <head>: menos
+		// peticiones que bloquean el renderizado.
+		add_filter( 'styles_inline_size_limit', static fn(): int => 60000 );
 	}
 
 	public function clean_head(): void {
@@ -60,6 +64,27 @@ final class Performance implements Service {
 		remove_action( 'wp_head', 'wp_oembed_add_host_js' );
 		// La ruta REST de oEmbed se mantiene: el editor de bloques la usa
 		// como proxy para incrustar YouTube y similares en las entradas.
+	}
+
+	/**
+	 * jQuery (lo exige el frontend de Elementor) va al footer y sin
+	 * jquery-migrate en el frontend público: deja de bloquear el renderizado.
+	 */
+	public function jquery_to_footer(): void {
+		$scripts = wp_scripts();
+		if ( is_admin() || wp_doing_ajax() || isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		foreach ( [ 'jquery', 'jquery-core', 'jquery-migrate' ] as $handle ) {
+			if ( isset( $scripts->registered[ $handle ] ) ) {
+				$scripts->add_data( $handle, 'group', 1 );
+			}
+		}
+
+		if ( isset( $scripts->registered['jquery'] ) ) {
+			$scripts->registered['jquery']->deps = array_values( array_diff( $scripts->registered['jquery']->deps, [ 'jquery-migrate' ] ) );
+		}
 	}
 
 	public function dequeue_fluentform_editor_js(): void {

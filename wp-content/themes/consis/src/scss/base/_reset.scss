@@ -6,6 +6,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  // Evita scroll horizontal por elementos que desbordan a propósito (carruseles).
+  overflow-x: clip;
 }
 
 body {
@@ -24,7 +26,12 @@ body {
 }
 
 // El footer queda abajo aunque la página sea corta.
-.site-main { flex: 1 0 auto; }
+.site-main {
+  flex: 1 0 auto;
+  // Recorta el desborde horizontal intencional (carruseles, globo) sin crear
+  // un contenedor de scroll (no afecta a position: sticky).
+  overflow-x: clip;
+}
 
 img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
 input, button, textarea, select { font: inherit; color: inherit; }

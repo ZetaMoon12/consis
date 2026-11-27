@@ -1,0 +1,17 @@
+.c-text-block {
+  max-width: 860px;
+
+  &__title {
+    margin: 0 0 0.8em;
+    font-weight: 400;
+    color: inherit;
+  }
+
+  &__text {
+    color: inherit;
+
+    p { margin: 0 0 1.1em; }
+
+    > :last-child { margin-bottom: 0; }
+  }
+}

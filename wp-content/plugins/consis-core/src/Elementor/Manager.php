@@ -34,6 +34,18 @@ final class Manager implements Service {
 		Widgets\Faq\Faq::class,
 		Widgets\Header\Header::class,
 		Widgets\Footer\Footer::class,
+		Widgets\Stats\Stats::class,
+		Widgets\Text_Block\Text_Block::class,
+		Widgets\Routes\Routes::class,
+		Widgets\Badges\Badges::class,
+		Widgets\Tabs\Tabs::class,
+		Widgets\Card_Carousel\Card_Carousel::class,
+		Widgets\Business_Lines\Business_Lines::class,
+		Widgets\Globe\Globe::class,
+		Widgets\Logos\Logos::class,
+		Widgets\Case_Cards\Case_Cards::class,
+		Widgets\Steps\Steps::class,
+		Widgets\Posts_Grid\Posts_Grid::class,
 	];
 
 	public function register(): void {

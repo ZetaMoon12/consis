@@ -3,6 +3,12 @@
     "file": "assets/preload-helper-DUTjbZNf.js",
     "name": "preload-helper"
   },
+  "assets/src/runtime/counter.js": {
+    "file": "assets/core-js-counter-CCrabEc5.js",
+    "name": "core-js-counter",
+    "src": "assets/src/runtime/counter.js",
+    "isEntry": true
+  },
   "assets/src/runtime/lottie-loader.js": {
     "file": "assets/core-js-lottie-loader-DPwa4LUA.js",
     "name": "core-js-lottie-loader",
@@ -19,7 +25,7 @@
     ]
   },
   "assets/src/runtime/motion.js": {
-    "file": "assets/core-js-motion-DAvF9bjg.js",
+    "file": "assets/core-js-motion-baxuXo6O.js",
     "name": "core-js-motion",
     "src": "assets/src/runtime/motion.js",
     "isEntry": true,
@@ -27,12 +33,11 @@
       "_preload-helper-DUTjbZNf.js"
     ],
     "dynamicImports": [
-      "node_modules/gsap/index.js",
-      "node_modules/gsap/ScrollTrigger.js"
+      "node_modules/gsap/index.js"
     ]
   },
   "assets/src/scss/common.scss": {
-    "file": "assets/core-css-common-8vKC3CbV.css",
+    "file": "assets/core-css-common-Bybt902O.css",
     "name": "core-css-common",
     "names": [
       "core-css-common.css"
@@ -59,17 +64,59 @@
     "src": "node_modules/@lottiefiles/dotlottie-web/dist/index.js",
     "isDynamicEntry": true
   },
-  "node_modules/gsap/ScrollTrigger.js": {
-    "file": "assets/ScrollTrigger-ClI6CDsW.js",
-    "name": "ScrollTrigger",
-    "src": "node_modules/gsap/ScrollTrigger.js",
-    "isDynamicEntry": true
-  },
   "node_modules/gsap/index.js": {
-    "file": "assets/gsap-ltf3xlrA.js",
+    "file": "assets/gsap-BsfVyYNe.js",
     "name": "gsap",
     "src": "node_modules/gsap/index.js",
     "isDynamicEntry": true
+  },
+  "src/Elementor/Widgets/Badges/badges.scss": {
+    "file": "assets/widget-css-badges-Bb5UrElP.css",
+    "name": "widget-css-badges",
+    "names": [
+      "widget-css-badges.css"
+    ],
+    "src": "src/Elementor/Widgets/Badges/badges.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Business_Lines/business-lines.js": {
+    "file": "assets/widget-js-business-lines-Dzyy3mnF.js",
+    "name": "widget-js-business-lines",
+    "src": "src/Elementor/Widgets/Business_Lines/business-lines.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Business_Lines/business-lines.scss": {
+    "file": "assets/widget-css-business-lines-BYhQJ8ZJ.css",
+    "name": "widget-css-business-lines",
+    "names": [
+      "widget-css-business-lines.css"
+    ],
+    "src": "src/Elementor/Widgets/Business_Lines/business-lines.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Card_Carousel/card-carousel.js": {
+    "file": "assets/widget-js-card-carousel-DHo1oBWn.js",
+    "name": "widget-js-card-carousel",
+    "src": "src/Elementor/Widgets/Card_Carousel/card-carousel.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Card_Carousel/card-carousel.scss": {
+    "file": "assets/widget-css-card-carousel-Fzw8oW69.css",
+    "name": "widget-css-card-carousel",
+    "names": [
+      "widget-css-card-carousel.css"
+    ],
+    "src": "src/Elementor/Widgets/Card_Carousel/card-carousel.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Case_Cards/case-cards.scss": {
+    "file": "assets/widget-css-case-cards-DXJc4Y-5.css",
+    "name": "widget-css-case-cards",
+    "names": [
+      "widget-css-case-cards.css"
+    ],
+    "src": "src/Elementor/Widgets/Case_Cards/case-cards.scss",
+    "isEntry": true
   },
   "src/Elementor/Widgets/Cta/cta.scss": {
     "file": "assets/widget-css-cta-CCTQEfot.css",
@@ -104,6 +151,21 @@
     "src": "src/Elementor/Widgets/Footer/footer.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Globe/globe.js": {
+    "file": "assets/widget-js-globe-A-jfrn23.js",
+    "name": "widget-js-globe",
+    "src": "src/Elementor/Widgets/Globe/globe.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Globe/globe.scss": {
+    "file": "assets/widget-css-globe-r-rIrMLb.css",
+    "name": "widget-css-globe",
+    "names": [
+      "widget-css-globe.css"
+    ],
+    "src": "src/Elementor/Widgets/Globe/globe.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Header/header.js": {
     "file": "assets/widget-js-header-DLDMfNtE.js",
     "name": "widget-js-header",
@@ -120,7 +182,7 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Hero/hero.scss": {
-    "file": "assets/widget-css-hero-CgjCvTvz.css",
+    "file": "assets/widget-css-hero-AqNTUhPO.css",
     "name": "widget-css-hero",
     "names": [
       "widget-css-hero.css"
@@ -135,6 +197,81 @@
       "widget-css-icon-list.css"
     ],
     "src": "src/Elementor/Widgets/Icon_List/icon-list.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Logos/logos.js": {
+    "file": "assets/widget-js-logos-BHzfd09-.js",
+    "name": "widget-js-logos",
+    "src": "src/Elementor/Widgets/Logos/logos.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Logos/logos.scss": {
+    "file": "assets/widget-css-logos-CLiHg2Wu.css",
+    "name": "widget-css-logos",
+    "names": [
+      "widget-css-logos.css"
+    ],
+    "src": "src/Elementor/Widgets/Logos/logos.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Posts_Grid/posts-grid.scss": {
+    "file": "assets/widget-css-posts-grid-BnEaw-zH.css",
+    "name": "widget-css-posts-grid",
+    "names": [
+      "widget-css-posts-grid.css"
+    ],
+    "src": "src/Elementor/Widgets/Posts_Grid/posts-grid.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Routes/routes.scss": {
+    "file": "assets/widget-css-routes-eVL5GQRX.css",
+    "name": "widget-css-routes",
+    "names": [
+      "widget-css-routes.css"
+    ],
+    "src": "src/Elementor/Widgets/Routes/routes.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Stats/stats.scss": {
+    "file": "assets/widget-css-stats-BTLigm4S.css",
+    "name": "widget-css-stats",
+    "names": [
+      "widget-css-stats.css"
+    ],
+    "src": "src/Elementor/Widgets/Stats/stats.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Steps/steps.scss": {
+    "file": "assets/widget-css-steps-CIzzaPTF.css",
+    "name": "widget-css-steps",
+    "names": [
+      "widget-css-steps.css"
+    ],
+    "src": "src/Elementor/Widgets/Steps/steps.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Tabs/tabs.js": {
+    "file": "assets/widget-js-tabs-CqoEshbM.js",
+    "name": "widget-js-tabs",
+    "src": "src/Elementor/Widgets/Tabs/tabs.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Tabs/tabs.scss": {
+    "file": "assets/widget-css-tabs-DbcUuNoP.css",
+    "name": "widget-css-tabs",
+    "names": [
+      "widget-css-tabs.css"
+    ],
+    "src": "src/Elementor/Widgets/Tabs/tabs.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Text_Block/text-block.scss": {
+    "file": "assets/widget-css-text-block-DOihytwr.css",
+    "name": "widget-css-text-block",
+    "names": [
+      "widget-css-text-block.css"
+    ],
+    "src": "src/Elementor/Widgets/Text_Block/text-block.scss",
     "isEntry": true
   }
 }

@@ -43,6 +43,17 @@ abstract class Widget_Base extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * Runtimes adicionales que necesita la instancia (p. ej. contadores).
+	 *
+	 * @param array<string, mixed> $settings Ajustes guardados.
+	 * @param bool                 $editor   Editor o instancia "tipo": declarar todo.
+	 * @return string[]
+	 */
+	protected function runtime_depends( array $settings, bool $editor ): array {
+		return [];
+	}
+
+	/**
 	 * Prefijos de los medios (Has_Media) que usa el widget.
 	 *
 	 * @return string[]
@@ -108,7 +119,7 @@ abstract class Widget_Base extends \Elementor\Widget_Base {
 			}
 		}
 
-		return $deps;
+		return array_values( array_unique( array_merge( $deps, $this->runtime_depends( $settings, $editor ) ) ) );
 	}
 
 	/**
