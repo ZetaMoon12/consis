@@ -31,14 +31,32 @@ final class Assets implements Service {
 	private static ?array $manifest = null;
 
 	public function register(): void {
-		add_action( 'wp_enqueue_scripts', [ $this, 'register_widget_assets' ], 1 );
-		add_action( 'elementor/frontend/after_register_styles', [ $this, 'register_widget_assets' ] );
+		// En init (frontend, admin y AJAX): Elementor calcula y guarda las
+		// dependencias de la página al guardar el documento desde admin-ajax.
+		add_action( 'init', [ $this, 'register_widget_assets' ], 20 );
 		add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'enqueue_editor' ] );
 		add_filter( 'script_loader_tag', [ $this, 'module_tag' ], 10, 2 );
 	}
 
 	public static function widget_handle( string $slug ): string {
 		return self::WIDGET_PREFIX . sanitize_key( $slug );
+	}
+
+	/**
+	 * ¿El manifest tiene un archivo compilado del widget? Se decide desde el
+	 * manifest (no desde el registro) para que el resultado sea el mismo en
+	 * cualquier contexto: frontend, editor o guardado por AJAX.
+	 *
+	 * @param string $type scss|js.
+	 */
+	public static function widget_has( string $slug, string $type ): bool {
+		foreach ( array_keys( self::manifest() ) as $source ) {
+			if ( is_string( $source ) && preg_match( self::WIDGET_PATTERN, $source, $m ) && $m[1] === $slug && $m[2] === $type ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

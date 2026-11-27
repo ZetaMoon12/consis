@@ -49,9 +49,7 @@ abstract class Widget_Base extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_style_depends(): array {
-		$handle = Assets::widget_handle( $this->slug() );
-
-		return wp_style_is( $handle, 'registered' ) ? [ $handle ] : [];
+		return Assets::widget_has( $this->slug(), 'scss' ) ? [ Assets::widget_handle( $this->slug() ) ] : [];
 	}
 
 	/**
@@ -60,9 +58,7 @@ abstract class Widget_Base extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_script_depends(): array {
-		$handle = Assets::widget_handle( $this->slug() );
-
-		return wp_script_is( $handle, 'registered' ) ? [ $handle ] : [];
+		return Assets::widget_has( $this->slug(), 'js' ) ? [ Assets::widget_handle( $this->slug() ) ] : [];
 	}
 
 	/**

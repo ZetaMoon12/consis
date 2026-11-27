@@ -3,8 +3,10 @@
 
 // ---------------------------------------------------------------------------
 // Tokens del sistema Consis (variables CSS).
-// Colores tomados de MODERNIZA.ai / SALUDs.ai / INICIO.ai y de los renders de
-// referencia (rojo y cian). Ver docs/tokens.md en el plugin para el detalle.
+// Colores: valores tal cual de MODERNIZA.ai / SALUDs.ai / INICIO.ai (coinciden
+// con los renders de referencia). Rojo y cian, muestreados de los videos de
+// referencia: provisionales hasta confirmarlos con diseño. Los mismos valores
+// están en theme.json y en consis-core/src/Elementor/Kit/Defaults.php.
 // ---------------------------------------------------------------------------
 :root {
   // Marca
