@@ -1,0 +1,18 @@
+@use 'sass:math';
+
+// Breakpoints alineados con Elementor (mobile ≤ 767, tablet ≤ 1024).
+$bp-mobile: 767px;
+$bp-tablet: 1024px;
+
+@mixin mobile { @media (max-width: $bp-mobile) { @content; } }
+@mixin tablet-down { @media (max-width: $bp-tablet) { @content; } }
+@mixin desktop { @media (min-width: #{$bp-tablet + 1}) { @content; } }
+
+@mixin reduced-motion { @media (prefers-reduced-motion: reduce) { @content; } }
+
+// Escala fluida: valor mínimo (a 400 px de ancho) y máximo (a 1920 px), en px.
+@function fluid($min, $max, $vw-min: 400, $vw-max: 1920) {
+  $slope: math.div($max - $min, $vw-max - $vw-min);
+  $intercept: $min - $slope * $vw-min;
+  @return clamp(#{math.div($min, 16)}rem, #{math.div(math.round($intercept * 1000), 16000)}rem + #{math.div(math.round($slope * 100000), 1000)}vw, #{math.div($max, 16)}rem);
+}

@@ -1,0 +1,11 @@
+{
+  "assets/src/scss/editor.scss": {
+    "file": "assets/core-css-editor-CbStIwpW.css",
+    "name": "core-css-editor",
+    "names": [
+      "core-css-editor.css"
+    ],
+    "src": "assets/src/scss/editor.scss",
+    "isEntry": true
+  }
+}

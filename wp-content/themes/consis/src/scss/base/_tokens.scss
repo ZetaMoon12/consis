@@ -1,0 +1,136 @@
+@use 'sass:list';
+@use '../abstracts/mixins' as *;
+
+// ---------------------------------------------------------------------------
+// Tokens del sistema Consis (variables CSS).
+// Colores tomados de MODERNIZA.ai / SALUDs.ai / INICIO.ai y de los renders de
+// referencia (rojo y cian). Ver docs/tokens.md en el plugin para el detalle.
+// ---------------------------------------------------------------------------
+:root {
+  // Marca
+  --c-navy: #203669;        // Azul marino (Acsel Suite, textos de marca)
+  --c-navy-deep: #0f1d3d;
+  --c-blue: #335dcb;        // Azul CTA
+  --c-blue-2: #3f70dd;      // Azul CTA claro (degradado)
+  --c-green: #3ba752;       // Verde (Claims / Salud)
+  --c-green-2: #5cc46e;
+  --c-green-deep: #0f2716;
+  --c-red: #c10c25;         // Rojo (Reinsurance / Riesgos)
+  --c-red-2: #e40018;
+  --c-red-deep: #3d0710;
+  --c-gold: #f8dc65;        // Dorado (Factory / Protección)
+  --c-gold-2: #d8a945;
+  --c-gold-deep: #3d2e05;
+  --c-cyan: #0ca8cc;        // Cian (Mobile / Vida / Soporte)
+  --c-cyan-2: #4fc8e4;
+  --c-cyan-deep: #023441;
+  --c-orange: #eaa646;      // Naranja (Consultoría / University)
+  --c-orange-2: #f3b553;
+  --c-orange-deep: #3f2706;
+  --c-black: #050608;
+  --c-white: #ffffff;
+
+  // Neutros
+  --c-text: #252321;
+  --c-text-muted: #747f87;
+  --c-text-invert: #ffffff;
+  --c-border: #cedae2;
+  --c-surface: #f6f7fd;
+  --c-surface-dark: #0b0d12;
+
+  // Tema de color activo (por defecto azul). Cada página lo cambia con el
+  // control "Tema de color" de Elementor (clase en <body> + variables).
+  --c-accent: var(--c-blue);
+  --c-accent-2: var(--c-blue-2);
+  --c-accent-deep: var(--c-navy);
+  --c-glow: rgb(51 93 203 / 55%);
+
+  // Degradado de botones y acentos
+  --g-accent: linear-gradient(90deg, var(--c-accent) 0%, var(--c-accent-2) 100%);
+
+  // Tipografía
+  --ff-base: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --fs-xs: #{fluid(12, 14)};
+  --fs-sm: #{fluid(14, 16)};
+  --fs-base: #{fluid(16, 18)};
+  --fs-lg: #{fluid(18, 22)};
+  --fs-xl: #{fluid(20, 28)};
+  --fs-h6: #{fluid(16, 20)};
+  --fs-h5: #{fluid(18, 24)};
+  --fs-h4: #{fluid(20, 30)};
+  --fs-h3: #{fluid(24, 38)};
+  --fs-h2: #{fluid(28, 48)};
+  --fs-h1: #{fluid(34, 64)};
+  --fs-display: #{fluid(40, 80)};
+
+  --lh-tight: 1.1;
+  --lh-heading: 1.2;
+  --lh-base: 1.55;
+
+  // Espaciados (escala de 4 px y fluidos de sección)
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-section: #{fluid(56, 120)};
+  --sp-gutter: #{fluid(16, 32)};
+
+  // Contenedor
+  --container: 1200px;
+  --container-wide: 1440px;
+
+  // Radios
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  // Sombras
+  --sh-sm: 0 1px 2px rgb(15 29 61 / 8%), 0 1px 3px rgb(15 29 61 / 6%);
+  --sh-md: 0 8px 24px rgb(15 29 61 / 10%);
+  --sh-lg: 0 24px 60px rgb(15 29 61 / 16%);
+  --sh-glow: 0 0 40px var(--c-glow);
+
+  // Movimiento
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 700ms;
+}
+
+// Temas de color por página (la clase la añade consis-core en <body>).
+$themes: (
+  azul: (var(--c-blue), var(--c-blue-2), var(--c-navy), rgb(51 93 203 / 55%)),
+  verde: (var(--c-green), var(--c-green-2), var(--c-green-deep), rgb(59 167 82 / 50%)),
+  rojo: (var(--c-red), var(--c-red-2), var(--c-red-deep), rgb(228 0 24 / 45%)),
+  dorado: (var(--c-gold), var(--c-gold-2), var(--c-gold-deep), rgb(248 220 101 / 45%)),
+  cian: (var(--c-cyan), var(--c-cyan-2), var(--c-cyan-deep), rgb(12 168 204 / 50%)),
+  naranja: (var(--c-orange), var(--c-orange-2), var(--c-orange-deep), rgb(234 166 70 / 50%)),
+);
+
+@each $name, $v in $themes {
+  .consis-theme--#{$name} {
+    --c-accent: #{list.nth($v, 1)};
+    --c-accent-2: #{list.nth($v, 2)};
+    --c-accent-deep: #{list.nth($v, 3)};
+    --c-glow: #{list.nth($v, 4)};
+  }
+}
+
+@include reduced-motion {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

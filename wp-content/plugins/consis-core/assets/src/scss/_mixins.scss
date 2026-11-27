@@ -1,0 +1,9 @@
+// Breakpoints alineados con Elementor y con el tema (mobile ≤ 767, tablet ≤ 1024).
+// Los widgets usan los tokens del tema como variables CSS (--c-*, --fs-*, --sp-*…).
+$bp-mobile: 767px;
+$bp-tablet: 1024px;
+
+@mixin mobile { @media (max-width: $bp-mobile) { @content; } }
+@mixin tablet-down { @media (max-width: $bp-tablet) { @content; } }
+@mixin desktop { @media (min-width: #{$bp-tablet + 1}) { @content; } }
+@mixin reduced-motion { @media (prefers-reduced-motion: reduce) { @content; } }

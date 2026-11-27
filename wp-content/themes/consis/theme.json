@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"color": {
+			"custom": true,
+			"customGradient": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "navy", "name": "Azul marino", "color": "#203669" },
+				{ "slug": "blue", "name": "Azul CTA", "color": "#335DCB" },
+				{ "slug": "blue-2", "name": "Azul CTA claro", "color": "#3F70DD" },
+				{ "slug": "green", "name": "Verde", "color": "#3BA752" },
+				{ "slug": "red", "name": "Rojo", "color": "#C10C25" },
+				{ "slug": "gold", "name": "Dorado", "color": "#F8DC65" },
+				{ "slug": "cyan", "name": "Cian", "color": "#0CA8CC" },
+				{ "slug": "orange", "name": "Naranja", "color": "#EAA646" },
+				{ "slug": "black", "name": "Negro", "color": "#050608" },
+				{ "slug": "white", "name": "Blanco", "color": "#FFFFFF" },
+				{ "slug": "text", "name": "Texto", "color": "#252321" },
+				{ "slug": "muted", "name": "Texto secundario", "color": "#747F87" },
+				{ "slug": "border", "name": "Bordes", "color": "#CEDAE2" },
+				{ "slug": "surface", "name": "Superficie", "color": "#F6F7FD" }
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{
+					"slug": "outfit",
+					"name": "Outfit",
+					"fontFamily": "Outfit, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Pequeño", "size": "1rem" },
+				{ "slug": "medium", "name": "Mediano", "size": "1.125rem" },
+				{ "slug": "large", "name": "Grande", "size": "1.375rem" },
+				{ "slug": "x-large", "name": "Muy grande", "size": "1.75rem" }
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		},
+		"spacing": {
+			"defaultSpacingSizes": false
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--outfit)"
+		}
+	}
+}

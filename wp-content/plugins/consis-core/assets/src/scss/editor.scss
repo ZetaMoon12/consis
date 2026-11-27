@@ -1,0 +1,17 @@
+// Estilos del panel del editor de Elementor para los widgets Consis.
+
+// Categoría "Consis" destacada con el azul de marca.
+#elementor-panel-category-consis {
+  .elementor-panel-category-title {
+    color: #335dcb;
+    font-weight: 700;
+  }
+
+  .elementor-element {
+    border-inline-start: 2px solid #335dcb;
+  }
+
+  .elementor-element .icon {
+    color: #203669;
+  }
+}

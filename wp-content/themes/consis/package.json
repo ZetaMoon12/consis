@@ -1,0 +1,18 @@
+{
+  "name": "consis-theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Assets del tema Consis (Vite + SCSS).",
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch --mode development"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "sass-embedded": "^1.108.2",
+    "vite": "^8.4.0"
+  }
+}

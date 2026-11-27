@@ -1,0 +1,18 @@
+{
+    "name": "consis/consis-core",
+    "description": "Widgets de Elementor, CPTs y ajustes del sitio Consis International.",
+    "type": "wordpress-plugin",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Consis\\Core\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

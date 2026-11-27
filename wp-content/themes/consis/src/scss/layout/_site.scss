@@ -1,0 +1,63 @@
+@use '../abstracts/mixins' as *;
+
+// Header y footer de respaldo (cuando aún no existe el consis_layout).
+.site-header--fallback {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.site-header__inner,
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  min-height: 72px;
+}
+
+.site-header__brand {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-lg);
+  color: var(--c-navy);
+  text-decoration: none;
+
+  img { max-height: 44px; width: auto; }
+}
+
+.site-header__nav ul,
+.site-footer--fallback ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a { text-decoration: none; }
+  a:hover { color: var(--c-accent); }
+
+  @include mobile { gap: var(--sp-3); }
+}
+
+.site-footer--fallback {
+  padding-block: var(--sp-6);
+  color: var(--c-text-invert);
+  background: var(--c-black);
+  font-size: var(--fs-sm);
+
+  p { margin: 0; }
+}
+
+.entry__title a { text-decoration: none; }
+
+.error-404 {
+  display: grid;
+  align-items: center;
+  min-height: 60vh;
+}
+
+body.admin-bar .site-header--fallback { top: var(--wp-admin--admin-bar--height, 32px); }
