@@ -1,0 +1,53 @@
+@use 'mixins' as *;
+
+.c-cta {
+  --cta-align: center;
+  --cta-justify: center;
+
+  position: relative;
+  isolation: isolate;
+
+  &__inner {
+    width: 100%;
+    max-width: calc(var(--container, 1200px) + var(--sp-gutter, 24px) * 2);
+    margin-inline: auto;
+    padding-inline: var(--sp-gutter, 24px);
+  }
+
+  &__box {
+    display: flex;
+    flex-direction: column;
+    align-items: var(--cta-justify);
+    justify-content: center;
+    gap: var(--sp-5, 24px);
+    padding-block: clamp(64px, 9vw, 140px);
+    text-align: var(--cta-align);
+  }
+
+  &__title {
+    max-width: 22ch;
+    margin: 0;
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  &__text {
+    max-width: 60ch;
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  &__btn { margin-top: var(--sp-2, 8px); }
+
+  // Variante tarjeta: el fondo va en la caja.
+  &--boxed { padding-block: var(--sp-section, 80px); }
+
+  &--boxed &__box {
+    padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 80px);
+    border-radius: var(--r-xl, 32px);
+    overflow: hidden;
+  }
+
+  .c-bg--light &__title,
+  &.c-bg--light &__title { color: var(--c-navy, #203669); }
+}

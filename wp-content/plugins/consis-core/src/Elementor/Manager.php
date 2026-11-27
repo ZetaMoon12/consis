@@ -19,13 +19,20 @@ final class Manager implements Service {
 
 	public const CATEGORY = 'consis';
 
+	/** Pestaña propia "Animación" en el panel de cada widget Consis. */
+	public const TAB_ANIMATION = 'consis-animation';
+
 	/**
 	 * Widgets del plugin (clases que extienden Base\Widget_Base).
-	 * Se añaden a partir de la Fase 3.
 	 *
 	 * @var array<int, class-string<Base\Widget_Base>>
 	 */
-	private const WIDGETS = [];
+	private const WIDGETS = [
+		Widgets\Hero\Hero::class,
+		Widgets\Cta\Cta::class,
+		Widgets\Icon_List\Icon_List::class,
+		Widgets\Faq\Faq::class,
+	];
 
 	public function register(): void {
 		add_action( 'elementor/init', [ $this, 'init' ] );
@@ -35,6 +42,8 @@ final class Manager implements Service {
 	 * Solo se enganchan los hooks de Elementor cuando Elementor está cargado.
 	 */
 	public function init(): void {
+		\Elementor\Controls_Manager::add_tab( self::TAB_ANIMATION, esc_html__( 'Animación', 'consis-core' ) );
+
 		add_action( 'elementor/elements/categories_registered', [ $this, 'register_category' ] );
 		add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
 

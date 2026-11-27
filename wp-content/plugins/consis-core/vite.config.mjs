@@ -18,6 +18,7 @@ const root = import.meta.dirname;
 
 const files = [
   'assets/src/scss/editor.scss',
+  'assets/src/scss/common.scss',
   ...['assets/src/runtime/*.js', 'src/Elementor/Widgets/*/*.scss', 'src/Elementor/Widgets/*/*.js']
     .flatMap((pattern) => globSync(pattern, { cwd: root }))
     .map((file) => file.replaceAll('\\', '/')),

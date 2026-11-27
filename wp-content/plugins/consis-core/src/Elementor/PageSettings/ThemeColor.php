@@ -36,6 +36,42 @@ final class ThemeColor {
 		'naranja' => [ 'Naranja', 'var(--c-orange, #eaa646)', 'var(--c-orange-2, #f3b553)', 'var(--c-orange-deep, #3f2706)', 'rgb(234 166 70 / 50%)' ],
 	];
 
+	/**
+	 * Opciones del selector (incluye "Personalizado").
+	 *
+	 * @return array<string, string>
+	 */
+	public static function options(): array {
+		$options = [];
+		foreach ( self::THEMES as $key => $theme ) {
+			$options[ $key ] = $theme[0];
+		}
+		$options['custom'] = esc_html__( 'Personalizado', 'consis-core' );
+
+		return $options;
+	}
+
+	/**
+	 * Tema => declaraciones CSS de las variables de acento.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function dictionary(): array {
+		$dictionary = [];
+		foreach ( self::THEMES as $key => [ , $accent, $accent2, $deep, $glow ] ) {
+			$dictionary[ $key ] = sprintf(
+				'--c-accent:%1$s;--c-accent-2:%2$s;--c-accent-deep:%3$s;--c-glow:%4$s;',
+				$accent,
+				$accent2,
+				$deep,
+				$glow
+			);
+		}
+		$dictionary['custom'] = '';
+
+		return $dictionary;
+	}
+
 	public function register(): void {
 		add_action( 'elementor/documents/register_controls', [ $this, 'register_controls' ] );
 		add_filter( 'body_class', [ $this, 'body_class' ] );
@@ -46,20 +82,8 @@ final class ThemeColor {
 			return;
 		}
 
-		$options    = [];
-		$dictionary = [];
-		foreach ( self::THEMES as $key => [ $label, $accent, $accent2, $deep, $glow ] ) {
-			$options[ $key ]    = $label;
-			$dictionary[ $key ] = sprintf(
-				'--c-accent:%1$s;--c-accent-2:%2$s;--c-accent-deep:%3$s;--c-glow:%4$s;',
-				$accent,
-				$accent2,
-				$deep,
-				$glow
-			);
-		}
-		$options['custom']    = esc_html__( 'Personalizado', 'consis-core' );
-		$dictionary['custom'] = '';
+		$options    = self::options();
+		$dictionary = self::dictionary();
 
 		$document->start_controls_section(
 			'consis_theme_section',

@@ -94,7 +94,7 @@ final class Assets implements Service {
 	 * @return mixed
 	 */
 	public function module_tag( $tag, $handle ) {
-		if ( ! is_string( $tag ) || ! is_string( $handle ) || ! wp_scripts()->get_data( $handle, 'consis_module' ) ) {
+		if ( ! is_string( $tag ) || ! is_string( $handle ) || ! wp_scripts()->get_data( $handle, 'consis_module' ) || str_contains( $tag, 'type="module"' ) ) {
 			return $tag;
 		}
 

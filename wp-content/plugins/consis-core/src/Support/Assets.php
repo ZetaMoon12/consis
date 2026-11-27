@@ -23,6 +23,24 @@ final class Assets implements Service {
 
 	public const WIDGET_PREFIX = 'consis-widget-';
 
+	/** CSS común de componentes (botones, medios, fondos). */
+	public const HANDLE_COMMON = 'consis-common';
+
+	/** Runtime de animaciones (GSAP + ScrollTrigger bajo demanda). */
+	public const HANDLE_MOTION = 'consis-motion';
+
+	/** Cargador perezoso de Lottie y videos en loop. */
+	public const HANDLE_LOTTIE = 'consis-lottie';
+
+	private const CORE_STYLES = [
+		self::HANDLE_COMMON => 'assets/src/scss/common.scss',
+	];
+
+	private const CORE_SCRIPTS = [
+		self::HANDLE_MOTION => 'assets/src/runtime/motion.js',
+		self::HANDLE_LOTTIE => 'assets/src/runtime/lottie-loader.js',
+	];
+
 	private const WIDGET_PATTERN = '#^src/Elementor/Widgets/[^/]+/([a-z0-9-]+)\.(scss|js)$#';
 
 	/**
@@ -63,6 +81,20 @@ final class Assets implements Service {
 	 * Registra los CSS/JS de todos los widgets compilados (idempotente).
 	 */
 	public function register_widget_assets(): void {
+		foreach ( self::CORE_STYLES as $handle => $entry ) {
+			$file = self::entry_file( $entry );
+			if ( null !== $file && ! wp_style_is( $handle, 'registered' ) ) {
+				wp_register_style( $handle, Plugin::url( 'dist/' . $file ), [], null );
+			}
+		}
+
+		foreach ( self::CORE_SCRIPTS as $handle => $entry ) {
+			$file = self::entry_file( $entry );
+			if ( null !== $file && ! wp_script_is( $handle, 'registered' ) ) {
+				self::register_module( $handle, $file );
+			}
+		}
+
 		foreach ( self::manifest() as $source => $chunk ) {
 			if ( ! is_string( $source ) || ! preg_match( self::WIDGET_PATTERN, $source, $m ) ) {
 				continue;
@@ -75,23 +107,30 @@ final class Assets implements Service {
 			}
 
 			if ( 'scss' === $m[2] && ! wp_style_is( $handle, 'registered' ) ) {
-				wp_register_style( $handle, Plugin::url( 'dist/' . $file ), [], null );
+				wp_register_style( $handle, Plugin::url( 'dist/' . $file ), [ self::HANDLE_COMMON ], null );
 			}
 
 			if ( 'js' === $m[2] && ! wp_script_is( $handle, 'registered' ) ) {
-				wp_register_script(
-					$handle,
-					Plugin::url( 'dist/' . $file ),
-					[],
-					null,
-					[
-						'in_footer' => true,
-						'strategy'  => 'defer',
-					]
-				);
-				wp_script_add_data( $handle, 'consis_module', true );
+				self::register_module( $handle, $file );
 			}
 		}
+	}
+
+	/**
+	 * Registra un módulo ES diferido en el footer.
+	 */
+	private static function register_module( string $handle, string $file ): void {
+		wp_register_script(
+			$handle,
+			Plugin::url( 'dist/' . $file ),
+			[],
+			null,
+			[
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			]
+		);
+		wp_script_add_data( $handle, 'consis_module', true );
 	}
 
 	public function enqueue_editor(): void {
@@ -107,7 +146,7 @@ final class Assets implements Service {
 	 * @return mixed
 	 */
 	public function module_tag( $tag, $handle ) {
-		if ( ! is_string( $tag ) || ! is_string( $handle ) || ! str_starts_with( $handle, self::WIDGET_PREFIX ) ) {
+		if ( ! is_string( $tag ) || ! is_string( $handle ) || ! str_starts_with( $handle, 'consis-' ) ) {
 			return $tag;
 		}
 		if ( ! wp_scripts()->get_data( $handle, 'consis_module' ) || str_contains( $tag, 'type="module"' ) ) {

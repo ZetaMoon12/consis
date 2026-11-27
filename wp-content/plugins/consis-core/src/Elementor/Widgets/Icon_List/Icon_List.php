@@ -1,0 +1,314 @@
+<?php
+/**
+ * Widget Lista con iconos ("¿Cuándo necesitas…?", Beneficios): repeater de
+ * icono (Elementor/SVG o imagen) + texto enriquecido, variante clara u
+ * oscura y columnas responsive.
+ *
+ * @package Consis\Core
+ */
+
+declare(strict_types=1);
+
+namespace Consis\Core\Elementor\Widgets\Icon_List;
+
+use Consis\Core\Elementor\Base\Widget_Base;
+use Consis\Core\Elementor\Traits\Has_Card_Style;
+use Consis\Core\Elementor\Traits\Has_Heading;
+use Consis\Core\Elementor\Traits\Has_Reveal_Animation;
+use Consis\Core\Elementor\Traits\Has_Theme_Color;
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
+use Elementor\Repeater;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Icon_List extends Widget_Base {
+
+	use Has_Heading;
+	use Has_Card_Style;
+	use Has_Theme_Color;
+	use Has_Reveal_Animation;
+
+	protected function slug(): string {
+		return 'icon-list';
+	}
+
+	public function get_title(): string {
+		return esc_html__( 'Lista con iconos', 'consis-core' );
+	}
+
+	public function get_icon(): string {
+		return 'eicon-bullet-list';
+	}
+
+	protected function motion_children(): string {
+		return '.c-icon-list__item';
+	}
+
+	protected function register_controls(): void {
+		$this->start_controls_section( 'section_content', [ 'label' => esc_html__( 'Contenido', 'consis-core' ) ] );
+
+		$this->register_heading_content( 'title', [ 'label' => esc_html__( 'Título (opcional)', 'consis-core' ) ] );
+
+		$repeater = new Repeater();
+
+		$repeater->add_control(
+			'icon_type',
+			[
+				'label'   => esc_html__( 'Icono', 'consis-core' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'default' => 'icon',
+				'toggle'  => false,
+				'options' => [
+					'icon'  => [ 'title' => esc_html__( 'Icono', 'consis-core' ), 'icon' => 'eicon-star' ],
+					'image' => [ 'title' => esc_html__( 'Imagen / SVG', 'consis-core' ), 'icon' => 'eicon-image' ],
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'icon',
+			[
+				'label'     => esc_html__( 'Icono', 'consis-core' ),
+				'type'      => Controls_Manager::ICONS,
+				'default'   => [ 'value' => 'fas fa-check-circle', 'library' => 'fa-solid' ],
+				'condition' => [ 'icon_type' => 'icon' ],
+			]
+		);
+
+		$repeater->add_control(
+			'image',
+			[
+				'label'       => esc_html__( 'Imagen o SVG', 'consis-core' ),
+				'type'        => Controls_Manager::MEDIA,
+				'media_types' => [ 'image', 'svg' ],
+				'condition'   => [ 'icon_type' => 'image' ],
+			]
+		);
+
+		$repeater->add_control(
+			'text',
+			[
+				'label'   => esc_html__( 'Texto', 'consis-core' ),
+				'type'    => Controls_Manager::WYSIWYG,
+				'default' => esc_html__( 'Texto del elemento.', 'consis-core' ),
+			]
+		);
+
+		$this->add_control(
+			'items',
+			[
+				'label'       => esc_html__( 'Elementos', 'consis-core' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'title_field' => '{{{ text.replace(/<[^>]+>/g, "").slice(0, 48) }}}',
+				'default'     => [
+					[ 'text' => esc_html__( 'Primer elemento de la lista.', 'consis-core' ) ],
+					[ 'text' => esc_html__( 'Segundo elemento de la lista.', 'consis-core' ) ],
+					[ 'text' => esc_html__( 'Tercer elemento de la lista.', 'consis-core' ) ],
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_layout', [ 'label' => esc_html__( 'Diseño', 'consis-core' ) ] );
+
+		$this->add_control(
+			'variant',
+			[
+				'label'   => esc_html__( 'Variante', 'consis-core' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'light',
+				'options' => [
+					'light' => esc_html__( 'Clara (sobre fondo blanco)', 'consis-core' ),
+					'dark'  => esc_html__( 'Oscura (sobre fondo negro)', 'consis-core' ),
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'columns',
+			[
+				'label'          => esc_html__( 'Columnas', 'consis-core' ),
+				'type'           => Controls_Manager::SELECT,
+				'default'        => '1',
+				'tablet_default' => '1',
+				'mobile_default' => '1',
+				'options'        => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
+				'selectors'      => [ '{{WRAPPER}} .c-icon-list__items' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'row_gap',
+			[
+				'label'      => esc_html__( 'Separación vertical', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list__items' => 'row-gap: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'column_gap',
+			[
+				'label'      => esc_html__( 'Separación horizontal', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 120 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list__items' => 'column-gap: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_control(
+			'icon_position',
+			[
+				'label'     => esc_html__( 'Alineación del icono', 'consis-core' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => [
+					'start'  => [ 'title' => esc_html__( 'Arriba', 'consis-core' ), 'icon' => 'eicon-v-align-top' ],
+					'center' => [ 'title' => esc_html__( 'Centro', 'consis-core' ), 'icon' => 'eicon-v-align-middle' ],
+				],
+				'selectors' => [ '{{WRAPPER}} .c-icon-list__item' => 'align-items: {{VALUE}};' ],
+			]
+		);
+
+		$this->add_control(
+			'dividers',
+			[
+				'label' => esc_html__( 'Líneas divisorias', 'consis-core' ),
+				'type'  => Controls_Manager::SWITCHER,
+			]
+		);
+
+		$this->end_controls_section();
+
+		// Estilo.
+		$this->start_controls_section(
+			'section_style_title',
+			[
+				'label' => esc_html__( 'Título', 'consis-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+		$this->register_heading_style( 'title', '{{WRAPPER}} .c-icon-list__title', [ 'typography' => 'h3' ] );
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_style_icon',
+			[
+				'label' => esc_html__( 'Icono', 'consis-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_size',
+			[
+				'label'      => esc_html__( 'Tamaño', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem' ],
+				'range'      => [ 'px' => [ 'min' => 12, 'max' => 160 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list__icon' => '--icon-size: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_control(
+			'icon_color',
+			[
+				'label'     => esc_html__( 'Color', 'consis-core' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ '{{WRAPPER}} .c-icon-list__icon' => 'color: {{VALUE}}; fill: {{VALUE}};' ],
+			]
+		);
+
+		$this->add_control(
+			'icon_bg',
+			[
+				'label'     => esc_html__( 'Fondo del icono', 'consis-core' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ '{{WRAPPER}} .c-icon-list__icon' => 'background-color: {{VALUE}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_padding',
+			[
+				'label'      => esc_html__( 'Relleno del icono', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list__icon' => 'padding: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_radius',
+			[
+				'label'      => esc_html__( 'Radio del icono', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list__icon' => 'border-radius: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_gap',
+			[
+				'label'      => esc_html__( 'Separación icono / texto', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 60 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list__item' => 'column-gap: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_style_text',
+			[
+				'label' => esc_html__( 'Texto y elementos', 'consis-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'text_typography',
+				'selector' => '{{WRAPPER}} .c-icon-list__text',
+				'global'   => [ 'default' => 'globals/typography?id=text' ],
+			]
+		);
+
+		$this->add_control(
+			'text_color',
+			[
+				'label'     => esc_html__( 'Color del texto', 'consis-core' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ '{{WRAPPER}} .c-icon-list__text' => 'color: {{VALUE}};' ],
+			]
+		);
+
+		$this->add_control(
+			'divider_color',
+			[
+				'label'     => esc_html__( 'Color de las líneas', 'consis-core' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ '{{WRAPPER}} .c-icon-list' => '--divider-color: {{VALUE}};' ],
+				'condition' => [ 'dividers' => 'yes' ],
+			]
+		);
+
+		$this->register_card_style( 'item', '{{WRAPPER}} .c-icon-list__item', [ 'label' => esc_html__( 'Elemento', 'consis-core' ) ] );
+
+		$this->end_controls_section();
+
+		$this->register_theme_color_section();
+		$this->register_motion_section();
+	}
+}
