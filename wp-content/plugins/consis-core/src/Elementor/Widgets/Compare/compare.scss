@@ -1,0 +1,54 @@
+@use 'mixins' as *;
+
+.c-compare {
+  --compare-line: rgb(255 255 255 / 75%);
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 820px;
+
+  &__col {
+    padding: 22px 24px 18px;
+    color: #fff;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgb(0 0 0 / 22%);
+  }
+
+  &__col--left {
+    background: linear-gradient(160deg, var(--c-accent-deep, #203669) 0%, color-mix(in srgb, var(--c-accent-deep, #203669) 70%, #000) 100%);
+  }
+
+  &__col--right {
+    background: linear-gradient(135deg, var(--c-accent, #335dcb) 0%, var(--c-accent-2, #3f70dd) 60%, color-mix(in srgb, var(--c-accent-2, #3f70dd) 60%, #fff) 100%);
+  }
+
+  &__head {
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    min-height: 3.6em;
+    padding: 12px 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+
+    & + & { border-top: 1px solid var(--compare-line); }
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+
+    &__row { min-height: 0; }
+  }
+}

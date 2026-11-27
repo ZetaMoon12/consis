@@ -76,6 +76,32 @@ final class Tabs extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'tabs_align',
+			[
+				'label'     => esc_html__( 'Alineación de las pestañas', 'consis-core' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'space-around',
+				'options'   => [
+					'space-around' => esc_html__( 'Repartidas', 'consis-core' ),
+					'flex-start'   => esc_html__( 'Izquierda', 'consis-core' ),
+					'center'       => esc_html__( 'Centro', 'consis-core' ),
+				],
+				'selectors' => [ '{{WRAPPER}} .c-tabs__list' => 'justify-content: {{VALUE}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'range'      => [ 'px' => [ 'min' => 320, 'max' => 1400 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-tabs' => 'max-width: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
 		$this->add_responsive_control(
 			'image_column',
 			[

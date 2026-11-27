@@ -1,0 +1,121 @@
+@use 'mixins' as *;
+
+.c-steps-h-wrap { max-width: 820px; }
+
+.c-steps-h__heading {
+  margin: 0 0 18px;
+  color: inherit;
+}
+
+.c-steps-h {
+  --steps-h: 230px;
+  --steps-bar: 58px;
+
+  display: flex;
+  gap: 4px;
+  height: var(--steps-h);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex: 0 0 var(--steps-bar);
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    color: #fff;
+    border-radius: 6px;
+    transition: flex 520ms var(--ease-out, ease);
+
+    &.is-a { background: linear-gradient(90deg, var(--step-a) 0%, var(--step-a2) 100%); }
+    &.is-b { background: linear-gradient(90deg, var(--step-b) 0%, var(--step-b2) 100%); }
+    &.is-active { flex: 1 1 auto; }
+  }
+
+  .c-steps-h__toggle {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 12px 10px;
+    color: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+  }
+
+  &__item.is-active .c-steps-h__toggle {
+    padding: 16px 16px 4px;
+    cursor: default;
+  }
+
+  &__num { font-weight: 700; line-height: 1; }
+
+  &__title {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  // En las barras cerradas solo se ve el número (el título sigue para lectores de pantalla).
+  &__item:not(.is-active) &__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  &__body { display: none; padding: 0 16px 16px; }
+
+  &__item.is-active &__body {
+    display: block;
+    animation: c-steps-h-in 400ms 140ms var(--ease-out, ease) both;
+  }
+
+
+  &__text {
+    max-width: 44ch;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    height: auto;
+
+    &__item,
+    &__item.is-active { flex: none; }
+
+    .c-steps-h__toggle {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    &__item.is-active .c-steps-h__toggle { padding: 16px 16px 4px; }
+    &__title { white-space: normal; }
+
+    &__item:not(.is-active) &__title {
+      position: static;
+      width: auto;
+      height: auto;
+      clip: auto;
+    }
+  }
+}
+
+@keyframes c-steps-h-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}

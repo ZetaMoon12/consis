@@ -43,6 +43,15 @@ abstract class Widget_Base extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * ¿La instancia necesita el JS propio del widget? (p. ej. solo en modo carrusel).
+	 *
+	 * @param array<string, mixed> $settings Ajustes guardados.
+	 */
+	protected function needs_own_script( array $settings, bool $editor ): bool {
+		return true;
+	}
+
+	/**
 	 * Runtimes adicionales que necesita la instancia (p. ej. contadores).
 	 *
 	 * @param array<string, mixed> $settings Ajustes guardados.
@@ -102,7 +111,7 @@ abstract class Widget_Base extends \Elementor\Widget_Base {
 		$editor = self::is_editor() || ! $this->has_instance_data();
 		$traits   = $this->used_traits();
 
-		if ( Assets::widget_has( $this->slug(), 'js' ) ) {
+		if ( Assets::widget_has( $this->slug(), 'js' ) && $this->needs_own_script( $settings, $editor ) ) {
 			$deps[] = Assets::widget_handle( $this->slug() );
 		}
 

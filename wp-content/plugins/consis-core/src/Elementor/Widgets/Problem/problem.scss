@@ -1,0 +1,108 @@
+@use 'mixins' as *;
+
+.c-problem {
+  --problem-side: 300px;
+  --problem-top: calc(var(--consis-header-h, 76px) + 24px);
+  --problem-bullet: var(--c-accent, #335dcb);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--problem-side);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+
+  &__main { min-width: 0; }
+
+  &__title {
+    margin: 0 0 0.5em;
+    text-align: center;
+    color: inherit;
+  }
+
+  &__lead {
+    margin: 0 0 clamp(36px, 5vw, 64px);
+    text-align: center;
+    color: inherit;
+  }
+
+  &__content {
+    color: inherit;
+
+    h2,
+    h3,
+    h4 {
+      margin: 1.6em 0 0.6em;
+      color: inherit;
+    }
+
+    h2 { font-size: var(--fs-h3, 1.75rem); }
+    h3 { font-size: var(--fs-h5, 1.2rem); }
+
+    > :first-child { margin-top: 0; }
+
+    p { margin: 0 0 1em; }
+
+    strong { font-weight: 700; }
+  }
+
+  &--sticky &__side {
+    position: sticky;
+    top: var(--problem-top);
+  }
+
+  &__card {
+    display: grid;
+    gap: 18px;
+    padding: 18px 20px 20px;
+    color: var(--c-navy, #203669);
+    background: #fff;
+    border: 1.5px solid color-mix(in srgb, var(--c-accent, #335dcb) 45%, #fff);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgb(15 29 61 / 10%);
+  }
+
+  &__side-heading {
+    margin: 0 0 4px;
+    font-weight: 600;
+  }
+
+  &__side-text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  &__bullets {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    list-style: none;
+
+    li {
+      position: relative;
+      padding-left: 14px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0.45em;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        background: var(--problem-bullet);
+        border-radius: 50%;
+      }
+    }
+  }
+
+  &__cta { display: flex; justify-content: center; }
+
+  @include tablet-down {
+    grid-template-columns: minmax(0, 1fr);
+
+    &--sticky &__side { position: static; }
+    &__side { max-width: 420px; }
+  }
+}

@@ -46,6 +46,13 @@ final class Manager implements Service {
 		Widgets\Case_Cards\Case_Cards::class,
 		Widgets\Steps\Steps::class,
 		Widgets\Posts_Grid\Posts_Grid::class,
+		Widgets\Problem\Problem::class,
+		Widgets\Compare\Compare::class,
+		Widgets\Steps_H\Steps_H::class,
+		Widgets\Value_Chain\Value_Chain::class,
+		Widgets\Features\Features::class,
+		Widgets\Hub\Hub::class,
+		Widgets\Case_Inline\Case_Inline::class,
 	];
 
 	public function register(): void {

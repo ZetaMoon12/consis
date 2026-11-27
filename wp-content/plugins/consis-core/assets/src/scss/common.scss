@@ -196,3 +196,36 @@ a.c-card:hover,
 @media (prefers-reduced-motion: reduce) {
   .is-motion-pending { opacity: 1; }
 }
+
+// ---------------------------------------------------------------- Carruseles
+// Núcleo mínimo de Swiper (equivale a swiper/css, solo lo que se usa).
+.swiper {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.swiper-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  box-sizing: content-box;
+  width: 100%;
+  height: 100%;
+  transition-property: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.swiper-horizontal { touch-action: pan-y; }
+
+.swiper-slide {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: auto;
+  transition-property: transform;
+}
+

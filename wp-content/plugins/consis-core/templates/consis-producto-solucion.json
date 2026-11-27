@@ -1,0 +1,999 @@
+{
+    "version": "0.4",
+    "title": "Consis · Producto/Solución",
+    "type": "page",
+    "page_settings": {
+        "consis_theme_color": "azul",
+        "template": "elementor_header_footer"
+    },
+    "content": [
+        {
+            "id": "1240c70",
+            "elType": "container",
+            "settings": {
+                "content_width": "full",
+                "padding": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": true
+                },
+                "flex_gap": {
+                    "unit": "px",
+                    "size": 0,
+                    "column": "0",
+                    "row": "0"
+                }
+            },
+            "elements": [
+                {
+                    "id": "9ae0bd1",
+                    "elType": "widget",
+                    "settings": {
+                        "breadcrumb": "auto",
+                        "page_label": "Acsel Suite",
+                        "title_text": "Configura sin código,<br>integra sin reemplazar",
+                        "subtitle_text": "Acsel Suite administra el ciclo completo de tu operación aseguradora sobre una arquitectura no-code real, y se conecta a tu core legacy sin obligarte a reemplazarlo.",
+                        "btn1_text": "Solicitar demo",
+                        "btn1_link": {
+                            "url": "http://consis.local/contacto/"
+                        },
+                        "btn2_text": "Descargar ficha técnica",
+                        "btn2_link": {
+                            "url": "http://consis.local/contacto/"
+                        },
+                        "btn2_style": "light",
+                        "layout": "centered",
+                        "background": "dark",
+                        "media_type": "image",
+                        "media_image": {
+                            "id": 222,
+                            "url": "http://consis.local/wp-content/uploads/2026/11/hero-acsel-suite-anillo.webp"
+                        },
+                        "media_image_size": "full",
+                        "media_priority": "yes",
+                        "media_max_width": {
+                            "unit": "px",
+                            "size": 620
+                        },
+                        "min_height": {
+                            "unit": "px",
+                            "size": 0
+                        },
+                        "consis_motion": "none"
+                    },
+                    "elements": [],
+                    "widgetType": "consis-hero"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "92fa440",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "bg-network",
+                "flex_align_items": "flex-start",
+                "padding": {
+                    "unit": "px",
+                    "top": "96",
+                    "right": "24",
+                    "bottom": "96",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_tablet": {
+                    "unit": "px",
+                    "top": "72",
+                    "right": "24",
+                    "bottom": "72",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_mobile": {
+                    "unit": "px",
+                    "top": "56",
+                    "right": "20",
+                    "bottom": "56",
+                    "left": "20",
+                    "isLinked": false
+                },
+                "flex_gap": {
+                    "unit": "px",
+                    "size": 88,
+                    "column": "88",
+                    "row": "88"
+                },
+                "flex_gap_mobile": {
+                    "unit": "px",
+                    "size": 56,
+                    "column": "56",
+                    "row": "56"
+                }
+            },
+            "elements": [
+                {
+                    "id": "e3b927b",
+                    "elType": "widget",
+                    "settings": {
+                        "title_text": "Problema",
+                        "lead": "Los cores legacy son rígidos: cada producto nuevo, cada canal nuevo, cada ajuste regulatorio implica desarrollo a medida, con meses de espera. La alternativa más frecuente del mercado, el reemplazo completo del core, es una decisión de alto riesgo. Cerca de la mitad de los programas de reemplazo de core incumple el plazo o el presupuesto (Roland Berger, 2026).",
+                        "content": "<h2>Propuesta de valor</h2><p>Acsel Suite cubre toda la cadena de valor de tu operación, desde que un cliente pide una cotización hasta que se paga un siniestro o se liquida un reaseguro: mercadeo y canales de venta, adquisición de póliza, servicio a pólizas, siniestros y reaseguro, con la generación contable de cada movimiento ya integrada. Cada pieza se configura con Template Tool, sin depender de desarrollo, y se conecta a tu core legacy existente sin obligarte a reemplazarlo de una vez.</p><p>La misma plataforma cubre Generales, Vida y Accidentes, y Salud y Gastos Médicos, y dentro de cada una, decenas de ramos específicos, desde Automóviles y Responsabilidad Civil hasta Vida Universal o Seguro Oncológico. No necesitas un sistema distinto por cada línea que operes.</p>",
+                        "blocks": [
+                            {
+                                "heading": "Sectores y usuarios",
+                                "text": "Aseguradoras medianas a grandes en LATAM, en líneas de Riesgos Generales, Salud, Vida, Protección de Crédito y Fianzas.",
+                                "_id": "7ed51dd"
+                            },
+                            {
+                                "heading": "Proof points",
+                                "bullets": "39 años de trayectoria en LATAM\nMás de 160 implementaciones en más de 120 aseguradoras\nValidado por Celent en 3 categorías",
+                                "_id": "daa2003"
+                            }
+                        ],
+                        "btn_text": "Solicitar demo",
+                        "btn_link": {
+                            "url": "http://consis.local/contacto/"
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-problem"
+                },
+                {
+                    "id": "d4fbd70",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "La cadena de valor completa, en una sola plataforma",
+                        "intro": "Configuración de Productos (reglas de negocio)\nProcesos Masivos (batch)",
+                        "nodes": [
+                            {
+                                "title": "Cliente 360 y CRM",
+                                "subtitle": "Visión integral de cada tercero.",
+                                "_id": "d162bd8"
+                            },
+                            {
+                                "title": "Cotización y Suscripción",
+                                "subtitle": "Emisión multicanal.",
+                                "_id": "f84e72c"
+                            },
+                            {
+                                "title": "Emisión y Endosos",
+                                "subtitle": "Ciclo de vida completo.",
+                                "_id": "b054e35"
+                            },
+                            {
+                                "title": "UAA y Cobranzas",
+                                "subtitle": "Facturación e incentivos.",
+                                "_id": "b01812f"
+                            },
+                            {
+                                "title": "Contabilidad Granular",
+                                "subtitle": "Asientos hacia el ERP.",
+                                "_id": "03552f8"
+                            },
+                            {
+                                "title": "Siniestros",
+                                "subtitle": "Evaluación y reserva.",
+                                "_id": "e0d143d"
+                            },
+                            {
+                                "title": "Reaseguro",
+                                "subtitle": "Distribución automática.",
+                                "_id": "f1f20d3"
+                            }
+                        ]
+                    },
+                    "elements": [],
+                    "widgetType": "consis-value-chain"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "d2bf1f2",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "bg-dark-glow",
+                "flex_align_items": "flex-start",
+                "padding": {
+                    "unit": "px",
+                    "top": "96",
+                    "right": "24",
+                    "bottom": "96",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_tablet": {
+                    "unit": "px",
+                    "top": "72",
+                    "right": "24",
+                    "bottom": "72",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_mobile": {
+                    "unit": "px",
+                    "top": "56",
+                    "right": "20",
+                    "bottom": "56",
+                    "left": "20",
+                    "isLinked": false
+                },
+                "flex_gap": {
+                    "unit": "px",
+                    "size": 88,
+                    "column": "88",
+                    "row": "88"
+                },
+                "flex_gap_mobile": {
+                    "unit": "px",
+                    "size": 56,
+                    "column": "56",
+                    "row": "56"
+                }
+            },
+            "elements": [
+                {
+                    "id": "92ba561",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "¿Cuándo necesitas Acsel Suite?",
+                        "title_tag": "h2",
+                        "variant": "dark",
+                        "items": [
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-box-open",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Lanzar un producto nuevo o modificar uno existente toma trimestres, y cada cambio pasa por el proveedor o por un backlog de TI que nunca alcanza.</p>",
+                                "_id": "d3b5240"
+                            },
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-network-wired",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Operas más de un sistema core y el costo real está en las interfaces entre ellos y en el cierre que nunca cuadra a la primera.</p>",
+                                "_id": "beb4472"
+                            },
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-hand-holding",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Evaluaste reemplazar el core y el riesgo del proyecto frenó la decisión.</p>",
+                                "_id": "f5d4d05"
+                            },
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-microchip",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Tu junta pide capacidades de IA o canales digitales nuevos, y el diagnóstico honesto de tu equipo es que el core actual no los puede sostener.</p>",
+                                "_id": "eb378dd"
+                            }
+                        ],
+                        "icon_size": {
+                            "unit": "px",
+                            "size": 30
+                        },
+                        "row_gap": {
+                            "unit": "px",
+                            "size": 22
+                        },
+                        "text_typography_typography": "custom",
+                        "text_typography_font_size": {
+                            "unit": "px",
+                            "size": 15
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-icon-list"
+                },
+                {
+                    "id": "e131222",
+                    "elType": "widget",
+                    "settings": {
+                        "left_title": "Tu operación hoy",
+                        "right_title": "Con Acsel Suite",
+                        "rows": [
+                            {
+                                "left": "Cada producto nuevo es un proyecto de desarrollo de meses.",
+                                "right": "Tu equipo lo configura con Template Tool, con mayor autonomía.",
+                                "_id": "50b848e"
+                            },
+                            {
+                                "left": "Un sistema por línea de negocio, con interfaces entre ellos.",
+                                "right": "Todas las líneas sobre un mismo core, cero interfaces internas.",
+                                "_id": "84aa9c8"
+                            },
+                            {
+                                "left": "Cierre contable con conciliación manual entre core y ERP.",
+                                "right": "Asientos automáticos, rastreables hasta la póliza que los generó.",
+                                "_id": "265cec2"
+                            },
+                            {
+                                "left": "Cargues de bancaseguros procesados y conciliados a mano.",
+                                "right": "Parser Dinámico: miles de registros por corrida, con notificación automática.",
+                                "_id": "ce62613"
+                            }
+                        ]
+                    },
+                    "elements": [],
+                    "widgetType": "consis-compare"
+                },
+                {
+                    "id": "347c071",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "Beneficios",
+                        "title_tag": "h2",
+                        "variant": "dark",
+                        "items": [
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-stopwatch",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Reduce el tiempo de lanzamiento de nuevos productos, con un editor de reglas tipo asistente que no requiere programador.</p>",
+                                "_id": "3504c80"
+                            },
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-signal",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Baja el riesgo de una modernización de core: Factory, Claims, Mobile y Reaseguro se integran primero a tu core actual, y Acsel Suite completo llega de forma progresiva si tu operación lo necesita.</p>",
+                                "_id": "aff4dc2"
+                            },
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-search",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Da visibilidad completa del ciclo de póliza, con el 95% de las pantallas habilitadas para consulta cruzada entre emisión, cobranza y siniestros.</p>",
+                                "_id": "4faecb2"
+                            },
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-mobile-alt",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Opera con gestión de ventas omnicanal: productores, agencias, brokers, bancaseguros, canales digitales, contact centers y marketplaces, integrado a Acsel Mobile.</p>",
+                                "_id": "b172055"
+                            },
+                            {
+                                "icon_type": "icon",
+                                "icon": {
+                                    "value": "fas fa-file-invoice",
+                                    "library": "fa-solid"
+                                },
+                                "text": "<p>Absorbe grandes volúmenes: procesos batch documentados para cargues masivos y cobranza en rangos de miles de registros por corrida.</p>",
+                                "_id": "9766033"
+                            }
+                        ],
+                        "icon_size": {
+                            "unit": "px",
+                            "size": 30
+                        },
+                        "row_gap": {
+                            "unit": "px",
+                            "size": 22
+                        },
+                        "text_typography_typography": "custom",
+                        "text_typography_font_size": {
+                            "unit": "px",
+                            "size": 15
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-icon-list"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "6dece97",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "bg-network",
+                "flex_align_items": "flex-start",
+                "padding": {
+                    "unit": "px",
+                    "top": "96",
+                    "right": "24",
+                    "bottom": "96",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_tablet": {
+                    "unit": "px",
+                    "top": "72",
+                    "right": "24",
+                    "bottom": "72",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_mobile": {
+                    "unit": "px",
+                    "top": "56",
+                    "right": "20",
+                    "bottom": "56",
+                    "left": "20",
+                    "isLinked": false
+                },
+                "flex_gap": {
+                    "unit": "px",
+                    "size": 56,
+                    "column": "56",
+                    "row": "56"
+                },
+                "flex_gap_mobile": {
+                    "unit": "px",
+                    "size": 56,
+                    "column": "56",
+                    "row": "56"
+                }
+            },
+            "elements": [
+                {
+                    "id": "1036c1f",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "Funcionalidades",
+                        "items": [
+                            {
+                                "image": {
+                                    "id": 237,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-gestion-de-clientes-y-terceros.webp"
+                                },
+                                "title": "Gestión de clientes y terceros",
+                                "_id": "3254e62"
+                            },
+                            {
+                                "image": {
+                                    "id": 234,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-cotizacion-y-propuestas.webp"
+                                },
+                                "title": "Cotización y propuestas",
+                                "_id": "e364ccb"
+                            },
+                            {
+                                "image": {
+                                    "id": 244,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-suscripcion-y-emision.webp"
+                                },
+                                "title": "Suscripción y emisión",
+                                "_id": "82cbdc4"
+                            },
+                            {
+                                "image": {
+                                    "id": 229,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-bancaseguros-y-cargues-masivos.webp"
+                                },
+                                "title": "Bancaseguros y cargues masivos",
+                                "_id": "11fa0ae"
+                            },
+                            {
+                                "image": {
+                                    "id": 240,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-operaciones-generales.webp"
+                                },
+                                "title": "Operaciones generales",
+                                "_id": "92e9a5b"
+                            },
+                            {
+                                "image": {
+                                    "id": 230,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-cobranza-y-caja.webp"
+                                },
+                                "title": "Cobranza y caja",
+                                "_id": "67a0904"
+                            },
+                            {
+                                "image": {
+                                    "id": 238,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-modulo-actuarial.webp"
+                                },
+                                "title": "Módulo actuarial",
+                                "_id": "9b464c8"
+                            },
+                            {
+                                "image": {
+                                    "id": 236,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-endosos.webp"
+                                },
+                                "title": "Endosos",
+                                "_id": "40867c1"
+                            }
+                        ]
+                    },
+                    "elements": [],
+                    "widgetType": "consis-features"
+                },
+                {
+                    "id": "5c44ca9",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "Cuentas por pagar y estados de cuenta",
+                        "title_tag": "h3",
+                        "text": "<p>El Administrador Universal de Cuentas (UAA) consolida las transacciones financieras de cada tercero en un repositorio unificado, con liquidación neta y compensación automática. Cuentas por pagar 100% automáticas desde siniestros, reaseguro, devolución de primas y comisiones, y sincronización bidireccional con los módulos de Tesorería de tu ERP.</p>",
+                        "center_block": "",
+                        "title_typography_typography": "custom",
+                        "title_typography_font_size": {
+                            "unit": "px",
+                            "size": 20
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-text-block"
+                },
+                {
+                    "id": "333d530",
+                    "elType": "widget",
+                    "settings": {
+                        "title_text": "UAA: un solo estado de cuenta por tercero",
+                        "steps": [
+                            {
+                                "title": "Administrador Universal de Cuentas",
+                                "text": "Repositorio unificado por tercero, con liquidación neta y compensación automática.",
+                                "_id": "79e453f"
+                            },
+                            {
+                                "title": "Cuentas por pagar",
+                                "text": "100% automáticas desde siniestros, reaseguro, devolución de primas y comisiones.",
+                                "_id": "ee35724"
+                            },
+                            {
+                                "title": "Liquidación neta",
+                                "text": "Compensación automática entre lo que cada tercero debe y lo que se le adeuda.",
+                                "_id": "0adcbe4"
+                            },
+                            {
+                                "title": "Estado de cuenta",
+                                "text": "Un solo estado de cuenta por tercero, consultable desde todos los módulos.",
+                                "_id": "31d7f45"
+                            },
+                            {
+                                "title": "ERP externos",
+                                "text": "Sincronización bidireccional con los módulos corporativos de Tesorería.",
+                                "_id": "a57e0fa"
+                            }
+                        ],
+                        "max_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-steps-h"
+                },
+                {
+                    "id": "d4fd775",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "",
+                        "items": [
+                            {
+                                "image": {
+                                    "id": 232,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-consultas.webp"
+                                },
+                                "title": "Consultas",
+                                "_id": "1893488"
+                            },
+                            {
+                                "image": {
+                                    "id": 231,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-comisiones-bonos-e-incentivos.webp"
+                                },
+                                "title": "Comisiones, bonos e incentivos",
+                                "_id": "f05eae8"
+                            },
+                            {
+                                "image": {
+                                    "id": 242,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-reportes.webp"
+                                },
+                                "title": "Reportes",
+                                "_id": "7a6a53f"
+                            },
+                            {
+                                "image": {
+                                    "id": 235,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-documentos-digitales.webp"
+                                },
+                                "title": "Documentos digitales",
+                                "_id": "8a6faf7"
+                            },
+                            {
+                                "image": {
+                                    "id": 233,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-contabilidad.webp"
+                                },
+                                "title": "Contabilidad",
+                                "_id": "ff17727"
+                            },
+                            {
+                                "image": {
+                                    "id": 241,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-renovaciones-y-procesos-masivos.webp"
+                                },
+                                "title": "Renovaciones y procesos masivos",
+                                "_id": "9654c6c"
+                            },
+                            {
+                                "image": {
+                                    "id": 239,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-notificaciones.webp"
+                                },
+                                "title": "Notificaciones",
+                                "_id": "e0a2432"
+                            },
+                            {
+                                "image": {
+                                    "id": 243,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/suite-siniestros.webp"
+                                },
+                                "title": "Siniestros",
+                                "_id": "06a5c27"
+                            }
+                        ]
+                    },
+                    "elements": [],
+                    "widgetType": "consis-features"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "38cb56d",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "bg-dark-glow",
+                "flex_align_items": "flex-start",
+                "padding": {
+                    "unit": "px",
+                    "top": "96",
+                    "right": "24",
+                    "bottom": "96",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_tablet": {
+                    "unit": "px",
+                    "top": "72",
+                    "right": "24",
+                    "bottom": "72",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_mobile": {
+                    "unit": "px",
+                    "top": "56",
+                    "right": "20",
+                    "bottom": "56",
+                    "left": "20",
+                    "isLinked": false
+                },
+                "flex_gap": {
+                    "unit": "px",
+                    "size": 88,
+                    "column": "88",
+                    "row": "88"
+                },
+                "flex_gap_mobile": {
+                    "unit": "px",
+                    "size": 56,
+                    "column": "56",
+                    "row": "56"
+                }
+            },
+            "elements": [
+                {
+                    "id": "0cca90e",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "Arquitectura y tecnología",
+                        "subtitle_text": "Desarrollado 100% en Java Enterprise, interfaz web y app móvil, agnóstico de sistema operativo, base de datos y servidor. Consis es AWS FSI Partner, el primero de este tipo en LATAM. Autenticación bajo protocolo OAuth 2.0, con múltiples flujos de autorización. Multi-compañía, multi-idioma y multi-moneda de fábrica.",
+                        "head_align": "left",
+                        "tabs_align": "flex-start",
+                        "tabs": [
+                            {
+                                "label": "Configurador de plantillas",
+                                "text": "<p>Tres dimensiones de configuración (presentación, comportamiento, estructura) sobre categorías predefinidas: cláusulas, recargos, descuentos, planes de financiamiento, requisitos, ciclo de vida de póliza, workflow, tablas dinámicas, terceros, roles y fondos.</p>",
+                                "image": {
+                                    "id": 220,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/arquitectura-configurador-plantillas.webp"
+                                },
+                                "_id": "aba0aa4"
+                            },
+                            {
+                                "label": "Integración y APIs",
+                                "text": "<p>Servicios Web y API RESTful para conectarse a cualquier core legacy y a sistemas externos como SAP u Oracle ERP, con autenticación OAuth 2.0 y múltiples flujos de autorización.</p>",
+                                "image": {
+                                    "id": 221,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/arquitectura-integracion-apis.webp"
+                                },
+                                "_id": "4fecb09"
+                            },
+                            {
+                                "label": "Administración y seguridad",
+                                "text": "<p>Multi-compañía, multi-idioma y multi-moneda de fábrica, con roles y permisos por usuario y despliegue on-premise o en la nube. Consis es AWS FSI Partner, el primero de este tipo en LATAM.</p>",
+                                "image": {
+                                    "id": 219,
+                                    "url": "http://consis.local/wp-content/uploads/2026/11/arquitectura-administracion-seguridad.webp"
+                                },
+                                "_id": "1f07daf"
+                            }
+                        ],
+                        "image_column": {
+                            "unit": "%",
+                            "size": 50
+                        },
+                        "tab_typography_typography": "custom",
+                        "tab_typography_font_size": {
+                            "unit": "px",
+                            "size": 15
+                        },
+                        "title_typography_typography": "custom",
+                        "title_typography_font_size": {
+                            "unit": "px",
+                            "size": 32
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-tabs"
+                },
+                {
+                    "id": "1794457",
+                    "elType": "widget",
+                    "settings": {
+                        "title_text": "Integraciones",
+                        "text_text": "Se integra a cualquier core legacy existente sin reemplazo obligatorio. Los módulos Factory, Claims, Mobile y Reinsurance se conectan de forma nativa a Acsel Suite, y la aplicación completa se integra vía Servicios Web y API a sistemas externos como SAP u Oracle ERP.",
+                        "center_text": "ACSEL SUITE",
+                        "nodes": [
+                            {
+                                "icon": {
+                                    "value": "fas fa-puzzle-piece",
+                                    "library": "fa-solid"
+                                },
+                                "name": "Módulos Acsel",
+                                "_id": "1857dc3"
+                            },
+                            {
+                                "icon": {
+                                    "value": "fas fa-cloud-upload-alt",
+                                    "library": "fa-solid"
+                                },
+                                "name": "Nube",
+                                "_id": "40147ea"
+                            },
+                            {
+                                "label": "CORE",
+                                "name": "Core legacy",
+                                "_id": "0353b38"
+                            },
+                            {
+                                "icon": {
+                                    "value": "fas fa-globe",
+                                    "library": "fa-solid"
+                                },
+                                "name": "Sistemas externos",
+                                "_id": "02f4509"
+                            }
+                        ],
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-hub"
+                },
+                {
+                    "id": "d652810",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "Caso de éxito",
+                        "variant": "card",
+                        "logo": {
+                            "id": 33,
+                            "url": "http://consis.local/wp-content/uploads/2026/11/logo-interseguro.svg"
+                        },
+                        "client": "Grupo Financiero Intercorp · Perú",
+                        "tags": "Perú, Vida, Rentas Vitalicias y Bancaseguros, Acsel en Google Cloud",
+                        "text": "Interseguro migró su core de seguros a Google Cloud sin detener la operación. Líder en rentas vitalicias en Perú, opera su core sobre Acsel y modernizó su infraestructura pasando de Oracle Database, WebLogic y servidores on premise a AlloyDB for PostgreSQL, JBoss EAP y Google Cloud, sin reemplazar el core de seguros.",
+                        "btn_text": "Ver el caso completo",
+                        "btn_link": {
+                            "url": "http://consis.local/plataforma/casos-de-exito/"
+                        },
+                        "btn_style": "light"
+                    },
+                    "elements": [],
+                    "widgetType": "consis-case-inline"
+                },
+                {
+                    "id": "18c6d8e",
+                    "elType": "widget",
+                    "settings": {
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "px",
+                            "size": 820
+                        },
+                        "_element_width_mobile": "inherit",
+                        "_element_custom_width_mobile": {
+                            "unit": "%",
+                            "size": 100
+                        },
+                        "title_text": "Recursos",
+                        "title_tag": "h3",
+                        "text": "<p>Artículo relacionado: <a href=\"http://consis.local/recursos/blog/\"><strong>“¿No-code de verdad, o solo el nombre?”</strong></a></p>",
+                        "center_block": "",
+                        "title_typography_typography": "custom",
+                        "title_typography_font_size": {
+                            "unit": "px",
+                            "size": 18
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-text-block"
+                },
+                {
+                    "id": "52acdd4",
+                    "elType": "widget",
+                    "settings": {
+                        "title_text": "Preguntas frecuentes",
+                        "variant": "dark",
+                        "items": [
+                            {
+                                "question": "¿Acsel Suite reemplaza mi core actual?",
+                                "answer": "<p>Puede hacerlo o no, según lo que tu operación necesite. Acsel Suite se integra a tu core legacy existente sin obligarte a reemplazarlo, y también ofrecemos cambio de core completo cuando esa es la mejor decisión para tu aseguradora.</p>",
+                                "_id": "2795f79"
+                            },
+                            {
+                                "question": "¿Necesito desarrollo para configurar un producto nuevo?",
+                                "answer": "<p>No. Cada producto se configura con Template Tool, un editor de reglas tipo asistente que no requiere programador: cláusulas, recargos, descuentos, planes de financiamiento, requisitos y ciclo de vida de póliza.</p>",
+                                "_id": "4381ace"
+                            },
+                            {
+                                "question": "¿En qué infraestructura se despliega?",
+                                "answer": "<p>Acsel Suite está desarrollado 100% en Java Enterprise y es agnóstico de sistema operativo, base de datos y servidor, on-premise o en la nube. Consis es AWS FSI Partner, el primero de este tipo en LATAM.</p>",
+                                "_id": "ae49c68"
+                            },
+                            {
+                                "question": "¿Cómo se conecta a mis sistemas actuales (CRM, ERP)?",
+                                "answer": "<p>Vía Servicios Web y API RESTful a sistemas externos como SAP u Oracle ERP, con autenticación OAuth 2.0 y sincronización bidireccional con los módulos de Tesorería.</p>",
+                                "_id": "ab54993"
+                            }
+                        ],
+                        "max_width": {
+                            "unit": "px",
+                            "size": 1000
+                        },
+                        "_element_width": "initial",
+                        "_element_custom_width": {
+                            "unit": "%",
+                            "size": 100
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "consis-faq"
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

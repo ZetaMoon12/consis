@@ -22,7 +22,7 @@
   &__item {
     overflow: hidden;
     color: #fff;
-    background: rgb(51 93 203 / 22%);
+    background: color-mix(in srgb, var(--c-accent, #335dcb) 24%, transparent);
     border: 1px solid rgb(255 255 255 / 8%);
     border-radius: var(--r-sm, 8px);
     transition: background 320ms var(--ease-out, ease), box-shadow 320ms;

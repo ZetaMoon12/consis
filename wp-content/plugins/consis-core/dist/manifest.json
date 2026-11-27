@@ -1,4 +1,8 @@
 {
+  "_carousel-CTmM3_to.js": {
+    "file": "assets/carousel-CTmM3_to.js",
+    "name": "carousel"
+  },
   "_preload-helper-DUTjbZNf.js": {
     "file": "assets/preload-helper-DUTjbZNf.js",
     "name": "preload-helper"
@@ -37,7 +41,7 @@
     ]
   },
   "assets/src/scss/common.scss": {
-    "file": "assets/core-css-common-Bybt902O.css",
+    "file": "assets/core-css-common--npdhsnT.css",
     "name": "core-css-common",
     "names": [
       "core-css-common.css"
@@ -95,13 +99,16 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Card_Carousel/card-carousel.js": {
-    "file": "assets/widget-js-card-carousel-DHo1oBWn.js",
+    "file": "assets/widget-js-card-carousel-C1PsUt8G.js",
     "name": "widget-js-card-carousel",
     "src": "src/Elementor/Widgets/Card_Carousel/card-carousel.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_carousel-CTmM3_to.js"
+    ]
   },
   "src/Elementor/Widgets/Card_Carousel/card-carousel.scss": {
-    "file": "assets/widget-css-card-carousel-Fzw8oW69.css",
+    "file": "assets/widget-css-card-carousel-DclUhO9g.css",
     "name": "widget-css-card-carousel",
     "names": [
       "widget-css-card-carousel.css"
@@ -116,6 +123,24 @@
       "widget-css-case-cards.css"
     ],
     "src": "src/Elementor/Widgets/Case_Cards/case-cards.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Case_Inline/case-inline.scss": {
+    "file": "assets/widget-css-case-inline-DmIvo1LD.css",
+    "name": "widget-css-case-inline",
+    "names": [
+      "widget-css-case-inline.css"
+    ],
+    "src": "src/Elementor/Widgets/Case_Inline/case-inline.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Compare/compare.scss": {
+    "file": "assets/widget-css-compare-Cgwsl7Bk.css",
+    "name": "widget-css-compare",
+    "names": [
+      "widget-css-compare.css"
+    ],
+    "src": "src/Elementor/Widgets/Compare/compare.scss",
     "isEntry": true
   },
   "src/Elementor/Widgets/Cta/cta.scss": {
@@ -134,12 +159,30 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Faq/faq.scss": {
-    "file": "assets/widget-css-faq-1Syabsq4.css",
+    "file": "assets/widget-css-faq-DSiThSTI.css",
     "name": "widget-css-faq",
     "names": [
       "widget-css-faq.css"
     ],
     "src": "src/Elementor/Widgets/Faq/faq.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Features/features.js": {
+    "file": "assets/widget-js-features-BKyRNCd5.js",
+    "name": "widget-js-features",
+    "src": "src/Elementor/Widgets/Features/features.js",
+    "isEntry": true,
+    "imports": [
+      "_carousel-CTmM3_to.js"
+    ]
+  },
+  "src/Elementor/Widgets/Features/features.scss": {
+    "file": "assets/widget-css-features-CyGA8FV8.css",
+    "name": "widget-css-features",
+    "names": [
+      "widget-css-features.css"
+    ],
+    "src": "src/Elementor/Widgets/Features/features.scss",
     "isEntry": true
   },
   "src/Elementor/Widgets/Footer/footer.scss": {
@@ -190,6 +233,15 @@
     "src": "src/Elementor/Widgets/Hero/hero.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Hub/hub.scss": {
+    "file": "assets/widget-css-hub-F1GQmHdz.css",
+    "name": "widget-css-hub",
+    "names": [
+      "widget-css-hub.css"
+    ],
+    "src": "src/Elementor/Widgets/Hub/hub.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Icon_List/icon-list.scss": {
     "file": "assets/widget-css-icon-list-BoaklE6i.css",
     "name": "widget-css-icon-list",
@@ -223,6 +275,15 @@
     "src": "src/Elementor/Widgets/Posts_Grid/posts-grid.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Problem/problem.scss": {
+    "file": "assets/widget-css-problem-_KaBDK9t.css",
+    "name": "widget-css-problem",
+    "names": [
+      "widget-css-problem.css"
+    ],
+    "src": "src/Elementor/Widgets/Problem/problem.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Routes/routes.scss": {
     "file": "assets/widget-css-routes-eVL5GQRX.css",
     "name": "widget-css-routes",
@@ -250,6 +311,21 @@
     "src": "src/Elementor/Widgets/Steps/steps.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Steps_H/steps-h.js": {
+    "file": "assets/widget-js-steps-h-Nj0vREm_.js",
+    "name": "widget-js-steps-h",
+    "src": "src/Elementor/Widgets/Steps_H/steps-h.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Steps_H/steps-h.scss": {
+    "file": "assets/widget-css-steps-h-Bu7aBRiw.css",
+    "name": "widget-css-steps-h",
+    "names": [
+      "widget-css-steps-h.css"
+    ],
+    "src": "src/Elementor/Widgets/Steps_H/steps-h.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Tabs/tabs.js": {
     "file": "assets/widget-js-tabs-CqoEshbM.js",
     "name": "widget-js-tabs",
@@ -257,7 +333,7 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Tabs/tabs.scss": {
-    "file": "assets/widget-css-tabs-DbcUuNoP.css",
+    "file": "assets/widget-css-tabs-CIrBFCvN.css",
     "name": "widget-css-tabs",
     "names": [
       "widget-css-tabs.css"
@@ -272,6 +348,15 @@
       "widget-css-text-block.css"
     ],
     "src": "src/Elementor/Widgets/Text_Block/text-block.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Value_Chain/value-chain.scss": {
+    "file": "assets/widget-css-value-chain-fbA4Bs8P.css",
+    "name": "widget-css-value-chain",
+    "names": [
+      "widget-css-value-chain.css"
+    ],
+    "src": "src/Elementor/Widgets/Value_Chain/value-chain.scss",
     "isEntry": true
   }
 }

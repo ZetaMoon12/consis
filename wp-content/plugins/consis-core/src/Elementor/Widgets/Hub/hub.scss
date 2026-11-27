@@ -1,0 +1,98 @@
+@use 'mixins' as *;
+
+.c-hub {
+  --hub-line: color-mix(in srgb, var(--c-accent, #335dcb) 55%, #fff);
+  --hub-icon: var(--c-navy, #203669);
+
+  max-width: 820px;
+
+  &--diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 48px);
+  }
+
+  &--right &__diagram { order: 2; }
+
+  &--text {
+    max-width: 620px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__diagram {
+    position: relative;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+    justify-self: center;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border: 1.5px solid var(--hub-line);
+      border-radius: 50%;
+    }
+  }
+
+  &__center,
+  &__node {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--hub-icon);
+    background: #fff;
+    border: 2px solid var(--hub-line);
+    border-radius: 50%;
+    box-shadow: 0 8px 22px rgb(15 29 61 / 18%);
+  }
+
+  &__center {
+    top: 50%;
+    left: 50%;
+    width: 40%;
+    aspect-ratio: 1;
+    padding: 6%;
+    font-weight: 800;
+    transform: translate(-50%, -50%);
+
+    img { width: 100%; height: auto; }
+  }
+
+  &__node {
+    top: var(--y);
+    left: var(--x);
+    width: 22%;
+    aspect-ratio: 1;
+    padding: 4%;
+    transform: translate(-50%, -50%);
+
+    svg,
+    img {
+      width: 60%;
+      height: 60%;
+      fill: currentColor;
+      object-fit: contain;
+    }
+  }
+
+  &__node-label { font-weight: 700; }
+
+  &__title {
+    margin: 0 0 12px;
+    color: inherit;
+  }
+
+  &__text {
+    margin: 0;
+    color: inherit;
+  }
+
+  @include mobile {
+    &--diagram { grid-template-columns: minmax(0, 1fr); }
+    &--right &__diagram { order: 0; }
+    &__diagram { width: min(100%, 280px); }
+  }
+}
