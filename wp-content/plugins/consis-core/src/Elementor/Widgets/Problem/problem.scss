@@ -12,6 +12,15 @@
 
   &__main { min-width: 0; }
 
+  &--no-side {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 860px;
+    margin-inline: auto;
+  }
+
+  &--no-side &__content h2,
+  &--no-side &__content h3 { text-align: center; }
+
   &__title {
     margin: 0 0 0.5em;
     text-align: center;

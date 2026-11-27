@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 $consis_items    = is_array( $settings['items'] ?? null ) ? $settings['items'] : [];
 $consis_carousel = 'carousel' === ( $settings['layout'] ?? 'grid' );
-$consis_variant  = 'photo' === ( $settings['variant'] ?? 'illustration' ) ? 'photo' : 'illustration';
+$consis_variant  = in_array( $settings['variant'] ?? 'illustration', [ 'illustration', 'photo', 'horizontal', 'text' ], true ) ? $settings['variant'] : 'illustration';
 if ( ! $consis_items ) {
 	return;
 }
@@ -45,10 +45,12 @@ $consis_extra = $consis_carousel ? [ 'data-consis-carousel' => (string) wp_json_
 								<?php echo wp_get_attachment_image( (int) $consis_item['image']['id'], 'medium_large', false, [ 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(max-width: 767px) 90vw, 400px' ] ); ?>
 							</span>
 						<?php endif; ?>
+						<span class="c-features__body">
 						<span class="c-features__title"><?php echo esc_html( (string) ( $consis_item['title'] ?? '' ) ); ?></span>
 						<?php if ( '' !== trim( (string) ( $consis_item['text'] ?? '' ) ) ) : ?>
 							<span class="c-features__text"><?php echo esc_html( $consis_item['text'] ); ?></span>
 						<?php endif; ?>
+						</span>
 					</<?php echo tag_escape( $consis_tag ); ?>>
 				</li>
 			<?php endforeach; ?>

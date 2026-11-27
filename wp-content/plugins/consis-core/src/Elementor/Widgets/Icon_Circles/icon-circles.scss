@@ -1,0 +1,81 @@
+@use 'mixins' as *;
+
+.c-circles__title {
+  margin: 0 0 28px;
+  color: inherit;
+}
+
+.c-circles {
+  --circles-per-row: 4;
+  --circle-size: 150px;
+  --circle-c1: var(--c-accent-deep, #203669);
+  --circle-c2: var(--c-accent, #335dcb);
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 24px;
+  max-width: 820px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex: 0 0 calc((100% - (var(--circles-per-row) - 1) * 24px) / var(--circles-per-row));
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  &__circle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, var(--circle-size));
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    &.is-drawn {
+      color: #fff;
+      background: linear-gradient(120deg, var(--circle-c1) 0%, var(--circle-c2) 100%);
+      box-shadow: 6px 6px 0 color-mix(in srgb, var(--circle-c2) 45%, #fff), 0 12px 24px rgb(15 29 61 / 18%);
+
+      svg { width: 42%; height: 42%; fill: currentColor; }
+    }
+  }
+
+  &--inside &__circle .c-circles__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12%;
+    font-weight: 600;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  &--inside &__circle.is-drawn svg { display: none; }
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  @include mobile {
+    gap: 14px;
+
+    &__item { flex-basis: calc((100% - (var(--circles-per-row) - 1) * 14px) / var(--circles-per-row)); }
+  }
+}

@@ -56,7 +56,9 @@
     top: var(--y);
     left: var(--x);
     display: grid;
+    width: max-content;
     min-width: 140px;
+    max-width: 210px;
     padding: 8px 16px;
     color: #fff;
     text-align: center;
@@ -92,7 +94,9 @@
 
     &__node {
       position: static;
+      width: auto;
       min-width: 0;
+      max-width: none;
       text-align: left;
       transform: none;
     }

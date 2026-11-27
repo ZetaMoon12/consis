@@ -97,6 +97,8 @@ final class Features extends Widget_Base {
 				'options' => [
 					'illustration' => esc_html__( 'Ilustración arriba, título abajo', 'consis-core' ),
 					'photo'        => esc_html__( 'Foto a sangre + título y texto', 'consis-core' ),
+					'horizontal'   => esc_html__( 'Imagen a la izquierda, texto a la derecha', 'consis-core' ),
+					'text'         => esc_html__( 'Solo texto (tarjeta con borde)', 'consis-core' ),
 				],
 			]
 		);

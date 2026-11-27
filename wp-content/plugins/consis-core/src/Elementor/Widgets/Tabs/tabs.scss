@@ -98,4 +98,5 @@
 
 .c-tabs__list[hidden] { display: none; }
 
-.c-tabs__panel.is-image-only { grid-template-columns: minmax(0, 1fr); }
+.c-tabs__panel.is-image-only,
+.c-tabs__panel.is-text-only { grid-template-columns: minmax(0, 1fr); }

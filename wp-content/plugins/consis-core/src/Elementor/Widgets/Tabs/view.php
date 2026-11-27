@@ -31,7 +31,7 @@ $consis_uid  = 'tabs-' . $widget->get_id();
 		foreach ( $consis_tabs as $consis_i => $consis_tab ) :
 			$consis_has_body = '' !== trim( (string) ( $consis_tab['title'] ?? '' ) . wp_strip_all_tags( (string) ( $consis_tab['text'] ?? '' ) ) . (string) ( $consis_tab['highlight'] ?? '' ) );
 			?>
-			<div class="c-tabs__panel<?php echo $consis_has_body ? '' : ' is-image-only'; ?> elementor-repeater-item-<?php echo esc_attr( (string) ( $consis_tab['_id'] ?? '' ) ); ?>" role="tabpanel" id="<?php echo esc_attr( "{$consis_uid}-p{$consis_i}" ); ?>" aria-labelledby="<?php echo esc_attr( "{$consis_uid}-t{$consis_i}" ); ?>" tabindex="0"<?php echo 0 === $consis_i ? '' : ' hidden'; ?>>
+			<div class="c-tabs__panel<?php echo $consis_has_body ? '' : ' is-image-only'; ?><?php echo empty( $consis_tab['image']['id'] ) ? ' is-text-only' : ''; ?> elementor-repeater-item-<?php echo esc_attr( (string) ( $consis_tab['_id'] ?? '' ) ); ?>" role="tabpanel" id="<?php echo esc_attr( "{$consis_uid}-p{$consis_i}" ); ?>" aria-labelledby="<?php echo esc_attr( "{$consis_uid}-t{$consis_i}" ); ?>" tabindex="0"<?php echo 0 === $consis_i ? '' : ' hidden'; ?>>
 				<?php if ( $consis_has_body ) : ?>
 				<div class="c-tabs__body">
 					<?php if ( '' !== trim( (string) ( $consis_tab['title'] ?? '' ) ) ) : ?>

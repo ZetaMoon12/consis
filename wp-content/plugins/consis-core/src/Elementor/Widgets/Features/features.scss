@@ -108,7 +108,39 @@
   &--photo &__title,
   &--photo &__text { padding-inline: 4px; }
 
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  // Imagen a la izquierda (Soporte).
+  &--horizontal &__card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  &--horizontal &__media { height: 170px; margin: 0; }
+
+  // Tarjeta horizontal sin imagen: el texto ocupa todo el ancho.
+  &--horizontal &__card:not(:has(.c-features__media)) { grid-template-columns: minmax(0, 1fr); align-content: start; }
+
+  // Solo texto (entregables de Consultoría).
+  &--text &__card {
+    padding: 22px 20px;
+    background: transparent;
+    border-color: var(--c-accent, #335dcb);
+  }
+
+  &--text &__title { font-size: 1rem; }
+  &--text &__text { font-size: 0.875rem; }
+
   @include mobile {
     &__media { height: 180px; }
+    &--horizontal &__card { grid-template-columns: minmax(0, 1fr); }
   }
 }

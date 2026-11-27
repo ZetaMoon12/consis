@@ -13,8 +13,9 @@ declare(strict_types=1);
 defined( 'ABSPATH' ) || exit;
 
 $consis_blocks = is_array( $settings['blocks'] ?? null ) ? $settings['blocks'] : [];
+$consis_side   = $consis_blocks || '' !== trim( (string) ( $settings['btn_text'] ?? '' ) );
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-problem', 'yes' === ( $settings['sticky'] ?? 'yes' ) ? 'c-problem--sticky' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-problem', 'yes' === ( $settings['sticky'] ?? 'yes' ) ? 'c-problem--sticky' : '', $consis_side ? '' : 'c-problem--no-side' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="c-problem__main">
 		<?php $widget->render_heading( 'title', 'c-problem__title', $settings ); ?>
 		<?php if ( '' !== trim( (string) ( $settings['lead'] ?? '' ) ) ) : ?>
@@ -25,7 +26,7 @@ $consis_blocks = is_array( $settings['blocks'] ?? null ) ? $settings['blocks'] :
 		<?php endif; ?>
 	</div>
 
-	<?php if ( $consis_blocks || '' !== trim( (string) ( $settings['btn_text'] ?? '' ) ) ) : ?>
+	<?php if ( $consis_side ) : ?>
 		<aside class="c-problem__side">
 			<div class="c-problem__card">
 				<?php foreach ( $consis_blocks as $consis_block ) : ?>
