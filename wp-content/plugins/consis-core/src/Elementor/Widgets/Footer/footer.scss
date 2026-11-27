@@ -1,0 +1,115 @@
+@use 'mixins' as *;
+
+.c-footer {
+  --footer-text: #fff;
+  --footer-hover: var(--c-accent-2, #3f70dd);
+  --footer-line: rgb(255 255 255 / 70%);
+
+  color: var(--footer-text);
+
+  &.c-bg--dark {
+    background-image:
+      radial-gradient(40% 90% at 100% 0%, var(--c-glow, rgb(51 93 203 / 55%)) 0%, transparent 70%),
+      radial-gradient(35% 90% at 0% 100%, var(--c-glow, rgb(51 93 203 / 55%)) 0%, transparent 70%);
+  }
+
+  &__inner {
+    width: 100%;
+    max-width: calc(var(--container, 1200px) + var(--sp-gutter, 24px) * 2);
+    margin-inline: auto;
+    padding: clamp(40px, 5vw, 64px) var(--sp-gutter, 24px) 28px;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 4fr);
+    gap: clamp(32px, 4vw, 64px);
+    padding-bottom: clamp(32px, 4vw, 56px);
+    border-bottom: 1px solid var(--footer-line);
+
+    @include tablet-down { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  &__logo {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: inherit;
+    text-decoration: none;
+
+    img {
+      display: block;
+      width: 176px;
+      height: auto;
+    }
+  }
+
+  &__logo-text { font-size: 1.25rem; font-weight: 800; }
+
+  &__tagline {
+    max-width: 22ch;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    opacity: 0.9;
+  }
+
+  &__cols {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  &__col-title {
+    margin: 0 0 18px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  &__list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__list a,
+  &__legal a {
+    font-size: 0.8125rem;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.92;
+    transition: color 200ms, opacity 200ms;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--footer-hover);
+      opacity: 1;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 20px;
+    font-size: 0.8125rem;
+  }
+
+  &__copy { margin: 0; }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li + li::before {
+      content: '·';
+      margin-inline: 0.35em;
+    }
+  }
+}

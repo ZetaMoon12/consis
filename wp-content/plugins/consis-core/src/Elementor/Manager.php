@@ -32,6 +32,8 @@ final class Manager implements Service {
 		Widgets\Cta\Cta::class,
 		Widgets\Icon_List\Icon_List::class,
 		Widgets\Faq\Faq::class,
+		Widgets\Header\Header::class,
+		Widgets\Footer\Footer::class,
 	];
 
 	public function register(): void {

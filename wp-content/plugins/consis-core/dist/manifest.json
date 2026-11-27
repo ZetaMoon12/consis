@@ -95,6 +95,30 @@
     "src": "src/Elementor/Widgets/Faq/faq.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Footer/footer.scss": {
+    "file": "assets/widget-css-footer-D3NM4iYF.css",
+    "name": "widget-css-footer",
+    "names": [
+      "widget-css-footer.css"
+    ],
+    "src": "src/Elementor/Widgets/Footer/footer.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Header/header.js": {
+    "file": "assets/widget-js-header-DLDMfNtE.js",
+    "name": "widget-js-header",
+    "src": "src/Elementor/Widgets/Header/header.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Header/header.scss": {
+    "file": "assets/widget-css-header-CEwKdhrj.css",
+    "name": "widget-css-header",
+    "names": [
+      "widget-css-header.css"
+    ],
+    "src": "src/Elementor/Widgets/Header/header.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Hero/hero.scss": {
     "file": "assets/widget-css-hero-CgjCvTvz.css",
     "name": "widget-css-hero",
