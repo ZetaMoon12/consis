@@ -1,0 +1,23 @@
+# Ignorar todo por defecto (core de WordPress, wp-config.php, uploads, etc.)
+/*
+!/.gitignore
+!/README.md
+
+# Solo se versionan el tema y el plugin propios
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/consis/
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/consis-core/
+
+# Nunca versionar
+wp-config.php
+wp-content/uploads/
+node_modules/
+vendor/
+*.log
+.DS_Store
+Thumbs.db
