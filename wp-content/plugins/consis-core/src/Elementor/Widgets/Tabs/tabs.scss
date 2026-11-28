@@ -100,3 +100,10 @@
 
 .c-tabs__panel.is-image-only,
 .c-tabs__panel.is-text-only { grid-template-columns: minmax(0, 1fr); }
+
+// El panel es enfocable (patrón ARIA de pestañas): indicador de foco visible.
+.c-tabs__panel:focus-visible {
+  outline: 3px solid var(--c-accent-2, #3f70dd);
+  outline-offset: 4px;
+  border-radius: 12px;
+}

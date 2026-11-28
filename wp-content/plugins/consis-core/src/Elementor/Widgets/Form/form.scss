@@ -3,7 +3,7 @@
 // Formulario Consis: capa de estilos del sistema sobre Fluent Forms.
 .c-form {
   --f-text: var(--c-navy, #203669);
-  --f-muted: var(--c-text-muted, #5b6b84);
+  --f-muted: #4a5870;
   --f-field: #fff;
   --f-border: var(--c-border, #cedae2);
   --f-focus: var(--c-accent, #335dcb);
@@ -103,7 +103,7 @@
   .ff-el-tc label,
   .ff_tc_label { font-size: 0.8125rem; color: var(--f-muted); }
 
-  .ff-el-tc a { color: var(--f-focus); }
+  .ff-el-tc a { color: var(--f-focus); text-decoration: underline; text-underline-offset: 2px; }
 
   .ff-el-is-error .ff-el-form-control { border-color: #d6293e; }
   .error.text-danger { margin-top: 6px; font-size: 0.8125rem; color: #d6293e; }

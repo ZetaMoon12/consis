@@ -87,6 +87,16 @@ final class Performance implements Service {
 		}
 	}
 
+	/**
+	 * Quita el JS del frontend de Elementor (~140 KB con jQuery y jQuery UI).
+	 * jQuery solo se imprime si otro script lo requiere (p. ej. Fluent Forms).
+	 */
+	public function dequeue_elementor_js(): void {
+		foreach ( [ 'elementor-frontend', 'elementor-frontend-modules', 'elementor-webpack-runtime', 'elementor-waypoints', 'jquery-ui-core', 'elementor-dialog', 'share-link', 'swiper', 'e-sticky' ] as $handle ) {
+			wp_dequeue_script( $handle );
+		}
+	}
+
 	public function dequeue_fluentform_editor_js(): void {
 		wp_dequeue_script( 'fluentform-elementor' );
 		wp_dequeue_style( 'fluentform-elementor-widget' );
@@ -104,6 +114,13 @@ final class Performance implements Service {
 			wp_dequeue_style( 'fluentform-elementor-widget' );
 			// Fluent Forms lo encola al registrar widgets (a veces después de este hook).
 			add_action( 'wp_print_footer_scripts', [ $this, 'dequeue_fluentform_editor_js' ], 9 );
+		}
+
+		// JS del frontend de Elementor: los widgets Consis no lo necesitan (su JS
+		// es propio y no depende de jQuery). Solo hace falta en el editor y en la
+		// vista previa. Filtro para reactivarlo si se usa un widget nativo con JS.
+		if ( ! is_elementor_editing() && ! isset( $_GET['elementor-preview'] ) && ! apply_filters( 'consis_keep_elementor_frontend_js', false ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			add_action( 'wp_print_footer_scripts', [ $this, 'dequeue_elementor_js' ], 1 );
 		}
 
 		if ( ! is_singular() || ! is_built_with_elementor( (int) get_queried_object_id() ) ) {
