@@ -30,6 +30,8 @@ final class Entries implements Service {
 	public function register(): void {
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue' ], 20 );
 		add_filter( 'body_class', [ $this, 'body_class' ] );
+		// Títulos de archivo sin el prefijo "Archivos:" / "Categoría:".
+		add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
 	}
 
 	public static function applies(): bool {

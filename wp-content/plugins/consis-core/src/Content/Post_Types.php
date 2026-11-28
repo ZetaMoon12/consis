@@ -27,6 +27,7 @@ final class Post_Types implements Service {
 	public const LINE     = 'consis_line';
 
 	public function register(): void {
+		add_action( 'init', [ $this, 'register_taxonomies' ], 4 );
 		add_action( 'init', [ $this, 'register_types' ], 5 );
 		add_filter( 'enter_title_here', [ $this, 'title_placeholder' ], 10, 2 );
 	}
@@ -74,6 +75,13 @@ final class Post_Types implements Service {
 			]
 		);
 
+	}
+
+	/**
+	 * Las taxonomías se registran antes que el CPT: sus reglas (casos/pais/…)
+	 * deben preceder a las del tipo casos/{slug}.
+	 */
+	public function register_taxonomies(): void {
 		register_taxonomy(
 			self::COUNTRY,
 			[ self::CASE ],
