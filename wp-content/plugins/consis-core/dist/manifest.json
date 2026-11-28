@@ -227,6 +227,15 @@
     "src": "src/Elementor/Widgets/Footer/footer.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Form/form.scss": {
+    "file": "assets/widget-css-form-nL1RABbP.css",
+    "name": "widget-css-form",
+    "names": [
+      "widget-css-form.css"
+    ],
+    "src": "src/Elementor/Widgets/Form/form.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Globe/globe.js": {
     "file": "assets/widget-js-globe-A-jfrn23.js",
     "name": "widget-js-globe",
@@ -308,6 +317,24 @@
     "src": "src/Elementor/Widgets/Logos/logos.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Media_List/media-list.scss": {
+    "file": "assets/widget-css-media-list-BDBtAA5q.css",
+    "name": "widget-css-media-list",
+    "names": [
+      "widget-css-media-list.css"
+    ],
+    "src": "src/Elementor/Widgets/Media_List/media-list.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Module_Puzzle/module-puzzle.scss": {
+    "file": "assets/widget-css-module-puzzle-B3kk6faV.css",
+    "name": "widget-css-module-puzzle",
+    "names": [
+      "widget-css-module-puzzle.css"
+    ],
+    "src": "src/Elementor/Widgets/Module_Puzzle/module-puzzle.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Posts_Grid/posts-grid.scss": {
     "file": "assets/widget-css-posts-grid-BnEaw-zH.css",
     "name": "widget-css-posts-grid",
@@ -342,6 +369,30 @@
       "widget-css-routes.css"
     ],
     "src": "src/Elementor/Widgets/Routes/routes.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Spotlight/spotlight.scss": {
+    "file": "assets/widget-css-spotlight-CEBzWGEz.css",
+    "name": "widget-css-spotlight",
+    "names": [
+      "widget-css-spotlight.css"
+    ],
+    "src": "src/Elementor/Widgets/Spotlight/spotlight.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Stacked_Layers/stacked-layers.js": {
+    "file": "assets/widget-js-stacked-layers-D7SIpD9B.js",
+    "name": "widget-js-stacked-layers",
+    "src": "src/Elementor/Widgets/Stacked_Layers/stacked-layers.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Stacked_Layers/stacked-layers.scss": {
+    "file": "assets/widget-css-stacked-layers-8RLMuP0n.css",
+    "name": "widget-css-stacked-layers",
+    "names": [
+      "widget-css-stacked-layers.css"
+    ],
+    "src": "src/Elementor/Widgets/Stacked_Layers/stacked-layers.scss",
     "isEntry": true
   },
   "src/Elementor/Widgets/Stats/stats.scss": {

@@ -1,0 +1,144 @@
+@use 'mixins' as *;
+
+// Formulario Consis: capa de estilos del sistema sobre Fluent Forms.
+.c-form {
+  --f-text: var(--c-navy, #203669);
+  --f-muted: var(--c-text-muted, #5b6b84);
+  --f-field: #fff;
+  --f-border: var(--c-border, #cedae2);
+  --f-focus: var(--c-accent, #335dcb);
+
+  width: 100%;
+  max-width: 760px;
+  scroll-margin-top: 110px;
+  color: var(--f-text);
+
+  &--card {
+    padding: clamp(26px, 4vw, 44px);
+    background: #fff;
+    border: 1.5px solid color-mix(in srgb, var(--c-accent, #335dcb) 30%, #fff);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgb(4 8 20 / 12%);
+  }
+
+  &--dark {
+    --f-text: #fff;
+    --f-muted: rgb(255 255 255 / 70%);
+    --f-field: rgb(255 255 255 / 6%);
+    --f-border: rgb(255 255 255 / 22%);
+
+    padding: clamp(26px, 4vw, 44px);
+    background: #05070b radial-gradient(70% 80% at 0% 0%, var(--c-glow, rgb(51 93 203 / 45%)), transparent 60%);
+    border: 1.5px solid color-mix(in srgb, var(--c-accent-2, #3f70dd) 40%, transparent);
+    border-radius: 24px;
+  }
+
+  &__head {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  &__title { margin: 0; color: inherit; }
+  &__intro { margin: 0; color: var(--f-muted); }
+
+  &__note {
+    margin: 16px 0 0;
+    font-size: 0.8125rem;
+    color: var(--f-muted);
+  }
+
+  &__empty {
+    padding: 24px;
+    text-align: center;
+    border: 1.5px dashed var(--f-border);
+    border-radius: 12px;
+  }
+
+  // ------------------------------------------------------------ Fluent Forms
+  .frm-fluent-form fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+
+  .ff-el-group {
+    flex: 1 1 100%;
+    margin-bottom: 18px;
+  }
+
+  .ff-el-group.ff-consis-half { flex-basis: calc(50% - 10px); }
+
+  .ff-el-input--label label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--f-text);
+  }
+
+  .ff-el-is-required.asterisk-right label::after { color: var(--f-focus); }
+
+  .ff-el-form-control {
+    min-height: 48px;
+    padding: 11px 16px;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--f-text);
+    background-color: var(--f-field);
+    border: 1px solid var(--f-border);
+    border-radius: 12px;
+    transition: border-color 160ms, box-shadow 160ms;
+
+    &::placeholder { color: var(--f-muted); opacity: 0.8; }
+
+    &:focus {
+      border-color: var(--f-focus);
+      outline: none;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--f-focus) 18%, transparent);
+    }
+  }
+
+  select.ff-el-form-control { padding-right: 40px; }
+  textarea.ff-el-form-control { min-height: 120px; }
+
+  .ff-el-tc label,
+  .ff_tc_label { font-size: 0.8125rem; color: var(--f-muted); }
+
+  .ff-el-tc a { color: var(--f-focus); }
+
+  .ff-el-is-error .ff-el-form-control { border-color: #d6293e; }
+  .error.text-danger { margin-top: 6px; font-size: 0.8125rem; color: #d6293e; }
+
+  .ff-btn-submit,
+  .ff_submit_btn_wrapper .ff-btn {
+    min-height: 50px;
+    padding: 12px 30px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff !important;
+    background: linear-gradient(90deg, var(--c-accent-deep, #203669), var(--c-accent, #335dcb)) !important;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px var(--c-glow, rgb(51 93 203 / 35%));
+    transition: transform 160ms, box-shadow 160ms;
+
+    &:hover { transform: translateY(-1px); }
+  }
+
+  .ff-message-success {
+    padding: 22px 24px;
+    color: var(--f-text);
+    background: color-mix(in srgb, var(--c-accent, #335dcb) 8%, var(--f-field));
+    border: 1px solid color-mix(in srgb, var(--c-accent, #335dcb) 35%, transparent);
+    border-radius: 16px;
+    box-shadow: none;
+
+    p { margin: 0; }
+    p + p { margin-top: 6px; }
+  }
+
+  @include mobile {
+    .ff-el-group.ff-consis-half { flex-basis: 100%; }
+  }
+}
+
+:where(.elementor-widget-consis-form) { width: 100%; }

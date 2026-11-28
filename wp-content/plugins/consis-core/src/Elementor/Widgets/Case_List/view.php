@@ -22,6 +22,9 @@ $consis_labels = [
 ?>
 <div <?php echo $widget->root_attributes( [ 'c-case-list' ], $settings, [ 'data-single' => 'yes' === ( $settings['single_open'] ?? '' ) ? 'true' : 'false' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings ); ?>
+	<?php if ( '' === trim( (string) ( $settings['title_text'] ?? '' ) ) ) : ?>
+		<h2 class="screen-reader-text"><?php esc_html_e( 'Casos de éxito', 'consis-core' ); ?></h2>
+	<?php endif; ?>
 
 	<?php if ( $filters ) : ?>
 		<div class="c-case-list__filters" role="group" aria-label="<?php esc_attr_e( 'Filtrar casos', 'consis-core' ); ?>">

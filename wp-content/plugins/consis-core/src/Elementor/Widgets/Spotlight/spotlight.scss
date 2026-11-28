@@ -1,0 +1,90 @@
+@use 'mixins' as *;
+
+.c-spot {
+  --spot-img: 200px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--spot-img) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 56px);
+  color: #fff;
+  background-color: #05070b;
+  background-image:
+    radial-gradient(70% 90% at 0% 0%, var(--c-glow, rgb(51 93 203 / 55%)) 0%, transparent 60%),
+    radial-gradient(50% 60% at 100% 100%, color-mix(in srgb, var(--c-accent, #335dcb) 35%, transparent) 0%, transparent 70%);
+  border: 1.5px solid color-mix(in srgb, var(--c-accent-2, #3f70dd) 40%, transparent);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgb(4 8 20 / 30%);
+
+  &--img-right { grid-template-columns: minmax(0, 1fr) var(--spot-img); }
+  &--img-right &__media { order: 2; }
+  &--noimg { grid-template-columns: minmax(0, 1fr); }
+
+  &__media {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    perspective: 900px;
+  }
+
+  .c-spot__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__shadow {
+    width: 70%;
+    height: 14px;
+    margin-top: 14px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--c-accent-2, #3f70dd) 70%, transparent), transparent);
+    filter: blur(2px);
+  }
+
+  &__media--spin .c-spot__img { animation: c-spot-spin 6s linear infinite; }
+  &__media--float .c-spot__img { animation: c-spot-float 5s ease-in-out infinite; }
+
+  &__body {
+    display: grid;
+    gap: 14px;
+  }
+
+  &__title { margin: 0; color: inherit; }
+
+  &__text {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    opacity: 0.92;
+
+    p { margin: 0; }
+    p + p { margin-top: 0.9em; }
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 22px;
+
+    &__media { max-width: calc(var(--spot-img) * 0.7); margin-inline: auto; }
+    &--img-right &__media { order: 0; }
+  }
+
+  @include reduced-motion {
+    &__media--spin .c-spot__img,
+    &__media--float .c-spot__img { animation: none; }
+  }
+}
+
+@keyframes c-spot-spin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes c-spot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}

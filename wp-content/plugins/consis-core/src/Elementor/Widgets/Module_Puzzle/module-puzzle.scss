@@ -1,0 +1,123 @@
+@use 'mixins' as *;
+
+.c-puzzle {
+  --pz-main-1: #5aa7f5;
+  --pz-main-2: #1c3a8a;
+  --pz-knob: 64px;
+  --pz-gap: 6px;
+
+  width: 100%;
+  max-width: 720px;
+
+  &__title { margin: 0 0 16px; color: inherit; }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(220px, auto));
+    gap: var(--pz-gap);
+  }
+
+  &__piece {
+    --pz-color: #335dcb;
+
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    padding: 28px 24px 24px 34px;
+    color: var(--c-navy, #203669);
+    text-decoration: none;
+    background: #fff;
+    border: 1.5px solid color-mix(in srgb, var(--pz-color) 70%, #fff);
+    border-radius: 6px;
+    transition: transform 240ms var(--ease-out, ease), box-shadow 240ms;
+
+    &::before,
+    &::after {
+      position: absolute;
+      z-index: 2;
+      width: var(--pz-knob);
+      height: var(--pz-knob);
+      content: none;
+      background: inherit;
+      border: inherit;
+      border-radius: 50%;
+    }
+  }
+
+  a.c-puzzle__piece:hover,
+  a.c-puzzle__piece:focus-visible {
+    z-index: 3;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgb(4 8 20 / 16%);
+  }
+
+  &__piece--main {
+    grid-row: 1 / 3;
+    align-content: center;
+    padding: 34px 30px;
+    color: #fff;
+    background: linear-gradient(180deg, var(--pz-main-1) 0%, var(--pz-main-2) 100%);
+    border: 0;
+
+    // Pestaña hacia la pieza 1.
+    &::after {
+      top: 25%;
+      right: calc(var(--pz-knob) / -2 - var(--pz-gap) / 2);
+      content: '';
+      background: color-mix(in srgb, var(--pz-main-1) 55%, var(--pz-main-2));
+      transform: translateY(-50%);
+      clip-path: inset(0 0 0 50%);
+    }
+  }
+
+  // Pieza 1: pestañas a la derecha (2) y abajo (3).
+  &__piece--1 {
+    &::after { top: 50%; right: calc(var(--pz-knob) / -2 - var(--pz-gap) / 2); content: ''; transform: translateY(-50%); clip-path: inset(0 0 0 50%); }
+    &::before { bottom: calc(var(--pz-knob) / -2 - var(--pz-gap) / 2); left: 50%; content: ''; transform: translateX(-50%); clip-path: inset(50% 0 0 0); }
+  }
+
+  // Pieza 2: pestaña abajo (4).
+  &__piece--2::before { bottom: calc(var(--pz-knob) / -2 - var(--pz-gap) / 2); left: 50%; content: ''; transform: translateX(-50%); clip-path: inset(50% 0 0 0); }
+
+  // Pieza 3: pestañas a la izquierda (principal) y derecha (4).
+  &__piece--3 {
+    &::before { top: 50%; left: calc(var(--pz-knob) / -2 - var(--pz-gap) / 2); content: ''; transform: translateY(-50%); clip-path: inset(0 50% 0 0); }
+    &::after { top: 50%; right: calc(var(--pz-knob) / -2 - var(--pz-gap) / 2); content: ''; transform: translateY(-50%); clip-path: inset(0 0 0 50%); }
+  }
+
+  &__logo img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 54px;
+  }
+
+  &__piece--main &__logo img { height: 70px; }
+
+  &__name { font-size: 1.375rem; font-weight: 800; }
+
+  &__text {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  &__piece--main &__text { margin-top: 18px; font-size: 1.0625rem; }
+
+  @include mobile {
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+
+    &__piece--main { grid-row: auto; }
+
+    &__piece {
+      padding: 24px 22px;
+
+      &::before,
+      &::after { content: none !important; }
+    }
+  }
+}

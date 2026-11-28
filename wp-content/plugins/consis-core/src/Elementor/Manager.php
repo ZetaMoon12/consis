@@ -58,6 +58,11 @@ final class Manager implements Service {
 		Widgets\Case_List\Case_List::class,
 		Widgets\Blog_Grid\Blog_Grid::class,
 		Widgets\Resource_Cards\Resource_Cards::class,
+		Widgets\Stacked_Layers\Stacked_Layers::class,
+		Widgets\Module_Puzzle\Module_Puzzle::class,
+		Widgets\Spotlight\Spotlight::class,
+		Widgets\Media_List\Media_List::class,
+		Widgets\Form\Form::class,
 	];
 
 	public function register(): void {

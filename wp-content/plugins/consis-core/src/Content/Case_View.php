@@ -148,7 +148,7 @@ final class Case_View {
 			<?php endif; ?>
 			<?php foreach ( $blocks as $consis_b ) : ?>
 				<div class="c-case__block c-case__block--<?php echo esc_attr( $consis_b[2] ); ?>">
-					<h4 class="c-case__label"><?php echo esc_html( $consis_b[0] ); ?></h4>
+					<h3 class="c-case__label"><?php echo esc_html( $consis_b[0] ); ?></h3>
 					<p><?php echo esc_html( $consis_b[1] ); ?></p>
 				</div>
 			<?php endforeach; ?>
@@ -165,7 +165,7 @@ final class Case_View {
 		}
 		?>
 		<div class="c-case__section">
-			<h4 class="c-case__label"><?php esc_html_e( 'Antes y después', 'consis-core' ); ?></h4>
+			<h3 class="c-case__label"><?php esc_html_e( 'Antes y después', 'consis-core' ); ?></h3>
 			<div class="c-case__compare">
 				<?php foreach ( [ 'before', 'after' ] as $consis_side ) : ?>
 					<div class="c-case__col c-case__col--<?php echo esc_attr( $consis_side ); ?>">
@@ -194,7 +194,7 @@ final class Case_View {
 		}
 		?>
 		<div class="c-case__section">
-			<h4 class="c-case__label"><?php esc_html_e( 'Los resultados', 'consis-core' ); ?></h4>
+			<h3 class="c-case__label"><?php esc_html_e( 'Los resultados', 'consis-core' ); ?></h3>
 			<ul class="c-case__results" role="list">
 				<?php foreach ( $case['results'] as $consis_r ) : ?>
 					<li class="c-case__result<?php echo $consis_r['icon'] ? ' has-icon' : ''; ?>">

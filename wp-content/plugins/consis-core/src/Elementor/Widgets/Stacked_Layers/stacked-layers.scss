@@ -1,0 +1,64 @@
+@use 'mixins' as *;
+
+.c-layers {
+  --layers-step: 19.8%;
+
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+
+  &__stack {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    grid-area: 1 / 1;
+    // El margen superior en % se calcula sobre el ancho: el paso es constante.
+    margin-top: calc(var(--i) * var(--layers-step));
+  }
+
+  &__layer {
+    display: block;
+    transition: transform 280ms var(--ease-out, ease), filter 280ms;
+  }
+
+  a.c-layers__layer:hover,
+  a.c-layers__layer:focus-visible {
+    transform: translateY(-10px);
+    filter: drop-shadow(0 14px 18px rgb(4 8 20 / 25%));
+  }
+
+  .c-layers__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 760 / 280;
+    font-weight: 700;
+    background: var(--c-border, #cedae2);
+    border-radius: 12px;
+  }
+
+  // Animación de apilado (la activa stacked-layers.js al entrar en pantalla).
+  &.is-animated.is-pending &__item {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+
+  &.is-animated &__item {
+    transition: opacity 500ms var(--ease-out, ease), transform 700ms cubic-bezier(.2, .9, .25, 1.15);
+    transition-delay: calc(var(--i) * 160ms);
+  }
+
+  @include reduced-motion {
+    &.is-animated.is-pending &__item { opacity: 1; transform: none; }
+    &.is-animated &__item { transition: none; }
+  }
+}
