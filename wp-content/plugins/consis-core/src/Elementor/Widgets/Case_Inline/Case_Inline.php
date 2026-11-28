@@ -65,7 +65,24 @@ final class Case_Inline extends Widget_Base {
 			]
 		);
 
-		$this->add_control( 'post_id', [ 'label' => esc_html__( 'ID del caso', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'condition' => [ 'source' => 'post' ] ] );
+		$this->add_control( 'post_id', [ 'label' => esc_html__( 'Caso', 'consis-core' ), 'type' => Controls_Manager::SELECT2, 'options' => \Consis\Core\Content\Repository::case_options(), 'label_block' => true, 'condition' => [ 'source' => 'post' ] ] );
+		$this->add_control(
+			'post_text',
+			[
+				'label'     => esc_html__( 'Texto a mostrar', 'consis-core' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'summary',
+				'options'   => [
+					'summary'  => esc_html__( 'Resumen (extracto del caso)', 'consis-core' ),
+					'headline' => esc_html__( 'Titular', 'consis-core' ),
+					'custom'   => esc_html__( 'Texto propio', 'consis-core' ),
+				],
+				'condition' => [ 'source' => 'post' ],
+			]
+		);
+		$this->add_control( 'post_custom_text', [ 'label' => esc_html__( 'Texto propio', 'consis-core' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 4, 'condition' => [ 'source' => 'post', 'post_text' => 'custom' ] ] );
+		$this->add_control( 'post_results', [ 'label' => esc_html__( 'Mostrar resultados', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'default' => '', 'condition' => [ 'source' => 'post' ] ] );
+		$this->add_control( 'post_link', [ 'label' => esc_html__( 'Enlazar al caso completo', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'condition' => [ 'source' => 'post' ] ] );
 
 		$this->add_control( 'logo', [ 'label' => esc_html__( 'Logo del cliente', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'image', 'svg' ], 'condition' => [ 'source' => 'manual' ] ] );
 		$this->add_control( 'client', [ 'label' => esc_html__( 'Cliente', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'condition' => [ 'source' => 'manual' ] ] );
@@ -127,16 +144,36 @@ final class Case_Inline extends Widget_Base {
 		];
 
 		$post_id = (int) ( $settings['post_id'] ?? 0 );
-		if ( 'post' === ( $settings['source'] ?? 'manual' ) && $post_id && self::CPT === get_post_type( $post_id ) ) {
+		$link    = '';
+		$data    = 'post' === ( $settings['source'] ?? 'manual' ) && $post_id ? \Consis\Core\Content\Repository::case( $post_id ) : null;
+		if ( $data ) {
+			$mode = (string) ( $settings['post_text'] ?? 'summary' );
 			$case = [
-				'logo'    => (int) get_post_thumbnail_id( $post_id ),
-				'client'  => get_the_title( $post_id ),
-				'tags'    => wp_get_post_terms( $post_id, [ 'consis_country', 'consis_line' ], [ 'fields' => 'names' ] ) ?: [],
-				'text'    => get_the_excerpt( $post_id ),
-				'results' => [],
+				'logo'    => 'card' === ( $settings['variant'] ?? 'plain' ) ? (int) $data['logo'] : 0,
+				'client'  => trim( $data['name'] . ( '' !== $data['country_label'] ? ' · ' . $data['country_label'] : '' ) ),
+				'tags'    => $data['tags'],
+				'text'    => 'custom' === $mode ? (string) ( $settings['post_custom_text'] ?? '' ) : ( 'headline' === $mode ? $data['headline'] : $data['summary'] ),
+				'results' => 'yes' === ( $settings['post_results'] ?? '' ) ? wp_list_pluck( $data['results'], 'title' ) : [],
 			];
+			if ( 'yes' === ( $settings['post_link'] ?? '' ) ) {
+				$link = $this->case_list_url( $data );
+			}
 		}
 
-		return [ 'case' => $case ];
+		return [
+			'case' => $case,
+			'link' => $link,
+		];
+	}
+
+	/**
+	 * Enlace al caso dentro de la página Casos de éxito (ancla), o a su single.
+	 *
+	 * @param array<string, mixed> $data Caso.
+	 */
+	private function case_list_url( array $data ): string {
+		$page = get_page_by_path( 'plataforma/casos-de-exito' );
+
+		return $page ? get_permalink( $page ) . '#case-' . $data['slug'] : (string) $data['url'];
 	}
 }

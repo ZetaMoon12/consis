@@ -83,6 +83,15 @@
     "src": "src/Elementor/Widgets/Badges/badges.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Blog_Grid/blog-grid.scss": {
+    "file": "assets/widget-css-blog-grid-C_J2B5Bz.css",
+    "name": "widget-css-blog-grid",
+    "names": [
+      "widget-css-blog-grid.css"
+    ],
+    "src": "src/Elementor/Widgets/Blog_Grid/blog-grid.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Business_Lines/business-lines.js": {
     "file": "assets/widget-js-business-lines-Dzyy3mnF.js",
     "name": "widget-js-business-lines",
@@ -126,12 +135,27 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Case_Inline/case-inline.scss": {
-    "file": "assets/widget-css-case-inline-DmIvo1LD.css",
+    "file": "assets/widget-css-case-inline-Gt1-aU0e.css",
     "name": "widget-css-case-inline",
     "names": [
       "widget-css-case-inline.css"
     ],
     "src": "src/Elementor/Widgets/Case_Inline/case-inline.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Case_List/case-list.js": {
+    "file": "assets/widget-js-case-list-BJcgGsYN.js",
+    "name": "widget-js-case-list",
+    "src": "src/Elementor/Widgets/Case_List/case-list.js",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Case_List/case-list.scss": {
+    "file": "assets/widget-css-case-list-CI8okoaz.css",
+    "name": "widget-css-case-list",
+    "names": [
+      "widget-css-case-list.css"
+    ],
+    "src": "src/Elementor/Widgets/Case_List/case-list.scss",
     "isEntry": true
   },
   "src/Elementor/Widgets/Compare/compare.scss": {
@@ -300,6 +324,15 @@
       "widget-css-problem.css"
     ],
     "src": "src/Elementor/Widgets/Problem/problem.scss",
+    "isEntry": true
+  },
+  "src/Elementor/Widgets/Resource_Cards/resource-cards.scss": {
+    "file": "assets/widget-css-resource-cards-9QslWTde.css",
+    "name": "widget-css-resource-cards",
+    "names": [
+      "widget-css-resource-cards.css"
+    ],
+    "src": "src/Elementor/Widgets/Resource_Cards/resource-cards.scss",
     "isEntry": true
   },
   "src/Elementor/Widgets/Routes/routes.scss": {

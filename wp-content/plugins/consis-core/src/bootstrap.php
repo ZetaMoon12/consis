@@ -39,6 +39,9 @@ unset( $consis_core_autoload );
 
 Plugin::instance()
 	->add( PostTypes\Layout::class )
+	->add( Content\Post_Types::class )
+	->add( Content\Fields::class )
+	->add( Content\Repository::class )
 	->add( Support\Assets::class )
 	->add( Elementor\Manager::class )
 	->add( Cli\Commands::class )

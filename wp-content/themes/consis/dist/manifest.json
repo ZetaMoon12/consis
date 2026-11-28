@@ -13,5 +13,14 @@
     ],
     "src": "src/scss/main.scss",
     "isEntry": true
+  },
+  "src/scss/widgets/entry.scss": {
+    "file": "assets/css-entry-alInLDu1.css",
+    "name": "css-entry",
+    "names": [
+      "css-entry.css"
+    ],
+    "src": "src/scss/widgets/entry.scss",
+    "isEntry": true
   }
 }

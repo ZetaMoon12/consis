@@ -1,0 +1,221 @@
+<?php
+/**
+ * Widget Tarjetas de recursos: eventos (CPT), reportes (CPT) o tarjetas
+ * manuales (Consis University, accesos de Recursos), en tres disposiciones:
+ *  - feature: imagen grande con botón superpuesto y texto debajo.
+ *  - cards:   tarjetas blancas con título, texto y enlace con flecha.
+ *  - tiles:   mosaicos de color (degradado por tarjeta).
+ *
+ * @package Consis\Core
+ */
+
+declare(strict_types=1);
+
+namespace Consis\Core\Elementor\Widgets\Resource_Cards;
+
+use Consis\Core\Content\Post_Types;
+use Consis\Core\Content\Repository;
+use Consis\Core\Elementor\Base\Widget_Base;
+use Consis\Core\Elementor\Traits\Has_Button;
+use Consis\Core\Elementor\Traits\Has_Heading;
+use Consis\Core\Elementor\Traits\Has_Reveal_Animation;
+use Consis\Core\Elementor\Traits\Has_Section;
+use Elementor\Controls_Manager;
+use Elementor\Repeater;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Resource_Cards extends Widget_Base {
+
+	use Has_Heading;
+	use Has_Button;
+	use Has_Section;
+	use Has_Reveal_Animation;
+
+	protected function slug(): string {
+		return 'resource-cards';
+	}
+
+	public function get_title(): string {
+		return esc_html__( 'Tarjetas de recursos', 'consis-core' );
+	}
+
+	public function get_icon(): string {
+		return 'eicon-gallery-grid';
+	}
+
+	protected function motion_children(): string {
+		return '.c-res__item';
+	}
+
+	protected function is_dynamic_content(): bool {
+		return 'manual' !== ( $this->raw_settings()['source'] ?? 'manual' );
+	}
+
+	protected function register_controls(): void {
+		$this->start_controls_section( 'section_head', [ 'label' => esc_html__( 'Encabezado y botón', 'consis-core' ) ] );
+		$this->register_section_content( [ 'align' => 'center' ] );
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_items', [ 'label' => esc_html__( 'Tarjetas', 'consis-core' ) ] );
+
+		$this->add_control(
+			'source',
+			[
+				'label'   => esc_html__( 'Origen', 'consis-core' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'manual',
+				'options' => [
+					'manual'  => esc_html__( 'Manual', 'consis-core' ),
+					'events'  => esc_html__( 'Eventos (próximos)', 'consis-core' ),
+					'past'    => esc_html__( 'Eventos (pasados)', 'consis-core' ),
+					'reports' => esc_html__( 'Reportes', 'consis-core' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'layout',
+			[
+				'label'   => esc_html__( 'Disposición', 'consis-core' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'cards',
+				'options' => [
+					'feature' => esc_html__( 'Destacado (imagen grande)', 'consis-core' ),
+					'cards'   => esc_html__( 'Tarjetas', 'consis-core' ),
+					'tiles'   => esc_html__( 'Mosaicos de color', 'consis-core' ),
+				],
+			]
+		);
+
+		$this->add_control( 'limit', [ 'label' => esc_html__( 'Máximo', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'default' => 6, 'min' => 1, 'max' => 24, 'condition' => [ 'source!' => 'manual' ] ] );
+		$this->add_control( 'link_text', [ 'label' => esc_html__( 'Texto del enlace', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => '', 'description' => esc_html__( 'Vacío: “Descargar reporte” / botón del evento.', 'consis-core' ), 'condition' => [ 'source!' => 'manual' ] ] );
+		$this->add_control( 'empty_text', [ 'label' => esc_html__( 'Texto sin elementos', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Muy pronto anunciaremos nuevas fechas.', 'condition' => [ 'source!' => 'manual' ] ] );
+
+		$repeater = new Repeater();
+		$repeater->add_control( 'image', [ 'label' => esc_html__( 'Imagen', 'consis-core' ), 'type' => Controls_Manager::MEDIA ] );
+		$repeater->add_control( 'eyebrow', [ 'label' => esc_html__( 'Antetítulo', 'consis-core' ), 'type' => Controls_Manager::TEXT ] );
+		$repeater->add_control( 'title', [ 'label' => esc_html__( 'Título', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Título' ] );
+		$repeater->add_control( 'text', [ 'label' => esc_html__( 'Texto', 'consis-core' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3 ] );
+		$repeater->add_control( 'link_text', [ 'label' => esc_html__( 'Texto del enlace', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Ver más' ] );
+		$repeater->add_control( 'link', [ 'label' => esc_html__( 'Enlace', 'consis-core' ), 'type' => Controls_Manager::URL ] );
+		$repeater->add_control( 'color_1', [ 'label' => esc_html__( 'Color 1 (mosaicos)', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'default' => '#1f7436' ] );
+		$repeater->add_control( 'color_2', [ 'label' => esc_html__( 'Color 2 (mosaicos)', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'default' => '#3fb456' ] );
+
+		$this->add_control(
+			'items',
+			[
+				'label'       => esc_html__( 'Tarjetas', 'consis-core' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'title_field' => '{{{ title }}}',
+				'default'     => [ [ 'title' => 'Título', 'text' => 'Texto de la tarjeta.' ] ],
+				'condition'   => [ 'source' => 'manual' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'columns',
+			[
+				'label'          => esc_html__( 'Columnas', 'consis-core' ),
+				'type'           => Controls_Manager::SELECT,
+				'default'        => '3',
+				'tablet_default' => '2',
+				'mobile_default' => '1',
+				'options'        => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
+				'selectors'      => [ '{{WRAPPER}} .c-res__grid' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));' ],
+				'condition'      => [ 'layout!' => 'feature' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'focal_y',
+			[
+				'label'       => esc_html__( 'Encuadre vertical de la imagen', 'consis-core' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ '%' ],
+				'range'       => [ '%' => [ 'min' => 0, 'max' => 100 ] ],
+				'default'     => [ 'unit' => '%', 'size' => 50 ],
+				'description' => esc_html__( '0% muestra la parte superior; 100%, la inferior.', 'consis-core' ),
+				'selectors'   => [ '{{WRAPPER}} .c-res__img, {{WRAPPER}} .c-res__thumb' => 'object-position: 50% {{SIZE}}%;' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 320, 'max' => 1400 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-res' => 'max-width: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->register_section_style();
+		$this->register_motion_section();
+	}
+
+	/**
+	 * @param array<string, mixed> $settings Ajustes.
+	 * @return array<string, mixed>
+	 */
+	protected function view_data( array $settings ): array {
+		$source = (string) ( $settings['source'] ?? 'manual' );
+		$limit  = max( 1, (int) ( $settings['limit'] ?? 6 ) );
+		$link   = trim( (string) ( $settings['link_text'] ?? '' ) );
+		$items  = [];
+
+		if ( in_array( $source, [ 'events', 'past' ], true ) && post_type_exists( Post_Types::EVENT ) ) {
+			foreach ( array_slice( Repository::events( 'past' === $source ? 'past' : 'upcoming' ), 0, $limit ) as $e ) {
+				$items[] = [
+					'_id'       => 'e' . $e['id'],
+					'image'     => $e['image'],
+					'eyebrow'   => implode( ' · ', array_filter( [ $e['dates'], $e['place'] ] ) ),
+					'title'     => $e['title'],
+					'text'      => implode( ' ', array_filter( [ $e['summary'], $e['stand'] ? $e['stand'] . '.' : '' ] ) ),
+					'link_text' => $e['past'] ? '' : ( $link ?: $e['cta_text'] ),
+					'url'       => $e['cta_url'],
+					'c1'        => '',
+					'c2'        => '',
+				];
+			}
+		} elseif ( 'reports' === $source && post_type_exists( Post_Types::REPORT ) ) {
+			foreach ( array_slice( Repository::reports(), 0, $limit ) as $r ) {
+				$items[] = [
+					'_id'       => 'r' . $r['id'],
+					'image'     => $r['image'],
+					'eyebrow'   => '',
+					'title'     => $r['title'],
+					'text'      => $r['description'],
+					'link_text' => $link ?: ( $r['is_free'] ? __( 'Descargar reporte', 'consis-core' ) : __( 'Solicitar reporte', 'consis-core' ) ),
+					'url'       => $r['download'],
+					'c1'        => '',
+					'c2'        => '',
+				];
+			}
+		} else {
+			foreach ( (array) ( $settings['items'] ?? [] ) as $i ) {
+				$items[] = [
+					'_id'       => (string) ( $i['_id'] ?? '' ),
+					'image'     => (int) ( $i['image']['id'] ?? 0 ),
+					'eyebrow'   => (string) ( $i['eyebrow'] ?? '' ),
+					'title'     => (string) ( $i['title'] ?? '' ),
+					'text'      => (string) ( $i['text'] ?? '' ),
+					'link_text' => (string) ( $i['link_text'] ?? '' ),
+					'url'       => (string) ( $i['link']['url'] ?? '' ),
+					'c1'        => sanitize_hex_color( (string) ( $i['color_1'] ?? '' ) ) ?: '',
+					'c2'        => sanitize_hex_color( (string) ( $i['color_2'] ?? '' ) ) ?: '',
+				];
+			}
+		}
+
+		return [
+			'items'  => $items,
+			'layout' => in_array( $settings['layout'] ?? '', [ 'feature', 'cards', 'tiles' ], true ) ? $settings['layout'] : 'cards',
+			'empty'  => 'manual' !== $source ? (string) ( $settings['empty_text'] ?? '' ) : '',
+		];
+	}
+}

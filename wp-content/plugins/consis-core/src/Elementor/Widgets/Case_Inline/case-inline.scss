@@ -70,3 +70,10 @@
     color: #fff;
   }
 }
+
+.c-case-inline__more {
+  justify-self: center;
+  color: inherit;
+}
+
+.c-case-inline--card .c-case-inline__more { justify-self: start; }

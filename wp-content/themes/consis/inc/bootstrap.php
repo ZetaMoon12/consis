@@ -53,6 +53,7 @@ $consis_services = [
 	Core\Fonts::class,
 	Core\Performance::class,
 	Core\Layout::class,
+	Core\Entries::class,
 ];
 
 foreach ( $consis_services as $consis_service ) {

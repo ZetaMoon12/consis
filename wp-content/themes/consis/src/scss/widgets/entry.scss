@@ -1,0 +1,280 @@
+// Plantillas PHP de contenido: artículo, caso, evento, reporte y archivos.
+@use '../abstracts/mixins' as *;
+
+.entry-hero {
+  padding-block: clamp(56px, 8vw, 104px) clamp(48px, 7vw, 88px);
+
+  &__inner {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    max-width: calc(860px + var(--sp-gutter) * 2);
+  }
+
+  &__crumbs {
+    font-size: var(--fs-xs);
+    opacity: 0.8;
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  }
+
+  &__eyebrow {
+    padding: 4px 14px;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: #fff;
+    text-decoration: none;
+    background: color-mix(in srgb, var(--c-accent) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c-accent-2) 70%, transparent);
+    border-radius: var(--r-pill);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.875rem, 4vw, 3rem);
+    line-height: var(--lh-heading);
+    color: inherit;
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+    opacity: 0.9;
+
+    p { margin: 0; }
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    font-size: var(--fs-sm);
+    opacity: 0.75;
+  }
+}
+
+.entry-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+
+  li { display: grid; gap: 2px; font-size: var(--fs-base); }
+
+  span {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+  }
+}
+
+.entry-cover {
+  position: relative;
+  z-index: 1;
+  max-width: calc(1100px + var(--sp-gutter) * 2);
+  margin: -40px auto 0;
+
+  &__img {
+    display: block;
+    width: 100%;
+    max-height: 560px;
+    object-fit: cover;
+    border-radius: var(--r-xl, 24px);
+    box-shadow: var(--sh-lg);
+  }
+}
+
+.entry-body {
+  padding-block: clamp(40px, 6vw, 72px);
+
+  &--wide { padding-block: clamp(48px, 7vw, 88px); }
+}
+
+// Tipografía de lectura.
+.entry-prose {
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--c-text);
+
+  > * + * { margin-top: 1.1em; }
+
+  h2,
+  h3,
+  h4 {
+    margin-top: 1.8em;
+    line-height: var(--lh-heading);
+    color: var(--c-navy);
+  }
+
+  h2 { font-size: var(--fs-h3); }
+  h3 { font-size: var(--fs-h4); }
+
+  ul,
+  ol { padding-left: 1.3em; }
+
+  li + li { margin-top: 0.4em; }
+
+  blockquote {
+    margin-inline: 0;
+    padding: 6px 0 6px 22px;
+    font-size: 1.1875rem;
+    color: var(--c-navy);
+    border-left: 4px solid var(--c-accent);
+  }
+
+  img,
+  figure { max-width: 100%; height: auto; border-radius: var(--r-md); }
+
+  figcaption { margin-top: 8px; font-size: var(--fs-sm); color: var(--c-text-muted); }
+
+  code {
+    padding: 2px 6px;
+    font-size: 0.9em;
+    background: var(--c-surface);
+    border-radius: 4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm);
+
+    th,
+    td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--c-border); }
+  }
+}
+
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 720px;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: 4px 14px;
+    font-size: var(--fs-xs);
+    color: var(--c-navy);
+    text-decoration: none;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-pill);
+  }
+}
+
+.entry-section-title {
+  margin: 0 0 28px;
+  font-size: var(--fs-h3);
+  color: inherit;
+}
+
+.entry-related {
+  padding-block: clamp(56px, 7vw, 88px);
+
+  &__more { margin: 28px 0 0; text-align: center; }
+}
+
+// Otros casos (single del caso).
+.entry-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    height: 100%;
+    padding: 24px;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(120deg, var(--case-1), var(--case-2));
+    border-radius: var(--r-lg);
+    transition: transform var(--dur-base) var(--ease-out);
+
+    &:hover { transform: translateY(-3px); }
+  }
+
+  &__name { font-size: var(--fs-sm); opacity: 0.9; }
+  &__title { font-weight: var(--fw-bold); line-height: 1.3; }
+}
+
+.entry-cta {
+  padding-block: clamp(64px, 8vw, 104px);
+  text-align: center;
+
+  &__inner {
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+    max-width: calc(760px + var(--sp-gutter) * 2);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-heading);
+    color: inherit;
+  }
+
+  &__text { margin: 0; opacity: 0.85; }
+}
+
+.entry-pages {
+  margin-top: 36px;
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .page-numbers {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 14px;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-pill);
+
+    &.current { color: #fff; background: var(--c-accent); border-color: transparent; }
+  }
+}
+
+.entry-empty {
+  padding: 40px 20px;
+  text-align: center;
+  border: 1.5px dashed var(--c-border);
+  border-radius: var(--r-lg);
+}
+
+// El caso estático no necesita cursor de acordeón.
+.entry--case .c-case__head { cursor: default; }
+
+@include tablet-down {
+  .entry-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@include mobile {
+  .entry-cover { margin-top: -24px; }
+  .entry-cases { grid-template-columns: minmax(0, 1fr); }
+}

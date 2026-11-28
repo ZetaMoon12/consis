@@ -50,6 +50,10 @@ $consis_tags    = is_array( $case['tags'] ) ? $case['tags'] : [];
 			</ul>
 		<?php endif; ?>
 
+		<?php if ( ! empty( $link ) ) : ?>
+			<a class="c-case-inline__more c-btn c-btn--text" href="<?php echo esc_url( $link ); ?>"><?php esc_html_e( 'Ver el caso completo', 'consis-core' ); ?></a>
+		<?php endif; ?>
+
 		<?php if ( '' !== trim( (string) ( $settings['btn_text'] ?? '' ) ) ) : ?>
 			<div class="c-case-inline__cta"><?php $widget->render_button( 'btn', 'c-case-inline__btn', $settings ); ?></div>
 		<?php endif; ?>

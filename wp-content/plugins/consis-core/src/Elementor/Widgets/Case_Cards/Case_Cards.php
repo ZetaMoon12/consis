@@ -84,6 +84,19 @@ final class Case_Cards extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'query_ids',
+			[
+				'label'       => esc_html__( 'Casos concretos (opcional)', 'consis-core' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'label_block' => true,
+				'options'     => \Consis\Core\Content\Repository::case_options(),
+				'description' => esc_html__( 'Vacío: los más recientes según la cantidad.', 'consis-core' ),
+				'condition'   => [ 'source' => 'query' ],
+			]
+		);
+
 		$repeater = new Repeater();
 		$repeater->add_control( 'eyebrow', [ 'label' => esc_html__( 'Cliente · país', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Cliente · País' ] );
 		$repeater->add_control( 'title', [ 'label' => esc_html__( 'Titular', 'consis-core' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2 ] );
@@ -153,22 +166,21 @@ final class Case_Cards extends Widget_Base {
 		$cards = [];
 
 		if ( 'query' === ( $settings['source'] ?? 'manual' ) && post_type_exists( self::CPT ) ) {
-			$posts = get_posts(
-				[
-					'post_type'      => self::CPT,
-					'posts_per_page' => max( 1, (int) ( $settings['query_count'] ?? 3 ) ),
-					'no_found_rows'  => true,
-				]
-			);
-			foreach ( $posts as $post ) {
+			$ids   = array_map( 'intval', (array) ( $settings['query_ids'] ?? [] ) );
+			$cases = \Consis\Core\Content\Repository::cases( $ids );
+			if ( ! $ids ) {
+				$cases = array_slice( $cases, 0, max( 1, (int) ( $settings['query_count'] ?? 3 ) ) );
+			}
+			$page = get_page_by_path( 'plataforma/casos-de-exito' );
+			foreach ( $cases as $case ) {
 				$cards[] = [
-					'_id'     => 'p' . $post->ID,
-					'eyebrow' => get_the_title( $post ),
-					'title'   => (string) get_post_meta( $post->ID, 'headline', true ),
-					'text'    => get_the_excerpt( $post ),
-					'url'     => (string) get_permalink( $post ),
-					'c1'      => (string) ( get_post_meta( $post->ID, 'color_1', true ) ?: '#1f7436' ),
-					'c2'      => (string) ( get_post_meta( $post->ID, 'color_2', true ) ?: '#3fb456' ),
+					'_id'     => 'p' . $case['id'],
+					'eyebrow' => trim( $case['name'] . ( '' !== $case['country_label'] ? ' · ' . $case['country_label'] : '' ) ),
+					'title'   => $case['card_title'] ?: $case['headline'],
+					'text'    => $case['summary'],
+					'url'     => $page ? get_permalink( $page ) . '#case-' . $case['slug'] : $case['url'],
+					'c1'      => $case['color_1'],
+					'c2'      => $case['color_2'],
 				];
 			}
 		} else {
