@@ -43,3 +43,99 @@ Sin `vendor/` el tema y el plugin usan un autoloader PSR-4 interno, y sin
   `<Nombre>.php` (extiende `Base\Widget_Base`), `view.php`, `<slug>.scss` y
   `<slug>.js`. Vite compila cada uno por separado y Elementor solo los carga en
   las páginas que usan el widget.
+- **Animaciones**: pestaña *Animación* de cada widget (fundido, deslizar,
+  acercar, desenfoque, armar; cascada, retraso, desactivar en móvil). El medio
+  del hero tiene *Animación de la imagen* (flotación, balanceo 3D, rotación,
+  aros, giro 3D con frente y reverso) y el tipo *Orbital*. Todo respeta
+  `prefers-reduced-motion`; lo visible al cargar no se anima (no afecta el LCP).
+
+## Inventario
+
+**Tema `consis`**: tokens/tipografía/fondos (`src/scss`), plantillas en
+`templates/` (página, entrada, caso, evento, reporte, archivo, búsqueda, 404),
+servicios en `inc/Core` (Assets, Fonts, Layout, Performance, Entries).
+
+**Plugin `consis-core`** (`src/`):
+
+| Área | Qué hace |
+| --- | --- |
+| `Content/Post_Types.php` | CPT `consis_case` (taxonomías País y Ramo), `consis_event`, `consis_report`. |
+| `Content/Fields.php` | Grupos ACF por código (viajan con el plugin). ACF gratis no tiene Repeater: los resultados del caso son 6 grupos fijos. |
+| `Content/Repository.php` | Lecturas normalizadas con transients, invalidados al guardar/borrar. |
+| `Content/Case_View.php` | Marcado del caso (widget Listado de casos y plantilla single). |
+| `Content/Seo.php` | Título/descripción/imagen/noindex por entrada, Open Graph, JSON-LD Organization + WebSite + BreadcrumbList (+ BlogPosting). |
+| `PostTypes/Layout.php` | CPT `consis_layout` (header/footer editables con Elementor). |
+| `Elementor/Widgets/*` | 35 widgets (Hero, FAQ, Tabs, Problema, Comparativa, Pasos, Cadena, Funcionalidades, Hub, Caso embebido, Listado de casos, Listado del blog, Tarjetas de recursos, Capas apiladas, Puzzle de módulos, Tarjeta destacada, Imagen con lista, Formulario, Globo, etc.). |
+| `assets/src/runtime` | `motion.js` (entradas con GSAP bajo demanda), `counter.js`, `lottie-loader.js`. |
+
+**Plugins de terceros**: Elementor (gratis), ACF (gratis), Fluent Forms,
+Safe SVG, WP Super Cache, FluentSMTP (sin configurar: queda para producción).
+
+**Scripts de construcción de páginas** (fuera del repo):
+`C:\laragon\www\consis-design\_build\pages` (`wp eval-file …`). Respaldos de base
+de datos en `_build\db` y de `uploads` en `_build\uploads`.
+
+## Rendimiento
+
+- CSS y JS por widget: Elementor solo encola lo que usa cada página; el CSS de
+  widget se incrusta en `<head>` (hasta 60 KB) y el de Elementor se imprime
+  *interno* (Ajustes → Rendimiento → CSS Print Method = Internal).
+- El JS del frontend de Elementor y jQuery **no se cargan** en el sitio público
+  (`inc/Core/Performance.php`). Si se añade un widget nativo de Elementor que
+  necesite JS (carrusel, lightbox, sticky…), se reactiva con
+  `add_filter( 'consis_keep_elementor_frontend_js', '__return_true' );`.
+  jQuery solo aparece donde otro script lo pide (Fluent Forms en Contacto).
+- *Lazy load* de fondos de Elementor desactivado (los fondos son clases CSS).
+- Caché de página: **WP Super Cache** en modo *Simple* (servido por PHP, sin
+  tocar `.htaccess`), 1 h de vida, sin caché para usuarios con sesión ni para
+  URLs con parámetros, y `/contacto/` excluida (nonce del formulario).
+  En local la respuesta pasa de ~1,1 s a ~0,02 s. Al editar una página se limpia.
+- Fuentes locales con `preload`, imágenes WebP con `srcset`, LCP con
+  `fetchpriority="high"` (opción *Carga prioritaria* del medio).
+
+## SEO
+
+- Cada página/entrada/caso tiene la caja **SEO** (título, meta descripción,
+  imagen para redes, noindex). También en Elementor → Ajustes de página → SEO.
+  Vacío = título "Página | Consis International" y descripción del extracto.
+- JSON-LD: Organization + WebSite (todas), BreadcrumbList (internas),
+  BlogPosting (artículos), FAQPage (widget FAQ con la opción activa).
+- Sitemap nativo: `/wp-sitemap.xml` (sin usuarios ni tipos internos; las
+  entradas con noindex salen). `robots.txt` nativo con el sitemap.
+- Imagen por defecto para redes: opción `consis_seo_default_image` (ID).
+- Se eligió una implementación propia en vez de Rank Math/Yoast: el sitio
+  necesita unas pocas metas y schema; un plugin SEO completo añade decenas de
+  consultas, CSS/JS de administración y opciones que nadie mantendrá.
+
+## Pasar a producción
+
+1. **Código**: subir `wp-content/themes/consis` y `wp-content/plugins/consis-core`
+   con `dist/` compilado (`npm run build` en ambos) y `composer dump-autoload -o`.
+2. **Plugins**: instalar las mismas versiones de Elementor, ACF, Fluent Forms,
+   Safe SVG, WP Super Cache y FluentSMTP.
+3. **Base de datos**: `wp db export consis.sql` en local → importar en el servidor
+   → `wp search-replace 'http://consis.local' 'https://www.dominio.com' --all-tables --precise`
+   → `wp elementor replace_urls http://consis.local https://www.dominio.com`
+   → `wp elementor flush_css` → `wp rewrite flush`.
+4. **Uploads**: copiar `wp-content/uploads` completo (no está en git ni en el SQL).
+5. **wp-config.php**: `WP_ENVIRONMENT_TYPE = 'production'` (apaga WP_DEBUG y el
+   log), claves y sales nuevas (https://api.wordpress.org/secret-key/1.1/salt/),
+   credenciales de BD del servidor, `DISALLOW_FILE_EDIT` ya está en true.
+   Revisar que `WP_CACHE` y `WPCACHEHOME` apunten a la ruta del servidor.
+6. **HTTPS**: certificado (Let's Encrypt), redirección 301 de http→https y de
+   la variante sin/con www; `Ajustes → Generales` con https.
+7. **Caché**: en WP Super Cache cambiar a modo *Expert* (mod_rewrite) si el
+   servidor es Apache, o usar la caché del hosting (LiteSpeed Cache solo si el
+   servidor es LiteSpeed; en Nginx, FastCGI cache). Mantener excluida
+   `/contacto/`. Si hay CDN, cachear `wp-content/uploads` y `dist/` 1 año
+   (los archivos de `dist/` llevan hash).
+8. **Correo**: FluentSMTP → conexión SMTP o API (SES, SendGrid, Microsoft 365,
+   Google) con el dominio verificado (SPF, DKIM, DMARC); en Fluent Forms →
+   formulario "Agenda una consultoría" → Notificaciones, cambiar el destinatario
+   `{wp.admin_email}` por el buzón comercial. Enviar un formulario de prueba.
+9. **Compresión**: activar Brotli o gzip en el servidor para HTML, CSS, JS, SVG
+   y JSON; `Cache-Control` largo para estáticos con hash.
+10. **Buscadores**: `Ajustes → Lectura → Visibilidad` desmarcado, enviar
+    `/wp-sitemap.xml` a Search Console, revisar `robots.txt`.
+11. **Legales y contenido pendiente**: ver la lista de pendientes del cliente
+    en `consis-design\_docs\manual-edicion.md`.
