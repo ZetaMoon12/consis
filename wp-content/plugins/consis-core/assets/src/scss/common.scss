@@ -2,6 +2,7 @@
 // y fondos. Usa los tokens del tema (--c-*, --fs-*, --sp-*) con respaldos
 // para funcionar aunque cambie el tema.
 @use 'mixins' as *;
+@use 'media-motion';
 
 // ---------------------------------------------------------------- Botones
 .c-btn {

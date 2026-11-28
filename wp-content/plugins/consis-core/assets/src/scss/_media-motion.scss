@@ -1,0 +1,279 @@
+// Animaciones continuas del medio (Has_Media): flotación, balanceo, rotación,
+// giro 3D con volumen y orbital. Solo CSS/transform (compositor): no bloquean
+// el hilo principal ni retrasan el LCP (la imagen se pinta antes de animarse).
+@use 'mixins' as *;
+
+.c-media--idle {
+  --idle-speed: 6s;
+}
+
+.c-media__idle { will-change: transform; }
+
+// Flotación: sube y baja con una sombra que respira.
+.c-media--float {
+  --idle-speed: 6s;
+
+  .c-media__idle { animation: c-idle-float var(--idle-speed) ease-in-out 600ms infinite; }
+}
+
+// Balanceo 3D: leve giro en Y y X, como el video de referencia en reposo.
+.c-media--sway {
+  --idle-speed: 9s;
+
+  perspective: 1200px;
+
+  .c-media__idle { animation: c-idle-sway var(--idle-speed) ease-in-out 600ms infinite; }
+}
+
+// Rotación lenta (anillos, aros).
+.c-media--spin {
+  --idle-speed: 60s;
+
+  .c-media__idle { animation: c-idle-spin var(--idle-speed) linear infinite; }
+}
+
+// --------------------------------------------------------------- Giro 3D
+// Frente y reverso + 6 capas intermedias con la silueta del frente oscurecida:
+// al pasar de canto se ve un grosor real en lugar de una lámina plana.
+.c-media--flip {
+  --idle-speed: 7s;
+  --flip-depth: 14px;
+
+  perspective: 1400px;
+}
+
+.c-flip {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: c-idle-flip var(--idle-speed) cubic-bezier(.55, .05, .35, 1) 900ms infinite;
+  will-change: transform;
+
+  &__face {
+    backface-visibility: hidden;
+    transform: translateZ(calc(var(--flip-depth) / 2));
+
+    img { display: block; width: 100%; height: auto; }
+  }
+
+  // Brillo que barre la superficie, recortado a la silueta (no a la caja).
+  &__face::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 55%) 47%, rgb(255 255 255 / 0%) 60%) no-repeat;
+    background-size: 250% 100%;
+    background-position: 140% 0;
+    mix-blend-mode: soft-light;
+    -webkit-mask: var(--flip-front) center / contain no-repeat;
+    mask: var(--flip-front) center / contain no-repeat;
+    animation: c-idle-shine var(--idle-speed) ease-in-out 900ms infinite;
+    pointer-events: none;
+  }
+
+  &__face--back {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transform: rotateY(180deg) translateZ(calc(var(--flip-depth) / 2));
+
+    &::after {
+      -webkit-mask-image: var(--flip-back);
+      mask-image: var(--flip-back);
+    }
+
+    img { width: auto; max-width: 100%; max-height: 100%; }
+  }
+
+  // Capas de grosor: la misma imagen oscurecida. Las de frente solo se ven
+  // desde delante y las de reverso desde atrás (backface oculto).
+  &__edge {
+    position: absolute;
+    inset: 0;
+    background: var(--flip-front) center / contain no-repeat;
+    backface-visibility: hidden;
+    transform: translateZ(calc(var(--flip-depth) / 2 - var(--z) * var(--flip-depth) / 7));
+    filter: brightness(.45) saturate(1.2);
+  }
+
+  &__edge--back {
+    background-image: var(--flip-back);
+    transform: rotateY(180deg) translateZ(calc(var(--flip-depth) / 2 - var(--z) * var(--flip-depth) / 7));
+  }
+}
+
+// --------------------------------------------------------------- Orbital
+.c-orbit {
+  --idle-speed: 70s;
+  --orbit-r: 36%;
+  --node: 23%;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+
+  &__ring {
+    position: absolute;
+    inset: calc(50% - var(--orbit-r));
+    border: 2px solid rgb(255 255 255 / 55%);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgb(80 140 255 / 25%), inset 0 0 30px rgb(80 140 255 / 15%);
+  }
+
+  &__nodes {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: c-idle-spin var(--idle-speed) linear infinite;
+  }
+
+  &__item {
+    --a: calc(var(--i) * 360deg / var(--orbit-n) - 90deg);
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--node);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(var(--a)) translate(36cqw) rotate(calc(-1 * var(--a)));
+  }
+
+  &__node {
+    display: block;
+    width: 100%;
+    height: 100%;
+    // Contra-rotación: el texto de cada nodo se mantiene derecho.
+    animation: c-idle-spin var(--idle-speed) linear infinite reverse;
+    transition: filter 200ms;
+  }
+
+  a.c-orbit__node:hover,
+  a.c-orbit__node:focus-visible { filter: brightness(1.15) drop-shadow(0 0 14px rgb(255 255 255 / 45%)); }
+
+  &__bob {
+    display: block;
+    animation: c-idle-bob 4.5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -1.1s);
+
+    img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgb(0 0 0 / 35%)); }
+  }
+
+  &__center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34%;
+    transform: translate(-50%, -50%);
+
+    img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 30px rgb(0 0 0 / 45%)); }
+  }
+}
+
+@keyframes c-idle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes c-idle-sway {
+  0%, 100% { transform: rotateY(-10deg) rotateX(3deg); }
+  50% { transform: rotateY(10deg) rotateX(-3deg); }
+}
+
+@keyframes c-idle-spin {
+  to { transform: rotate(360deg); }
+}
+
+// Pausa de frente, giro completo, pausa del reverso, vuelta.
+@keyframes c-idle-flip {
+  0%, 22% { transform: rotateY(0deg); }
+  42%, 64% { transform: rotateY(180deg); }
+  84%, 100% { transform: rotateY(360deg); }
+}
+
+@keyframes c-idle-shine {
+  0%, 10% { background-position: 140% 0; }
+  22% { background-position: -40% 0; }
+  52% { background-position: 140% 0; }
+  64% { background-position: -40% 0; }
+  100% { background-position: -40% 0; }
+}
+
+@keyframes c-idle-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8%; }
+}
+
+// Accesibilidad y móvil: sin movimiento continuo.
+@mixin c-media-still {
+  .c-media__idle,
+  .c-flip,
+  .c-flip__face::after,
+  .c-orbit__nodes,
+  .c-orbit__node,
+  .c-orbit__bob { animation: none !important; }
+}
+
+@include reduced-motion { @include c-media-still; }
+
+@include mobile {
+  .c-media--still-mobile { @include c-media-still; }
+}
+
+// --------------------------------------------------------------- Aros
+// Arcos finos que giran en sentidos opuestos sobre una imagen estática
+// (anillo de Acsel Suite). Diámetros en % del ancho del medio.
+.c-media--rings {
+  --idle-speed: 40s;
+  --ring-1: 64%;
+  --ring-2: 74%;
+  --ring-3: 52%;
+  --ring-color: rgb(120 200 255 / 85%);
+
+  .c-media__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    pointer-events: none;
+    translate: -50% -50%;
+  }
+
+  .c-media__ring--1 {
+    width: var(--ring-1);
+    border-top-color: var(--ring-color);
+    border-right-color: var(--ring-color);
+    filter: drop-shadow(0 0 6px var(--ring-color));
+    animation: c-idle-spin var(--idle-speed) linear infinite;
+  }
+
+  .c-media__ring--2 {
+    width: var(--ring-2);
+    border-width: 1px;
+    border-bottom-color: rgb(255 255 255 / 55%);
+    border-left-color: rgb(255 255 255 / 55%);
+    animation: c-idle-spin calc(var(--idle-speed) * 1.6) linear infinite reverse;
+  }
+
+  .c-media__ring--3 {
+    width: var(--ring-3);
+    border-width: 3px;
+    border-top-color: rgb(80 170 255 / 60%);
+    border-style: dashed;
+    animation: c-idle-spin calc(var(--idle-speed) * .7) linear infinite;
+  }
+
+  .c-media__idle { animation: c-idle-glow 6s ease-in-out infinite; }
+}
+
+@keyframes c-idle-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+}
+
+@include reduced-motion { .c-media__ring, .c-media--rings .c-media__idle { animation: none !important; } }
+@include mobile { .c-media--still-mobile .c-media__ring, .c-media--still-mobile.c-media--rings .c-media__idle { animation: none !important; } }

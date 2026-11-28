@@ -40,10 +40,101 @@ trait Has_Media {
 				'type'    => Controls_Manager::SELECT,
 				'default' => $args['default_type'],
 				'options' => [
-					'none'   => esc_html__( 'Ninguno', 'consis-core' ),
-					'image'  => esc_html__( 'Imagen', 'consis-core' ),
-					'lottie' => esc_html__( 'Animación Lottie', 'consis-core' ),
-					'video'  => esc_html__( 'Video en loop', 'consis-core' ),
+					'none'    => esc_html__( 'Ninguno', 'consis-core' ),
+					'image'   => esc_html__( 'Imagen', 'consis-core' ),
+					'orbital' => esc_html__( 'Orbital (centro + nodos girando)', 'consis-core' ),
+					'lottie'  => esc_html__( 'Animación Lottie', 'consis-core' ),
+					'video'   => esc_html__( 'Video en loop', 'consis-core' ),
+				],
+			]
+		);
+
+		// Animación continua de la imagen (CSS, sin JavaScript).
+		$this->add_control(
+			"{$prefix}_idle",
+			[
+				'label'       => esc_html__( 'Animación de la imagen', 'consis-core' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'none',
+				'options'     => [
+					'none'  => esc_html__( 'Ninguna', 'consis-core' ),
+					'float' => esc_html__( 'Flotación suave', 'consis-core' ),
+					'sway'  => esc_html__( 'Balanceo 3D suave', 'consis-core' ),
+					'spin'  => esc_html__( 'Rotación lenta (aros, anillos)', 'consis-core' ),
+					'rings' => esc_html__( 'Aros girando sobre la imagen (centrados)', 'consis-core' ),
+					'flip'  => esc_html__( 'Giro 3D con volumen (frente y reverso)', 'consis-core' ),
+				],
+				'description' => esc_html__( 'Se desactiva con "reducir movimiento" del sistema. En el giro 3D la imagen gana grosor y brillo para no parecer una calcomanía.', 'consis-core' ),
+				'condition'   => [ "{$prefix}_type" => 'image' ],
+			]
+		);
+
+		$this->add_control(
+			"{$prefix}_image_back",
+			[
+				'label'       => esc_html__( 'Imagen del reverso', 'consis-core' ),
+				'type'        => Controls_Manager::MEDIA,
+				'description' => esc_html__( 'Opcional. Vacío: el reverso repite el frente.', 'consis-core' ),
+				'condition'   => [ "{$prefix}_type" => 'image', "{$prefix}_idle" => 'flip' ],
+			]
+		);
+
+		$this->add_control(
+			"{$prefix}_idle_speed",
+			[
+				'label'      => esc_html__( 'Duración del ciclo (s)', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [ 'px' => [ 'min' => 2, 'max' => 120 ] ],
+				'default'    => [ 'size' => 0 ],
+				'description' => esc_html__( '0 = valor recomendado para cada animación.', 'consis-core' ),
+				'conditions' => [
+					'relation' => 'or',
+					'terms'    => [
+						[ 'terms' => [ [ 'name' => "{$prefix}_type", 'value' => 'image' ], [ 'name' => "{$prefix}_idle", 'operator' => '!==', 'value' => 'none' ] ] ],
+						[ 'name' => "{$prefix}_type", 'value' => 'orbital' ],
+					],
+				],
+			]
+		);
+
+		// Orbital.
+		$this->add_control(
+			"{$prefix}_orbit_center",
+			[
+				'label'     => esc_html__( 'Imagen central', 'consis-core' ),
+				'type'      => Controls_Manager::MEDIA,
+				'condition' => [ "{$prefix}_type" => 'orbital' ],
+			]
+		);
+
+		$orbit = new \Elementor\Repeater();
+		$orbit->add_control( 'image', [ 'label' => esc_html__( 'Imagen', 'consis-core' ), 'type' => Controls_Manager::MEDIA ] );
+		$orbit->add_control( 'label', [ 'label' => esc_html__( 'Nombre', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Módulo' ] );
+		$orbit->add_control( 'link', [ 'label' => esc_html__( 'Enlace', 'consis-core' ), 'type' => Controls_Manager::URL ] );
+		$this->add_control(
+			"{$prefix}_orbit_nodes",
+			[
+				'label'       => esc_html__( 'Nodos', 'consis-core' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $orbit->get_controls(),
+				'title_field' => '{{{ label }}}',
+				'default'     => [],
+				'condition'   => [ "{$prefix}_type" => 'orbital' ],
+			]
+		);
+
+		$this->add_control(
+			"{$prefix}_idle_mobile",
+			[
+				'label'        => esc_html__( 'Animar en móvil', 'consis-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'conditions'   => [
+					'relation' => 'or',
+					'terms'    => [
+						[ 'terms' => [ [ 'name' => "{$prefix}_type", 'value' => 'image' ], [ 'name' => "{$prefix}_idle", 'operator' => '!==', 'value' => 'none' ] ] ],
+						[ 'name' => "{$prefix}_type", 'value' => 'orbital' ],
+					],
 				],
 			]
 		);
@@ -76,7 +167,7 @@ trait Has_Media {
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => $args['priority'] ? 'yes' : '',
 				'description'  => esc_html__( 'Actívalo solo en la imagen principal del primer pantallazo (mejora el LCP).', 'consis-core' ),
-				'condition'    => [ "{$prefix}_type" => 'image' ],
+				'condition'    => [ "{$prefix}_type" => [ 'image', 'orbital' ] ],
 			]
 		);
 
@@ -254,6 +345,17 @@ trait Has_Media {
 	}
 
 	/**
+	 * Variable CSS con la duración del ciclo, si se personalizó.
+	 *
+	 * @param array<string, mixed> $settings Ajustes.
+	 */
+	private static function idle_style( string $prefix, array $settings ): string {
+		$speed = (float) ( $settings[ "{$prefix}_idle_speed" ]['size'] ?? 0 );
+
+		return $speed > 0 ? '--idle-speed:' . $speed . 's;' : '';
+	}
+
+	/**
 	 * Imprime el medio.
 	 *
 	 * @param array<string, mixed> $settings Ajustes.
@@ -290,7 +392,69 @@ trait Has_Media {
 					$html = str_replace( ' loading="lazy"', ' loading="eager" fetchpriority="high"', $html );
 				}
 
-				printf( '<div class="%1$s %1$s--image c-media">%2$s</div>', esc_attr( $class ), wp_kses_post( $html ) );
+				$idle = (string) ( $settings[ "{$prefix}_idle" ] ?? 'none' );
+				if ( ! in_array( $idle, [ 'float', 'sway', 'spin', 'flip', 'rings' ], true ) ) {
+					printf( '<div class="%1$s %1$s--image c-media">%2$s</div>', esc_attr( $class ), wp_kses_post( $html ) );
+					return;
+				}
+
+				$style = self::idle_style( $prefix, $settings );
+				$cls   = 'c-media--idle c-media--' . $idle . ( 'yes' === ( $settings[ "{$prefix}_idle_mobile" ] ?? 'yes' ) ? '' : ' c-media--still-mobile' );
+
+				if ( 'flip' === $idle ) {
+					$back_id = (int) ( $settings[ "{$prefix}_image_back" ]['id'] ?? 0 );
+					$back    = $back_id ? wp_get_attachment_image( $back_id, 'large', false, [ 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'class' => 'c-flip__img' ] ) : str_replace( [ ' fetchpriority="high"', 'loading="eager"' ], [ '', 'loading="lazy"' ], $html );
+					$front   = (string) wp_get_attachment_url( (int) ( $image['id'] ?? 0 ) );
+					$back_u  = $back_id ? (string) wp_get_attachment_url( $back_id ) : $front;
+					// Capas intermedias (mismas imágenes, ya en caché) que dan grosor al girar.
+					$edge = '';
+					for ( $i = 1; $i <= 6; $i++ ) {
+						$edge .= '<span class="c-flip__edge" style="--z:' . $i . ';" aria-hidden="true"></span><span class="c-flip__edge c-flip__edge--back" style="--z:' . $i . ';" aria-hidden="true"></span>';
+					}
+					printf(
+						'<div class="%1$s %1$s--image c-media %2$s" style="%3$s"><div class="c-flip"><div class="c-flip__face c-flip__face--front">%4$s</div>%5$s<div class="c-flip__face c-flip__face--back" aria-hidden="true">%6$s</div></div></div>',
+						esc_attr( $class ),
+						esc_attr( $cls ),
+						esc_attr( $style . '--flip-front:url(' . esc_url_raw( $front ) . ');--flip-back:url(' . esc_url_raw( $back_u ) . ');' ),
+						wp_kses_post( $html ),
+						$edge, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Marcado fijo.
+						wp_kses_post( $back )
+					);
+					return;
+				}
+
+				$rings = 'rings' === $idle ? '<span class="c-media__ring c-media__ring--1" aria-hidden="true"></span><span class="c-media__ring c-media__ring--2" aria-hidden="true"></span><span class="c-media__ring c-media__ring--3" aria-hidden="true"></span>' : '';
+				printf( '<div class="%1$s %1$s--image c-media %2$s" style="%3$s"><div class="c-media__idle">%4$s</div>%5$s</div>', esc_attr( $class ), esc_attr( $cls ), esc_attr( $style ), wp_kses_post( $html ), $rings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $rings es marcado fijo.
+				return;
+
+			case 'orbital':
+				$center = (int) ( $settings[ "{$prefix}_orbit_center" ]['id'] ?? 0 );
+				$nodes  = array_values( array_filter( (array) ( $settings[ "{$prefix}_orbit_nodes" ] ?? [] ), static fn( $n ) => ! empty( $n['image']['id'] ) ) );
+				if ( ! $center && ! $nodes ) {
+					return;
+				}
+				$priority = 'yes' === ( $settings[ "{$prefix}_priority" ] ?? '' );
+				$img_attr = static fn( bool $main ) => [ 'decoding' => 'async', 'loading' => $priority ? 'eager' : 'lazy', 'alt' => '' ] + ( $main && $priority ? [ 'fetchpriority' => 'high' ] : [] );
+				$items    = '';
+				foreach ( $nodes as $i => $node ) {
+					$tag    = ! empty( $node['link']['url'] ) ? 'a' : 'span';
+					$label  = (string) ( $node['label'] ?? '' );
+					$items .= sprintf(
+						'<li class="c-orbit__item" style="--i:%1$d;"><%2$s class="c-orbit__node"%3$s><span class="c-orbit__bob">%4$s</span></%2$s></li>',
+						$i,
+						$tag,
+						'a' === $tag ? ' href="' . esc_url( $node['link']['url'] ) . '" aria-label="' . esc_attr( $label ) . '"' : '',
+						wp_get_attachment_image( (int) $node['image']['id'], 'medium', false, $img_attr( false ) + [ 'alt' => 'a' === $tag ? '' : $label ] )
+					);
+				}
+				printf(
+					'<div class="%1$s %1$s--orbital c-media c-orbit%2$s" style="%3$s"><span class="c-orbit__ring" aria-hidden="true"></span><ul class="c-orbit__nodes" role="list">%4$s</ul>%5$s</div>',
+					esc_attr( $class ),
+					'yes' === ( $settings[ "{$prefix}_idle_mobile" ] ?? 'yes' ) ? '' : ' c-media--still-mobile',
+					esc_attr( '--orbit-n:' . max( 1, count( $nodes ) ) . ';' . self::idle_style( $prefix, $settings ) ),
+					$items, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Construido con funciones de escape.
+					$center ? '<span class="c-orbit__center">' . wp_get_attachment_image( $center, 'medium_large', false, $img_attr( true ) ) . '</span>' : ''
+				);
 				return;
 
 			case 'lottie':

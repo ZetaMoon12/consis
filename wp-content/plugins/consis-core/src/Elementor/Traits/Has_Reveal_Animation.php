@@ -50,7 +50,11 @@ trait Has_Reveal_Animation {
 					'none'     => esc_html__( 'Ninguna', 'consis-core' ),
 					'fade'     => esc_html__( 'Fundido', 'consis-core' ),
 					'slide-up' => esc_html__( 'Deslizar hacia arriba', 'consis-core' ),
+					'slide-left'  => esc_html__( 'Entrar desde la derecha', 'consis-core' ),
+					'slide-right' => esc_html__( 'Entrar desde la izquierda', 'consis-core' ),
+					'zoom'        => esc_html__( 'Acercar', 'consis-core' ),
 					'blur'     => esc_html__( 'Desenfoque', 'consis-core' ),
+					'assemble' => esc_html__( 'Armar (cada elemento desde una dirección)', 'consis-core' ),
 				],
 			]
 		);
@@ -139,7 +143,7 @@ trait Has_Reveal_Animation {
 		}
 
 		$type = (string) $settings['consis_motion'];
-		$type = in_array( $type, [ 'fade', 'slide-up', 'blur' ], true ) ? $type : 'fade';
+		$type = in_array( $type, [ 'fade', 'slide-up', 'slide-left', 'slide-right', 'zoom', 'blur', 'assemble' ], true ) ? $type : 'fade';
 
 		$attrs = [
 			'data-motion'          => $type,

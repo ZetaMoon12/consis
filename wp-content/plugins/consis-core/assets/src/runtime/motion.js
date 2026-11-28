@@ -15,10 +15,21 @@
  */
 
 const SELECTOR = '[data-motion]';
+// 'assemble': cada pieza llega desde una dirección distinta (puzzle, rejillas).
+const ASSEMBLE = [[-60, -40, -6], [60, -40, 6], [-60, 40, 4], [60, 40, -4], [0, 70, 0]];
 const FROM = {
   fade: { opacity: 0 },
   'slide-up': { opacity: 0, y: 40 },
+  'slide-left': { opacity: 0, x: 60 },
+  'slide-right': { opacity: 0, x: -60 },
+  zoom: { opacity: 0, scale: 0.92 },
   blur: { opacity: 0, filter: 'blur(14px)' },
+  assemble: {
+    opacity: 0,
+    x: (i) => ASSEMBLE[i % ASSEMBLE.length][0],
+    y: (i) => ASSEMBLE[i % ASSEMBLE.length][1],
+    rotation: (i) => ASSEMBLE[i % ASSEMBLE.length][2],
+  },
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,13 +59,16 @@ function reveal(el) {
         { ...FROM[el.dataset.motion] },
         {
           opacity: 1,
+          x: 0,
           y: 0,
+          scale: 1,
+          rotation: 0,
           filter: 'blur(0px)',
           duration: ms(el.dataset.motionDuration, 800),
           delay: ms(el.dataset.motionDelay, 0),
           stagger: targets.length > 1 ? ms(el.dataset.motionStagger, 90) : 0,
           ease: 'power3.out',
-          clearProps: 'opacity,transform,filter',
+          clearProps: 'opacity,transform,filter,scale,rotate,translate',
         },
       );
     })
