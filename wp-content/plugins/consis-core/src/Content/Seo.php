@@ -399,5 +399,13 @@ final class Seo implements Service {
 		}
 		$id = (int) $document->get_main_id();
 		self::store( $id, sanitize_text_field( (string) ( $settings['consis_seo_title'] ?? '' ) ), sanitize_textarea_field( (string) $settings['consis_seo_description'] ), (int) get_post_meta( $id, self::IMAGE, true ), 'yes' === ( $settings['consis_seo_noindex'] ?? '' ) );
+
+		// La meta es la única fuente: no se guarda copia en los ajustes de
+		// Elementor (si no, un guardado posterior pisaría lo editado en la caja SEO).
+		$page = get_post_meta( $id, '_elementor_page_settings', true );
+		if ( is_array( $page ) ) {
+			unset( $page['consis_seo_title'], $page['consis_seo_description'], $page['consis_seo_noindex'] );
+			update_post_meta( $id, '_elementor_page_settings', $page );
+		}
 	}
 }

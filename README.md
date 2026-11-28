@@ -90,6 +90,9 @@ de datos en `_build\db` y de `uploads` en `_build\uploads`.
   tocar `.htaccess`), 1 h de vida, sin caché para usuarios con sesión ni para
   URLs con parámetros, y `/contacto/` excluida (nonce del formulario).
   En local la respuesta pasa de ~1,1 s a ~0,02 s. Al editar una página se limpia.
+  **Tras cada `npm run build` o despliegue hay que vaciar la caché** (Ajustes →
+  WP Super Cache → Borrar caché, o borrar `wp-content/cache/supercache`): los
+  nombres de los CSS/JS llevan hash y las páginas cacheadas apuntarían a los viejos.
 - Fuentes locales con `preload`, imágenes WebP con `srcset`, LCP con
   `fetchpriority="high"` (opción *Carga prioritaria* del medio).
 
