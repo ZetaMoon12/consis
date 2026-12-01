@@ -48,11 +48,36 @@ const targetsOf = (el) => {
   return children.length ? children : [el];
 };
 
+// Puzzle (AE "MODULOS"): fade del conjunto (0.97 s) y la pieza principal entra
+// desde la derecha en dos empujones con pausa (1.93 s, pausa 0.63 s, 1.70 s).
+// Desplazamientos proporcionales al ancho del contenedor (822 px AE ~ 80 %).
+function revealPuzzle(el, gsap) {
+  const main = el.querySelector('.c-puzzle__piece--main');
+  const w = (el.querySelector('.c-puzzle__grid') || el).offsetWidth;
+  const total = w * 0.8;
+  const first = total * (426 / 822);
+  const clean = () => {
+    gsap.set(el, { clearProps: 'opacity' });
+    if (main) gsap.set(main, { clearProps: 'transform,transition' });
+  };
+  el.classList.remove('is-motion-pending');
+  const tl = gsap.timeline({ delay: ms(el.dataset.motionDelay, 0), onComplete: clean, onInterrupt: clean });
+  tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.97, ease: 'power1.out' }, 0);
+  if (!main) return;
+  gsap.set(main, { x: total, transition: 'none' });
+  tl.to(main, { x: total - first, duration: 1.93, ease: 'power2.inOut' }, 0.97)
+    .to(main, { x: 0, duration: 1.7, ease: 'power2.inOut' }, 0.97 + 1.93 + 0.63);
+}
+
 function reveal(el) {
   const targets = targetsOf(el);
 
   loadGsap()
     .then((gsap) => {
+      if (el.classList.contains('c-puzzle') && el.dataset.motion === 'assemble') {
+        revealPuzzle(el, gsap);
+        return;
+      }
       el.classList.remove('is-motion-pending');
       gsap.fromTo(
         targets,

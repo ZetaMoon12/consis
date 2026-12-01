@@ -57,21 +57,106 @@
     padding: 8px 12px 18px;
     font-size: 0.875rem;
     line-height: 1.35;
-    border-left: 1.5px solid var(--routes-line);
-    border-top-left-radius: 12px;
-    border-top: 1.5px solid var(--routes-line);
+
+    // Corchete: ::before = tramo vertical con esquina superior (la máscara deja
+    // solo ~12px del trazo superior); ::after = esquina inferior que enlaza con
+    // la flecha. Se "dibujan" con transform/opacity.
+    &::before,
+    &::after {
+      position: absolute;
+      left: 0;
+      content: '';
+      pointer-events: none;
+      border-left: 1.5px solid var(--routes-line);
+    }
+
+    &::before {
+      top: 0;
+      bottom: 18px;
+      border-top: 1.5px solid var(--routes-line);
+      border-top-left-radius: 14px;
+      transform-origin: 0 100%;
+      -webkit-mask-image: linear-gradient(to right, #000 13px, transparent 13px);
+      mask-image: linear-gradient(to right, #000 13px, transparent 13px);
+    }
+
+    &::after {
+      bottom: 4px;
+      width: 14px;
+      height: 14px;
+      border-bottom: 1.5px solid var(--routes-line);
+      border-bottom-left-radius: 14px;
+    }
   }
 
   &__route-title { font-weight: 400; }
 
   &__arrow {
     position: absolute;
-    left: -1px;
-    right: 0;
+    left: 14px;
     bottom: 0;
-    width: 100%;
+    width: calc(100% - 14px);
     height: 10px;
     color: var(--routes-arrow);
+  }
+
+  // ------------------------------------------------ Dibujo al entrar (AE)
+  // JS añade is-ready (estado inicial) e is-in (al entrar en pantalla). Tiempos
+  // relativos a la entrada: origen 0 s, rutas desde 0.35 s (+0.3 s cada una),
+  // destino 0.9 s; líneas y flechas en 0.6 s. Solo opacity/transform.
+  &.is-ready &__box,
+  &.is-ready &__title {
+    opacity: 0;
+    transition: opacity 500ms ease-out, transform 500ms var(--ease-out, ease-out);
+  }
+
+  &.is-ready &__box--origin { transform: translateX(-24px); }
+  &.is-ready &__box--target { transform: translateX(24px); transition-delay: 900ms; }
+
+  &.is-ready &__route::before {
+    transform: scale(0);
+    transition: transform 600ms var(--ease-out, ease-out);
+  }
+
+  &.is-ready &__route::after {
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+
+  &.is-ready &__route-title,
+  &.is-ready &__route-text {
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+  }
+
+  &.is-ready &__shaft {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 600ms var(--ease-out, ease-out);
+  }
+
+  &.is-ready &__head {
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+
+  &.is-in &__box,
+  &.is-in &__title { opacity: 1; transform: none; }
+
+  &.is-in &__route::before { transform: none; }
+  &.is-in &__route::after { opacity: 1; }
+  &.is-in &__route-title,
+  &.is-in &__route-text { opacity: 1; }
+  &.is-in &__shaft { transform: none; }
+  &.is-in &__head { opacity: 1; }
+
+  @for $i from 1 through 6 {
+    &.is-ready &__route:nth-child(#{$i})::before { transition-delay: #{350 + ($i - 1) * 300}ms; }
+    &.is-ready &__route:nth-child(#{$i})::after { transition-delay: #{800 + ($i - 1) * 300}ms; }
+    &.is-ready &__route:nth-child(#{$i}) &__route-title,
+    &.is-ready &__route:nth-child(#{$i}) &__route-text { transition-delay: #{500 + ($i - 1) * 300}ms; }
+    &.is-ready &__route:nth-child(#{$i}) &__shaft { transition-delay: #{500 + ($i - 1) * 300}ms; }
+    &.is-ready &__route:nth-child(#{$i}) &__head { transition-delay: #{1100 + ($i - 1) * 300}ms; }
   }
 
   @include mobile {

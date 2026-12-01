@@ -27,7 +27,7 @@ if ( 'yes' === ( $settings['arrows'] ?? 'yes' ) ) {
 	);
 }
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-carousel', 'yes' === ( $settings['bleed'] ?? 'yes' ) ? 'c-carousel--bleed' : '' ], $settings, [ 'data-consis-carousel' => (string) wp_json_encode( $config ) ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-carousel', 'yes' === ( $settings['bleed'] ?? '' ) ? 'c-carousel--bleed' : '' ], $settings, [ 'data-consis-carousel' => (string) wp_json_encode( $config ) ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings, $consis_arrows ); ?>
 
 	<div class="c-carousel__viewport swiper" role="region" aria-roledescription="carrusel" aria-label="<?php echo esc_attr( wp_strip_all_tags( (string) ( $settings['title_text'] ?? '' ) ) ?: __( 'Tarjetas', 'consis-core' ) ); ?>">

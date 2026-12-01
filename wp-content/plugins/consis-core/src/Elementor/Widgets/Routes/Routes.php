@@ -41,6 +41,11 @@ final class Routes extends Widget_Base {
 		return '.c-routes__box, .c-routes__route';
 	}
 
+	// La coreografía propia (routes.js) sustituye al reveal genérico del bloque.
+	protected function default_motion(): string {
+		return 'none';
+	}
+
 	protected function register_controls(): void {
 		$this->start_controls_section( 'section_content', [ 'label' => esc_html__( 'Contenido', 'consis-core' ) ] );
 
@@ -132,5 +137,26 @@ final class Routes extends Widget_Base {
 		$this->end_controls_section();
 
 		$this->register_motion_section();
+
+		$this->start_controls_section( 'section_draw', [ 'label' => esc_html__( 'Dibujo de rutas', 'consis-core' ), 'tab' => \Consis\Core\Elementor\Manager::TAB_ANIMATION ] );
+		$this->add_control(
+			'draw',
+			[
+				'label'       => esc_html__( 'Dibujar las rutas al entrar', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'description' => esc_html__( 'Caja de origen, líneas y flechas que se dibujan (0.6 s) y caja de destino, escalonadas desde que el bloque entra en pantalla.', 'consis-core' ),
+			]
+		);
+		$this->add_control(
+			'draw_mobile',
+			[
+				'label'     => esc_html__( 'Animar en mobile', 'consis-core' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'default'   => 'yes',
+				'condition' => [ 'draw' => 'yes' ],
+			]
+		);
+		$this->end_controls_section();
 	}
 }

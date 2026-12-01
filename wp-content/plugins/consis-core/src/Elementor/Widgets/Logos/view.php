@@ -15,8 +15,18 @@ defined( 'ABSPATH' ) || exit;
 $consis_logos  = is_array( $settings['logos'] ?? null ) ? $settings['logos'] : [];
 $consis_layout = 'grid' === ( $settings['layout'] ?? 'row' ) ? 'grid' : 'row';
 $consis_mono   = 'mono' === ( $settings['mode'] ?? 'mono' );
+$consis_extra  = [];
+if ( 'row' === $consis_layout ) {
+	$consis_extra['data-consis-logos'] = '';
+	if ( 'yes' === ( $settings['marquee'] ?? 'yes' ) ) {
+		$consis_extra['data-marquee'] = (string) max( 20, min( 300, (int) ( $settings['marquee_speed'] ?? 100 ) ) );
+		if ( 'yes' === ( $settings['marquee_arrows'] ?? 'yes' ) ) {
+			$consis_extra['data-marquee-arrows'] = 'yes';
+		}
+	}
+}
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-logos', 'c-logos--' . $consis_layout, $consis_mono ? 'c-logos--mono' : '' ], $settings, 'row' === $consis_layout ? [ 'data-consis-logos' => '' ] : [] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-logos', 'c-logos--' . $consis_layout, $consis_mono ? 'c-logos--mono' : '' ], $settings, $consis_extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_heading( 'title', 'c-logos__title', $settings ); ?>
 
 	<div class="c-logos__frame">
@@ -24,6 +34,7 @@ $consis_mono   = 'mono' === ( $settings['mode'] ?? 'mono' );
 			<button type="button" class="c-logos__arrow c-logos__arrow--prev" aria-label="<?php esc_attr_e( 'Logos anteriores', 'consis-core' ); ?>"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M9 1L2 8l7 7" fill="currentColor"/></svg></button>
 		<?php endif; ?>
 
+		<div class="c-logos__viewport">
 		<ul class="c-logos__track" role="list">
 			<?php
 			foreach ( $consis_logos as $consis_logo ) :
@@ -50,8 +61,10 @@ $consis_mono   = 'mono' === ( $settings['mode'] ?? 'mono' );
 				</li>
 			<?php endforeach; ?>
 		</ul>
+		</div>
 
 		<?php if ( 'row' === $consis_layout ) : ?>
+			<button type="button" class="c-logos__toggle" hidden aria-pressed="false" aria-label="<?php esc_attr_e( 'Pausar desplazamiento de logos', 'consis-core' ); ?>"><svg class="c-logos__ico-pause" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0h3.5v14H1zM7.5 0H11v14H7.5z" fill="currentColor"/></svg><svg class="c-logos__ico-play" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0l10 7-10 7z" fill="currentColor"/></svg></button>
 			<button type="button" class="c-logos__arrow c-logos__arrow--next" aria-label="<?php esc_attr_e( 'Logos siguientes', 'consis-core' ); ?>"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M1 1l7 7-7 7" fill="currentColor"/></svg></button>
 		<?php endif; ?>
 	</div>

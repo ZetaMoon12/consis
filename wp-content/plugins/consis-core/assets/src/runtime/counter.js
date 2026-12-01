@@ -1,6 +1,6 @@
 /**
  * Contadores animados: [data-counter] con data-to, data-from, data-decimals y
- * data-duration (ms). Empiezan al entrar en pantalla. Con reduced-motion se
+ * data-duration (ms) y data-ease (cubic por defecto | quad | linear). Empiezan al entrar en pantalla. Con reduced-motion se
  * muestra el valor final. Se reinicia en el editor de Elementor.
  */
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,6 +8,9 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function format(value, decimals) {
   return value.toLocaleString('es', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
+
+// Curvas de salida: cubic (por defecto), quad (AE) y linear.
+const EASE = { cubic: (t) => 1 - (1 - t) ** 3, quad: (t) => 1 - (1 - t) ** 2, linear: (t) => t };
 
 function run(el) {
   if (el.dataset.counterDone) return;
@@ -17,6 +20,7 @@ function run(el) {
   const from = Number(el.dataset.from || 0);
   const decimals = Number(el.dataset.decimals || 0);
   const duration = Number(el.dataset.duration || 1600);
+  const ease = EASE[el.dataset.ease] || EASE.cubic;
 
   if (reduced || !Number.isFinite(to)) {
     el.textContent = format(to, decimals);
@@ -26,7 +30,7 @@ function run(el) {
   const start = performance.now();
   const tick = (now) => {
     const t = Math.min(1, (now - start) / duration);
-    const eased = 1 - (1 - t) ** 3;
+    const eased = ease(t);
     el.textContent = format(from + (to - from) * eased, decimals);
     if (t < 1) requestAnimationFrame(tick);
   };

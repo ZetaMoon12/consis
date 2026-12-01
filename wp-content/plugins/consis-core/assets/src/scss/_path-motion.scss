@@ -1,0 +1,43 @@
+// Caminos animados (Flow serpiente, Steps 2x2 / anillo / zigzag). JS: shared/path-motion.js
+// Variables: --path-from / --path-to (degradado del trazo), --path-width, --path-ball, --path-ball-color.
+.c-path {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+
+  &__line,
+  &__arrow {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: var(--path-width, 4px);
+  }
+
+  &__arrow { stroke: var(--path-to, currentcolor); }
+
+  &__balls {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  &__ball {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--path-ball, 16px);
+    height: var(--path-ball, 16px);
+    margin: calc(var(--path-ball, 16px) / -2) 0 0 calc(var(--path-ball, 16px) / -2);
+    background: var(--path-ball-color, var(--path-to, currentcolor));
+    border-radius: 50%;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-path__balls { display: none; }
+}

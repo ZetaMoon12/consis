@@ -12,6 +12,7 @@ namespace Consis\Core\Elementor\Widgets\Text_Block;
 
 use Consis\Core\Elementor\Base\Widget_Base;
 use Consis\Core\Elementor\Traits\Has_Heading;
+use Consis\Core\Elementor\Traits\Has_Media;
 use Consis\Core\Elementor\Traits\Has_Reveal_Animation;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
@@ -21,6 +22,7 @@ defined( 'ABSPATH' ) || exit;
 final class Text_Block extends Widget_Base {
 
 	use Has_Heading;
+	use Has_Media;
 	use Has_Reveal_Animation;
 
 	protected function slug(): string {
@@ -33,6 +35,10 @@ final class Text_Block extends Widget_Base {
 
 	public function get_icon(): string {
 		return 'eicon-text';
+	}
+
+	protected function media_prefixes(): array {
+		return [ 'media' ];
 	}
 
 	protected function register_controls(): void {
@@ -82,6 +88,24 @@ final class Text_Block extends Widget_Base {
 
 		$this->end_controls_section();
 
+		// Ilustración opcional junto al texto (p. ej. flechas giratorias de Acsel Factory).
+		$this->start_controls_section( 'section_media', [ 'label' => esc_html__( 'Ilustración (opcional)', 'consis-core' ) ] );
+		$this->register_media_content( 'media', [ 'default_type' => 'none', 'label' => esc_html__( 'Ilustración junto al texto', 'consis-core' ) ] );
+		$this->add_control(
+			'media_side',
+			[
+				'label'     => esc_html__( 'Posición', 'consis-core' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'end',
+				'options'   => [
+					'end'   => esc_html__( 'A la derecha del texto', 'consis-core' ),
+					'start' => esc_html__( 'A la izquierda del texto', 'consis-core' ),
+				],
+				'condition' => [ 'media_type!' => 'none' ],
+			]
+		);
+		$this->end_controls_section();
+
 		$this->start_controls_section( 'section_style', [ 'label' => esc_html__( 'Textos', 'consis-core' ), 'tab' => Controls_Manager::TAB_STYLE ] );
 
 		$this->register_heading_style( 'title', '{{WRAPPER}} .c-text-block__title', [ 'typography' => 'h3' ] );
@@ -105,6 +129,10 @@ final class Text_Block extends Widget_Base {
 			]
 		);
 
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_style_media', [ 'label' => esc_html__( 'Ilustración', 'consis-core' ), 'tab' => Controls_Manager::TAB_STYLE, 'condition' => [ 'media_type!' => 'none' ] ] );
+		$this->register_media_style( 'media', '{{WRAPPER}} .c-text-block__media' );
 		$this->end_controls_section();
 
 		$this->register_motion_section();

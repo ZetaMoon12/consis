@@ -15,14 +15,19 @@ use Elementor\Icons_Manager;
 defined( 'ABSPATH' ) || exit;
 
 $consis_items   = is_array( $settings['items'] ?? null ) ? $settings['items'] : [];
-$consis_variant = 'dark' === ( $settings['variant'] ?? 'light' ) ? 'dark' : 'light';
+$consis_variant = in_array( $settings['variant'] ?? 'light', [ 'dark', 'card' ], true ) ? $settings['variant'] : 'light';
+$consis_media   = 'none' !== ( $settings['media_type'] ?? 'none' );
 
 if ( ! $consis_items ) {
 	return;
 }
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-icon-list', 'c-icon-list--' . $consis_variant, 'yes' === ( $settings['dividers'] ?? '' ) ? 'c-icon-list--dividers' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-icon-list', 'c-icon-list--' . $consis_variant, 'card' === $consis_variant ? 'c-icon-list--dark' : '', 'yes' === ( $settings['dividers'] ?? '' ) ? 'c-icon-list--dividers' : '', $consis_media ? 'c-icon-list--has-media' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_heading( 'title', 'c-icon-list__title', $settings ); ?>
+	<div class="c-icon-list__layout">
+	<?php if ( $consis_media ) : ?>
+		<?php $widget->render_media( 'media', 'c-icon-list__media', $settings ); ?>
+	<?php endif; ?>
 	<ul class="c-icon-list__items" role="list">
 		<?php foreach ( $consis_items as $consis_item ) : ?>
 			<li class="c-icon-list__item elementor-repeater-item-<?php echo esc_attr( (string) ( $consis_item['_id'] ?? '' ) ); ?>">
@@ -44,4 +49,5 @@ if ( ! $consis_items ) {
 			</li>
 		<?php endforeach; ?>
 	</ul>
+	</div>
 </div>

@@ -96,6 +96,10 @@ final class Fields implements Service {
 					[ 'key' => 'field_consis_case_result_' . $i . '_icon', 'name' => 'icon', 'label' => __( 'Icono o imagen', 'consis-core' ), 'type' => 'image', 'return_format' => 'id', 'preview_size' => 'thumbnail' ],
 					[ 'key' => 'field_consis_case_result_' . $i . '_title', 'name' => 'title', 'label' => __( 'Título', 'consis-core' ), 'type' => 'text' ],
 					[ 'key' => 'field_consis_case_result_' . $i . '_text', 'name' => 'text', 'label' => __( 'Texto', 'consis-core' ), 'type' => 'textarea', 'rows' => 2, 'new_lines' => '' ],
+					[ 'key' => 'field_consis_case_result_' . $i . '_video_webm', 'name' => 'video_webm', 'label' => __( 'Ilustración animada: WebM con alfa', 'consis-core' ), 'type' => 'file', 'return_format' => 'id', 'mime_types' => 'webm', 'instructions' => __( 'Opcional. Sustituye al icono; se reproduce en bucle al entrar en pantalla.', 'consis-core' ) ],
+					[ 'key' => 'field_consis_case_result_' . $i . '_video_alpha', 'name' => 'video_alpha', 'label' => __( 'Ilustración animada: MP4 alfa apilado (Safari)', 'consis-core' ), 'type' => 'file', 'return_format' => 'id', 'mime_types' => 'mp4' ],
+					[ 'key' => 'field_consis_case_result_' . $i . '_video_poster', 'name' => 'video_poster', 'label' => __( 'Ilustración animada: póster', 'consis-core' ), 'type' => 'image', 'return_format' => 'id', 'preview_size' => 'thumbnail', 'instructions' => __( 'Se ve mientras carga y con "reducir movimiento".', 'consis-core' ) ],
+					[ 'key' => 'field_consis_case_result_' . $i . '_motion', 'name' => 'motion', 'label' => __( 'Animación CSS del icono', 'consis-core' ), 'type' => 'select', 'choices' => [ '' => __( 'Ninguna', 'consis-core' ), 'pulse' => __( 'Pulso (campana)', 'consis-core' ) ], 'default_value' => '', 'allow_null' => 0 ],
 				],
 			];
 		}

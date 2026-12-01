@@ -1,7 +1,11 @@
 /**
  * Pasos 1-5: un paso abierto a la vez; avance automático opcional que se
- * detiene cuando el usuario interactúa o con prefers-reduced-motion.
+ * detiene cuando el usuario interactúa o con prefers-reduced-motion. Un botón
+ * de pausa (WCAG 2.2.2) detiene y reanuda el avance; un clic en un paso lo
+ * pausa y deja el botón para volver a activarlo.
  */
+import { addPauseToggle } from '../../../../assets/src/shared/pause-toggle.js';
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function activate(item) {
@@ -18,7 +22,7 @@ document.addEventListener('click', (e) => {
   const toggle = e.target.closest?.('[data-consis-steps-h] .c-steps-h__toggle');
   if (!toggle) return;
   const list = toggle.closest('[data-consis-steps-h]');
-  list.dataset.userStopped = '1';
+  list.consisPause?.(true);
   activate(toggle.closest('.c-steps-h__item'));
 });
 
@@ -28,22 +32,66 @@ function setup(list) {
 
   const interval = Number(list.dataset.consisStepsH);
   if (!interval || reduced) return;
+  if (!list.querySelector('.c-steps-h__item')) return;
 
-  let timer;
+  let timer = 0;
+  let io = null;
+  let toggle = null;
+  let disposed = false;
+
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
+    clearInterval(timer);
+    io?.disconnect();
+    toggle?.destroy();
+    delete list.consisPause;
+  };
   const tick = () => {
-    if (list.dataset.userStopped) return;
+    if (disposed) return;
+    if (!list.isConnected) {
+      dispose();
+      return;
+    }
+    if (list.dataset.userStopped || list.dataset.paused) return;
     const items = [...list.querySelectorAll('.c-steps-h__item')];
+    if (!items.length) return;
     const i = items.findIndex((el) => el.classList.contains('is-active'));
     activate(items[(i + 1) % items.length]);
   };
 
-  new IntersectionObserver(([entry]) => {
+  io = new IntersectionObserver(([entry]) => {
+    if (!list.isConnected) {
+      dispose();
+      return;
+    }
     clearInterval(timer);
     if (entry.isIntersecting) timer = setInterval(tick, interval);
-  }).observe(list);
+  });
+  io.observe(list);
 
-  list.addEventListener('pointerenter', () => (list.dataset.userStopped = '1'));
-  list.addEventListener('focusin', () => (list.dataset.userStopped = '1'));
+  // Botón de pausa, tras la lista de pasos.
+  toggle = addPauseToggle({
+    target: list,
+    onChange: (paused) => {
+      if (paused) list.dataset.userStopped = '1';
+      else delete list.dataset.userStopped;
+    },
+  });
+  toggle.button.classList.add('c-pause--block');
+  list.consisPause = (paused) => {
+    if (paused) list.dataset.userStopped = '1';
+    else delete list.dataset.userStopped;
+    toggle.set(paused);
+  };
+
+  // Pausa mientras el cursor o el foco están dentro (no el del botón de pausa).
+  const pause = () => (list.dataset.paused = '1');
+  const resume = () => delete list.dataset.paused;
+  list.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && pause());
+  list.addEventListener('pointerleave', resume);
+  list.addEventListener('focusin', pause);
+  list.addEventListener('focusout', resume);
 }
 
 const init = (scope = document) => scope.querySelectorAll?.('[data-consis-steps-h]').forEach(setup);

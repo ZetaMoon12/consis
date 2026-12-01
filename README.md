@@ -46,8 +46,13 @@ Sin `vendor/` el tema y el plugin usan un autoloader PSR-4 interno, y sin
 - **Animaciones**: pestaña *Animación* de cada widget (fundido, deslizar,
   acercar, desenfoque, armar; cascada, retraso, desactivar en móvil). El medio
   del hero tiene *Animación de la imagen* (flotación, balanceo 3D, rotación,
-  aros, giro 3D con frente y reverso) y el tipo *Orbital*. Todo respeta
-  `prefers-reduced-motion`; lo visible al cargar no se anima (no afecta el LCP).
+  aros, giro 3D con frente y reverso), el tipo *Orbital* (con *Usar animación en
+  video* opcional) y el tipo *Video* (WebM + MP4 con alfa apilado para Safari). Todo respeta
+  `prefers-reduced-motion`. `motion.js` no anima lo visible al cargar (no afecta
+  al LCP); la excepción es la entrada CSS del hero (`hero.scss`), que sube y
+  aclara el texto al cargar; el título parte de 45 % de opacidad, nunca de 0
+  (LCP).
+  Lista de controles por sección para el editor: `consis-design\_docs\manual-edicion.md`, punto 11.
 
 ## Inventario
 
@@ -66,7 +71,9 @@ servicios en `inc/Core` (Assets, Fonts, Layout, Performance, Entries).
 | `Content/Seo.php` | Título/descripción/imagen/noindex por entrada, Open Graph, JSON-LD Organization + WebSite + BreadcrumbList (+ BlogPosting). |
 | `PostTypes/Layout.php` | CPT `consis_layout` (header/footer editables con Elementor). |
 | `Elementor/Widgets/*` | 35 widgets (Hero, FAQ, Tabs, Problema, Comparativa, Pasos, Cadena, Funcionalidades, Hub, Caso embebido, Listado de casos, Listado del blog, Tarjetas de recursos, Capas apiladas, Puzzle de módulos, Tarjeta destacada, Imagen con lista, Formulario, Globo, etc.). |
-| `assets/src/runtime` | `motion.js` (entradas con GSAP bajo demanda), `counter.js`, `lottie-loader.js`. |
+| `assets/src/runtime` | `motion.js` (entradas con GSAP bajo demanda), `counter.js`, `lottie-loader.js` (Lottie y video de heros, incluido el alfa apilado para Safari). |
+| `assets/src/shared` | Módulos compartidos por varios widgets: `carousel.js` (Swiper con avance automático), `alpha-video.js` (video con alfa apilado, usado también por `icon-circles.js`), `path-motion.js` (trazo y bolas de Flow serpiente y de Steps 2×2/anillo/zigzag; estilos en `assets/src/scss/_path-motion.scss`). |
+| `src/Support/Inline_Video.php` | Ilustración animada de video con alfa fuera de `Has_Media`: resultados de casos (`Case_View.php`) y tarjetas de Funcionalidades. |
 
 **Plugins de terceros**: Elementor (gratis), ACF (gratis), Fluent Forms,
 Safe SVG, WP Super Cache, FluentSMTP (sin configurar: queda para producción).
@@ -95,6 +102,54 @@ de datos en `_build\db` y de `uploads` en `_build\uploads`.
   nombres de los CSS/JS llevan hash y las páginas cacheadas apuntarían a los viejos.
 - Fuentes locales con `preload`, imágenes WebP con `srcset`, LCP con
   `fetchpriority="high"` (opción *Carga prioritaria* del medio).
+
+## Animaciones desde After Effects
+
+Los heros con video salen del proyecto de After Effects del diseñador
+(`C:\laragon\www\consis-design\Pagina Web\animaciones carpeta\animaciones carpeta\animaciones.aep`, AE 2027).
+El `.aep` original no se modifica: el trabajo va sobre la copia
+`_build\ae\animaciones-claude.aep`. Todo está en `C:\laragon\www\consis-design\_build\ae\`
+(fuera de este repo).
+
+| Paso | Comando | Qué hace |
+| --- | --- | --- |
+| 1 | `AfterFX.exe -r dump-comps.jsx` | Vuelca las composiciones a `comps.json` (solo lectura). |
+| 2 | `AfterFX.exe -r prep-copy.jsx` | Crea la copia de trabajo con nombres de composición únicos. |
+| 3 | `AfterFX.exe -r make-web-comps.jsx` | Crea las comps `WEB <nombre>` (capa del hero con sus efectos). |
+| 4 | `bash render-heroes.sh` | aerender con la plantilla "Calidad alta con Alfa" según `heroes.txt` (`salida\|comp\|frame_ini\|frame_fin`) → `renders\*.mov` (ProRes 4444). |
+| 5 | `bash encode.sh renders/X.mov web [lado_max=720] [crf_vp9=34]` | Recorta por el alfa y genera `web\X.webm`, `web\X-alpha.mp4` (alfa apilado) y `web\X-poster.webp`. `X264CRF` (por defecto 22) ajusta el MP4. |
+| 6 | `wp eval-file assign-heroes.php` | Importa a Medios con prefijo `ae-` y asigna al hero de cada página. Idempotente. Guarda copia de `_elementor_data` en `_build\ae\backup\`. `CONSIS_AE_ONLY=slug1,slug2` limita las páginas. |
+
+- `AfterFX.exe` está en `C:\Program Files\Adobe\Adobe After Effects 2027\Support Files\`
+  (usa la ruta completa si no está en el PATH).
+- Pasos 1–3: en After Effects, Preferencias → permitir que los scripts escriban
+  archivos y accedan a la red.
+- Bodymovin 5.12.2 está instalado, pero los heros no se exportan a Lottie: CC Sphere,
+  luces 3D, Light Sweep y Glow no son compatibles.
+- Tras subir los archivos, vaciar la caché (ver Rendimiento). Además de WP Super
+  Cache, hay que vaciar la caché de Elementor con
+  `\Elementor\Plugin::$instance->files_manager->clear_cache()` (los scripts de
+  asignación la llaman al final; a mano, desde Elementor: Herramientas → Regenerar
+  CSS y datos).
+
+### Asignación a las páginas (tandas)
+
+Cada tanda es un script `wp eval-file` en `_build\ae\` que importa los renders de
+`_build\ae\web\` a Medios (prefijo `ae-`, idempotente: reutiliza los adjuntos por
+título), configura los widgets de cada página y guarda antes una copia de
+`_elementor_data` en `_build\ae\backup\` (`<slug>-tandaN-<fecha>.json`; los casos
+usan `casos-<slug>-tandaN-<fecha>.json`). Todas aceptan `CONSIS_AE_ONLY=slug1,slug2`.
+
+| Script | Qué asigna |
+| --- | --- |
+| `assign-tanda2.php` | Monedas en video de *Círculos con icono* (Riesgos Generales y Soporte); bolas en *Flow* de Reinsurance y Protección; ilustración 3D en *Lista con ilustración* (Beneficios de Soporte, Consultoría y Gerencia). |
+| `assign-tanda3.php` | Globo en video en Inicio y Nosotros (`globo.webm`); recorrido de pestañas en Inicio (`autoplay_interval` 2800 ms). |
+| `assign-tanda4.php` | Ilustraciones de resultados de los casos (CPT `consis_case`: `result_N_video_*`, o `result_N_icon` + `result_N_motion = pulse` en Seguros Azteca); bolas en *Pasos* de Servicios, Gerencia y Consultoría; ilustraciones de tarjetas de *Funcionalidades* en Factory y Mobile; flechas en un *Texto con ilustración* de Factory; carrusel ACSEL de Inicio con avance automático (900/1200 ms). |
+| `assign-tanda5a.php` | *Flow* en `layout = snake` (Reinsurance, con reordenado de nodos; Protección); disposición de *Pasos* (2×2 en Servicios, anillo en Gerencia, zigzag en Consultoría); variante `card` en las listas de Beneficios. Vida solo con `CONSIS_FLOW_VIDA=1`. |
+| `assign-tanda5b.php` | Bloque *Pasos* nuevo en Factory (pasos 3 y 4 provisionales; título interno marcado); tira *Funcionalidades* en Riesgos Generales (6 tarjetas, avance automático 830/1170 ms); mosaicos resaltados de *Resource cards* en Recursos (`tiles_cycle`, 1767 ms). |
+
+Los ajustes sin control propio (por ejemplo, la animación de los puntos de la
+cadena de valor) vienen en el código del widget y no requieren script.
 
 ## SEO
 

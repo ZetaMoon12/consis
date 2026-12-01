@@ -78,10 +78,11 @@ final class Card_Carousel extends Widget_Base {
 				'type'           => Controls_Manager::NUMBER,
 				'min'            => 1,
 				'max'            => 6,
-				'step'           => 0.1,
-				'default'        => 3.6,
-				'tablet_default' => 2.3,
-				'mobile_default' => 1.15,
+				'step'           => 0.05,
+				'default'        => 3,
+				'tablet_default' => 2,
+				'mobile_default' => 1,
+				'description'    => esc_html__( 'Número entero = tarjetas completas; avanza de una en una. Un decimal (p. ej. 3.6) deja asomar la siguiente.', 'consis-core' ),
 			]
 		);
 
@@ -97,10 +98,10 @@ final class Card_Carousel extends Widget_Base {
 		$this->add_control(
 			'bleed',
 			[
-				'label'       => esc_html__( 'Desbordar hacia la derecha', 'consis-core' ),
+				'label'       => esc_html__( 'Sangrar hasta el borde', 'consis-core' ),
 				'type'        => Controls_Manager::SWITCHER,
-				'default'     => 'yes',
-				'description' => esc_html__( 'Las tarjetas siguientes asoman hasta el borde de la pantalla.', 'consis-core' ),
+				'default'     => '',
+				'description' => esc_html__( 'Si se activa, la pista llega hasta el borde derecho de la ventana. Desactivado: queda dentro del contenedor del sitio.', 'consis-core' ),
 			]
 		);
 
@@ -110,6 +111,42 @@ final class Card_Carousel extends Widget_Base {
 				'label'   => esc_html__( 'Flechas', 'consis-core' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'autoplay',
+			[
+				'label'       => esc_html__( 'Avance automático', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => '',
+				'description' => esc_html__( 'La tira avanza sola (AE "CAJAS ACSEL": paso de 0.9 s y pausa de 1.2 s). Se detiene al pasar el cursor, con el foco, al tocar, fuera de pantalla y con "reducir movimiento".', 'consis-core' ),
+			]
+		);
+
+		$this->add_control(
+			'autoplay_speed',
+			[
+				'label'     => esc_html__( 'Duración del paso (ms)', 'consis-core' ),
+				'type'      => Controls_Manager::NUMBER,
+				'min'       => 300,
+				'max'       => 2000,
+				'step'      => 50,
+				'default'   => 900,
+				'condition' => [ 'autoplay' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'autoplay_pause',
+			[
+				'label'     => esc_html__( 'Pausa entre pasos (ms)', 'consis-core' ),
+				'type'      => Controls_Manager::NUMBER,
+				'min'       => 300,
+				'max'       => 5000,
+				'step'      => 50,
+				'default'   => 1200,
+				'condition' => [ 'autoplay' => 'yes' ],
 			]
 		);
 
@@ -203,13 +240,19 @@ final class Card_Carousel extends Widget_Base {
 	protected function view_data( array $settings ): array {
 		$num = static fn( $v, float $d ): float => is_numeric( $v ) ? max( 1.0, (float) $v ) : $d;
 
-		return [
-			'config' => [
-				'desktop' => $num( $settings['per_view'] ?? null, 3.6 ),
-				'tablet'  => $num( $settings['per_view_tablet'] ?? null, 2.3 ),
-				'mobile'  => $num( $settings['per_view_mobile'] ?? null, 1.15 ),
-				'space'   => (int) ( $settings['space'] ?? 20 ),
-			],
+		$config = [
+			'desktop' => $num( $settings['per_view'] ?? null, 3.0 ),
+			'tablet'  => $num( $settings['per_view_tablet'] ?? null, 2.0 ),
+			'mobile'  => $num( $settings['per_view_mobile'] ?? null, 1.0 ),
+			'space'   => (int) ( $settings['space'] ?? 20 ),
 		];
+		if ( 'yes' === ( $settings['autoplay'] ?? '' ) ) {
+			$config['autoplay'] = [
+				'speed' => max( 300, (int) ( $settings['autoplay_speed'] ?? 900 ) ),
+				'pause' => max( 300, (int) ( $settings['autoplay_pause'] ?? 1200 ) ),
+			];
+		}
+
+		return [ 'config' => $config ];
 	}
 }

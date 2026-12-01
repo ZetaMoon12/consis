@@ -8,6 +8,7 @@
 
   width: 100%;
   max-width: 720px;
+  overflow-x: clip; // La pieza principal entra desde la derecha sin crear scroll.
 
   &__title { margin: 0 0 16px; color: inherit; }
 

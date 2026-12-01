@@ -40,7 +40,14 @@ $consis_extra = $consis_carousel ? [ 'data-consis-carousel' => (string) wp_json_
 				?>
 				<li class="c-features__item<?php echo $consis_carousel ? ' swiper-slide' : ''; ?> elementor-repeater-item-<?php echo esc_attr( (string) ( $consis_item['_id'] ?? '' ) ); ?>">
 					<<?php echo tag_escape( $consis_tag ); ?> class="c-features__card c-card"<?php echo 'a' === $consis_tag ? ' href="' . esc_url( $consis_url ) . '"' : ''; ?>>
-						<?php if ( ! empty( $consis_item['image']['id'] ) ) : ?>
+						<?php
+						$consis_anim = \Consis\Core\Support\Inline_Video::from_ids( (int) ( $consis_item['anim_webm']['id'] ?? 0 ), (int) ( $consis_item['anim_alpha_mp4']['id'] ?? 0 ), (int) ( $consis_item['anim_poster']['id'] ?? 0 ) );
+						?>
+						<?php if ( $consis_anim ) : ?>
+							<span class="c-features__media c-features__media--anim" aria-hidden="true">
+								<?php \Consis\Core\Support\Inline_Video::render( $consis_anim, 'c-features__anim', sprintf( '--ar:%.4F;', $consis_anim['ratio'] ) ); ?>
+							</span>
+						<?php elseif ( ! empty( $consis_item['image']['id'] ) ) : ?>
 							<span class="c-features__media">
 								<?php echo wp_get_attachment_image( (int) $consis_item['image']['id'], 'medium_large', false, [ 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(max-width: 767px) 90vw, 400px' ] ); ?>
 							</span>

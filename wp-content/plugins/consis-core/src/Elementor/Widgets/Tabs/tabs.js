@@ -18,6 +18,84 @@ function select(tab, focus = false) {
   if (focus) tab.focus();
 }
 
+// Recorrido automático opcional (data-autoplay en ms): una sola pasada de la
+// primera a la última pestaña cuando el widget entra en pantalla. Se pausa con
+// el cursor encima y se cancela para siempre con cualquier interacción. Nunca
+// mueve el foco y no arranca con reduced-motion ni en móvil si está apagado.
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function autoplay(root) {
+  const interval = Number(root.dataset.autoplay);
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  if (!interval || tabs.length < 2 || reduced.matches) return;
+  if (root.dataset.motionMobile === 'off' && window.matchMedia('(max-width: 767px)').matches) return;
+
+  let index = 0;
+  let timer = 0;
+  let visible = false;
+  let hovered = false;
+  let stopped = false;
+  let disposed = false;
+  let io = null;
+
+  const stop = () => {
+    stopped = true;
+    clearTimeout(timer);
+  };
+  // Raíz fuera del DOM (Elementor re-renderizó el widget): libera timer, observer y listener global.
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
+    clearTimeout(timer);
+    io?.disconnect();
+    document.removeEventListener('visibilitychange', schedule);
+  };
+  function schedule() {
+    if (disposed) return;
+    if (!root.isConnected) {
+      dispose();
+      return;
+    }
+    clearTimeout(timer);
+    if (stopped || !visible || hovered || document.hidden || index >= tabs.length - 1) return;
+    timer = setTimeout(() => {
+      index += 1;
+      select(tabs[index]);
+      schedule();
+    }, interval);
+  }
+
+  ['click', 'keydown', 'focusin', 'touchstart'].forEach((type) => root.addEventListener(type, stop, { passive: true }));
+  root.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') {
+      hovered = true;
+      clearTimeout(timer);
+    }
+  });
+  root.addEventListener('pointerleave', () => {
+    hovered = false;
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  io = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }, { threshold: 0.4 });
+  io.observe(root);
+}
+
+const initAutoplay = (scope = document) => scope.querySelectorAll?.('[data-consis-tabs][data-autoplay]').forEach((root) => {
+  if (root.dataset.autoplayReady) return;
+  root.dataset.autoplayReady = '1';
+  autoplay(root);
+});
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initAutoplay());
+else initAutoplay();
+window.addEventListener('elementor/frontend/init', () => {
+  window.elementorFrontend?.hooks?.addAction('frontend/element_ready/consis-tabs.default', ($el) => initAutoplay($el[0]));
+});
+
 document.addEventListener('click', (e) => {
   const tab = e.target.closest?.('[data-consis-tabs] [role="tab"]');
   if (tab) select(tab);

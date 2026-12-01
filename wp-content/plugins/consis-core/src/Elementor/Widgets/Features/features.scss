@@ -38,6 +38,9 @@
   // En carrusel la pista la gestiona Swiper (flex).
   &--carousel &__grid { display: flex; gap: 0; }
 
+  // Paso del avance automático: curva de AE (ease in-out suave).
+  &--carousel .swiper-wrapper { transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+
   &--carousel &__viewport {
     overflow: visible;
     clip-path: inset(-40px -100vw -40px 0);
@@ -142,5 +145,17 @@
   @include mobile {
     &__media { height: 180px; }
     &--horizontal &__card { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+// Ilustración animada (video con alfa) en lugar de la imagen de la tarjeta.
+.c-features__media--anim {
+  .c-features__anim {
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: var(--ar, 1);
+
+    video,
+    canvas { object-fit: contain; }
   }
 }

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Consis\Core\Content;
 
 use Consis\Core\Support\Assets;
+use Consis\Core\Support\Inline_Video;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,6 +30,8 @@ final class Case_View {
 		wp_enqueue_style( Assets::HANDLE_COMMON );
 		wp_enqueue_style( $handle );
 		wp_enqueue_script( $handle );
+		// Ilustraciones animadas de los resultados (cargador de video con alfa).
+		wp_enqueue_script( Assets::HANDLE_LOTTIE );
 	}
 
 	/**
@@ -196,10 +199,22 @@ final class Case_View {
 		<div class="c-case__section">
 			<h3 class="c-case__label"><?php esc_html_e( 'Los resultados', 'consis-core' ); ?></h3>
 			<ul class="c-case__results" role="list">
-				<?php foreach ( $case['results'] as $consis_r ) : ?>
-					<li class="c-case__result<?php echo $consis_r['icon'] ? ' has-icon' : ''; ?>">
-						<?php if ( $consis_r['icon'] ) : ?>
-							<span class="c-case__result-icon"><?php echo wp_get_attachment_image( (int) $consis_r['icon'], 'thumbnail', false, [ 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ] ); ?></span>
+				<?php
+				foreach ( $case['results'] as $consis_r ) :
+					$consis_vid  = Inline_Video::from_ids( (int) ( $consis_r['video_webm'] ?? 0 ), (int) ( $consis_r['video_alpha'] ?? 0 ), (int) ( $consis_r['video_poster'] ?? 0 ) );
+					$consis_has  = $consis_vid || $consis_r['icon'];
+					$consis_pulse = 'pulse' === ( $consis_r['motion'] ?? '' ) ? ' c-case__result-icon--pulse' : '';
+					?>
+					<li class="c-case__result<?php echo $consis_has ? ' has-icon' : ''; ?>">
+						<?php if ( $consis_vid ) : ?>
+							<span class="c-case__result-icon c-case__result-icon--video" aria-hidden="true">
+								<?php
+								// La proporción real de la ilustración; el CSS la encaja en la caja del icono sin recortarla.
+								Inline_Video::render( $consis_vid, 'c-case__anim', sprintf( '--ar:%.4F;', $consis_vid['ratio'] ) );
+								?>
+							</span>
+						<?php elseif ( $consis_r['icon'] ) : ?>
+							<span class="c-case__result-icon<?php echo esc_attr( $consis_pulse ); ?>"><?php echo wp_get_attachment_image( (int) $consis_r['icon'], '' !== $consis_pulse ? 'medium' : 'thumbnail', false, [ 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ] ); ?></span>
 						<?php endif; ?>
 						<span class="c-case__result-body">
 							<strong><?php echo esc_html( $consis_r['title'] ); ?></strong>

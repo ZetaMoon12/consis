@@ -136,9 +136,48 @@ final class Globe extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Tiempo por país (ms)', 'consis-core' ),
 				'type'    => Controls_Manager::NUMBER,
-				'default' => 1400,
+				'default' => 900,
 				'min'     => 100,
 				'max'     => 3000,
+			]
+		);
+
+		$this->add_control(
+			'video_speed',
+			[
+				'label'       => esc_html__( 'Velocidad del giro', 'consis-core' ),
+				'description' => esc_html__( '1 = velocidad original del video; 0.35 = giro lento. Los puntos siguen al video.', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 1,
+				'min'         => 0.1,
+				'max'         => 2,
+				'step'        => 0.05,
+				'condition'   => [ 'media_type' => 'video' ],
+			]
+		);
+
+		$this->add_control(
+			'spin_intro',
+			[
+				'label'       => esc_html__( 'Giro rápido al fijarse', 'consis-core' ),
+				'description' => esc_html__( 'Solo en una sección con la clase is-pin-stage (escritorio/tablet): el globo espera quieto, y al fijarse da una vuelta rápida y sigue girando lento. Desactivado: gira siempre a "Velocidad del giro".', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'condition'   => [ 'media_type' => 'video' ],
+			]
+		);
+
+		$this->add_control(
+			'slow_speed',
+			[
+				'label'       => esc_html__( 'Velocidad del tramo lento', 'consis-core' ),
+				'description' => esc_html__( '0.11 = unos 5°/s (64° en 13 s). Es la velocidad tras el giro rápido.', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 0.11,
+				'min'         => 0.05,
+				'max'         => 1,
+				'step'        => 0.01,
+				'condition'   => [ 'media_type' => 'video', 'spin_intro' => 'yes' ],
 			]
 		);
 

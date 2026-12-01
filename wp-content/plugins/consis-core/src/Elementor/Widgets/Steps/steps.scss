@@ -1,3 +1,6 @@
+@use 'mixins' as *;
+@use 'path-motion';
+
 .c-steps {
   --steps-icon: 40px;
 
@@ -7,11 +10,21 @@
     font-weight: 400;
   }
 
-  &__list {
-    display: grid;
-    gap: 22px;
+  // Contenedor posicionado: ancho máximo y centrado (antes en la lista). Lleva la
+  // lista y, como hermanos suyos, los elementos decorativos (bolas CSS y el
+  // trazo SVG de steps.js), de modo que dentro de <ol> solo haya <li>.
+  &__stage {
+    --steps-gap: 22px;
+    position: relative;
     max-width: 760px;
     margin: 0 auto;
+  }
+
+  &__list {
+    display: grid;
+    position: relative;
+    gap: var(--steps-gap);
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -60,5 +73,153 @@
     font-size: 0.875rem;
     line-height: 1.45;
     opacity: 0.92;
+  }
+}
+
+// ---------------------------------------------------------------- Bolas por el camino
+// AE (SERVICIO #52, PELOTA #28, circulos #30): cada bola escala de 0 a 100 % en ~0.2-0.5 s, recorre el
+// camino y se encoge al llegar. La animación ocupa el 36 % del ciclo (recorrido / 0.36) y las bolas salen
+// a intervalos iguales. Solo transform (translate/scale) y opacity.
+.c-steps--balls {
+  --steps-ball: 12px;
+  --steps-ball-color: currentColor;
+}
+
+.c-steps__balls {
+  // Hermano de la lista dentro del contenedor: va del centro del primer icono al del último.
+  // --steps-run (alto = posición del último paso) lo mide steps.js al cambiar el tamaño.
+  position: absolute;
+  top: calc(var(--steps-icon) / 2);
+  left: calc((var(--steps-icon) + 8px) / 2);
+  width: 0;
+  height: var(--steps-run, 0px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    animation: c-steps-ball-move var(--steps-cycle) linear infinite;
+    animation-delay: calc(var(--i) * var(--steps-cycle) / var(--steps-n));
+    animation-play-state: paused;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--steps-ball);
+      height: var(--steps-ball);
+      background: var(--steps-ball-color);
+      border-radius: 50%;
+      translate: -50% -50%;
+      scale: 0;
+      animation: c-steps-ball-pop var(--steps-cycle) ease-out infinite;
+      animation-delay: inherit;
+      animation-play-state: inherit;
+    }
+  }
+}
+
+.c-steps.is-balls-on .c-steps__balls i { animation-play-state: running; }
+
+@keyframes c-steps-ball-move {
+  0% { transform: translateY(0); }
+  36% { transform: translateY(100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes c-steps-ball-pop {
+  0% { scale: 0; opacity: 0; }
+  2% { scale: 1; opacity: 1; }
+  34% { scale: 1; opacity: 1; }
+  36% { scale: 0; opacity: 0; }
+  100% { scale: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-steps__balls { display: none; }
+}
+
+// ---------------------------------------------------------------- Caminos (AE): 2x2, anillo, zigzag
+// Escritorio: los pasos se colocan en rejilla y flow/steps.js dibuja el trazo (shared/path-motion.js).
+// Móvil (<= 767): lista vertical actual con su línea y bolas CSS.
+.c-steps--path {
+  --path-from: var(--c-accent-deep, #203669);
+  --path-to: var(--c-accent, #335dcb);
+  --path-ball-color: var(--steps-ball-color, var(--path-to));
+  --path-ball: var(--steps-ball, 16px);
+}
+
+@media (min-width: 768px) {
+  .c-steps.c-steps--path {
+    .c-steps__stage { max-width: 980px; }
+
+    .c-steps__list {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      row-gap: clamp(40px, 6vw, 84px);
+    }
+
+    // El camino sustituye a la línea vertical y a las bolas CSS.
+    &.c-steps--line .c-steps__item::after,
+    .c-steps__balls { display: none; }
+
+    .c-steps__item {
+      z-index: 1;
+      display: block;
+      grid-row: var(--row);
+      padding: 0 clamp(24px, 3vw, 40px);
+    }
+
+    .c-steps__icon { display: none; }
+
+    .c-steps__title { font-size: clamp(1.125rem, 1.7vw, 1.4rem); font-weight: 700; line-height: 1.2; }
+
+    .c-steps__text { margin-top: 8px; font-size: 1rem; opacity: 1; }
+
+    [data-pos='left'] { grid-column: 1 / 7; }
+    [data-pos='right'] { grid-column: 7 / 13; }
+  }
+
+  .c-steps.c-steps--grid2 .c-steps__item { text-align: left; }
+
+  // Consultoría: texto centrado en su columna; los intermedios cortan la línea.
+  .c-steps.c-steps--zigzag .c-steps__item { text-align: center; }
+  .c-steps.c-steps--zigzag.c-steps--path [data-pos='center'] { grid-column: 4 / 10; }
+
+  // Gerencia: cuatro pasos alrededor de un anillo.
+  .c-steps.c-steps--path.c-steps--ring {
+    .c-steps__stage { max-width: 1080px; }
+
+    .c-steps__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: clamp(28px, 4vw, 56px);
+    }
+
+    .c-steps__item { text-align: center; }
+
+    [data-pos='top'] { grid-column: 2; }
+    [data-pos='left'] { grid-column: 1; }
+    [data-pos='right'] { grid-column: 3; }
+    [data-pos='bottom'] { grid-column: 2; }
+
+    // Hueco central del anillo: pseudo-elemento de la lista (sin nodo en el DOM);
+    // steps.js lo mide para el anillo pequeño con bolas.
+    .c-steps__list::before {
+      content: '';
+      display: block;
+      grid-column: 2;
+      grid-row: 2;
+      align-self: center;
+      justify-self: center;
+      width: clamp(160px, 18vw, 220px);
+      aspect-ratio: 1;
+    }
   }
 }

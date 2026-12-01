@@ -6,6 +6,7 @@
  * @var array<string, mixed>                                          $settings
  * @var array<int, array<string, mixed>>                              $items
  * @var string                                                        $layout
+ * @var int                                                           $cycle
  * @var string                                                        $empty
  *
  * @package Consis\Core
@@ -17,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 
 $consis_arrow = '<svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-res', 'c-res--' . $layout ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-res', 'c-res--' . $layout, $cycle ? 'c-res--cycle' : '' ], $settings, $cycle ? [ 'data-res-cycle' => (string) $cycle ] : [] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings ); ?>
 
 	<?php if ( $items ) : ?>

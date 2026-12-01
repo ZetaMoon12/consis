@@ -43,6 +43,15 @@ final class Icon_Circles extends Widget_Base {
 		return '.c-circles__item';
 	}
 
+	/**
+	 * El JS propio solo hace falta en el modo "moneda en video" (o en el editor).
+	 *
+	 * @param array<string, mixed> $settings Ajustes guardados.
+	 */
+	protected function needs_own_script( array $settings, bool $editor ): bool {
+		return $editor || 'yes' === ( $settings['coin_mode'] ?? '' );
+	}
+
 	protected function register_controls(): void {
 		$this->start_controls_section( 'section_content', [ 'label' => esc_html__( 'Círculos', 'consis-core' ) ] );
 
@@ -51,6 +60,10 @@ final class Icon_Circles extends Widget_Base {
 		$repeater = new Repeater();
 		$repeater->add_control( 'image', [ 'label' => esc_html__( 'Imagen (círculo ya dibujado)', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'image', 'svg' ] ] );
 		$repeater->add_control( 'icon', [ 'label' => esc_html__( 'Icono (si no hay imagen)', 'consis-core' ), 'type' => Controls_Manager::ICONS ] );
+		$repeater->add_control( 'coin_webm', [ 'label' => esc_html__( 'Moneda en video: WebM (con alfa)', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'video' ], 'separator' => 'before' ] );
+		$repeater->add_control( 'coin_alpha_mp4', [ 'label' => esc_html__( 'Moneda en video: MP4 alfa apilado (Safari)', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'video' ] ] );
+		$repeater->add_control( 'coin_poster', [ 'label' => esc_html__( 'Moneda en video: póster (primer fotograma)', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'image' ] ] );
+		$repeater->add_control( 'coin_start', [ 'label' => esc_html__( 'Moneda en video: segundo de inicio de su giro', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'min' => 0, 'step' => 0.001, 'description' => esc_html__( 'Orden y cadencia de los giros (en After Effects: 0.733, 3.067…). Se normaliza al primero.', 'consis-core' ) ] );
 		$repeater->add_control( 'label', [ 'label' => esc_html__( 'Etiqueta', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => esc_html__( 'Etiqueta', 'consis-core' ) ] );
 
 		$this->add_control(
@@ -91,6 +104,15 @@ final class Icon_Circles extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'coin_mode',
+			[
+				'label'       => esc_html__( 'Moneda en video (giran de una en una)', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'description' => esc_html__( 'Cada círculo usa su video; el JS los reproduce uno a uno en bucle al entrar en pantalla. La etiqueta se conserva como texto accesible.', 'consis-core' ),
+			]
+		);
+		$this->add_control( 'coin_mobile', [ 'label' => esc_html__( 'Animar monedas en móvil', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'condition' => [ 'coin_mode' => 'yes' ] ] );
 		$this->add_control( 'stagger_rows', [ 'label' => esc_html__( 'Segunda fila desplazada (panal)', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ] );
 
 		$this->add_responsive_control(

@@ -1,7 +1,10 @@
 @use 'mixins' as *;
 
 .c-layers {
-  --layers-step: 19.8%;
+  --layers-step: 15.7%; // 157 px de 1000 en la composicion de AE.
+  --layers-cycle: 5.2s;
+
+  container-type: inline-size;
 
   width: 100%;
   max-width: 420px;
@@ -46,19 +49,40 @@
     border-radius: 12px;
   }
 
-  // Animación de apilado (la activa stacked-layers.js al entrar en pantalla).
+  // Entrada (AE): cada capa sube ~1000 px en 0,733 s con 0,133 s de desfase.
   &.is-animated.is-pending &__item {
     opacity: 0;
-    transform: translateY(-60px);
+    transform: translateY(100cqw);
   }
 
   &.is-animated &__item {
-    transition: opacity 500ms var(--ease-out, ease), transform 700ms cubic-bezier(.2, .9, .25, 1.15);
-    transition-delay: calc(var(--i) * 160ms);
+    transition: opacity 300ms ease-out, transform 733ms cubic-bezier(.16, .8, .3, 1);
+    transition-delay: calc(var(--i) * 133ms);
+  }
+
+  // Bucle: las capas 2..n salen a la izquierda y vuelven, una a una.
+  // Forma del ciclo (de 5,2 s): salir 0,5 s, esperar 0,4 s, volver 0,5 s.
+  &.is-animated.is-entered &__item:nth-child(n + 2) &__layer {
+    animation: layers-slide var(--layers-cycle) infinite backwards;
+    animation-delay: calc(1267ms + (var(--i) - 1) * 1300ms);
+  }
+
+  &.is-offscreen &__layer { animation-play-state: paused !important; }
+
+  @for $k from 2 through 8 {
+    &__item:nth-child(#{$k}) { --slide: #{if($k == 2, -41%, if($k == 3, -40%, if($k == 4, -43.5%, -46%)))}; }
   }
 
   @include reduced-motion {
     &.is-animated.is-pending &__item { opacity: 1; transform: none; }
     &.is-animated &__item { transition: none; }
+    &.is-animated &__item &__layer { animation: none !important; translate: none; }
   }
+}
+
+@keyframes layers-slide {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  9.6% { translate: var(--slide, -42%) 0; }
+  17.3% { translate: var(--slide, -42%) 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  26.9%, 100% { translate: 0 0; }
 }

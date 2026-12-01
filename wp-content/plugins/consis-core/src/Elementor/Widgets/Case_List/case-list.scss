@@ -339,3 +339,41 @@
 .c-case .c-case__video-poster { height: 100%; max-width: none; }
 .c-case .c-case__result-icon img { height: 110px; max-width: none; }
 @media (max-width: 767px) { .c-case .c-case__result-icon img { height: 84px; } }
+
+// Ilustración animada (video con alfa) en los resultados: misma caja que el icono (120x110; 84x84 en móvil).
+.c-case {
+  .c-case__result-icon { --bw: 120px; --bh: 110px; }
+
+  .c-case__result-icon--video {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--bw);
+    height: var(--bh);
+  }
+
+  .c-case__anim {
+    width: min(var(--bw), calc(var(--bh) * var(--ar, 1)));
+    aspect-ratio: var(--ar, 1);
+
+    video,
+    canvas { object-fit: contain; }
+  }
+
+  // Campana (Azteca): pulso de escala y giro, solo transform. AE: 100 a 114 % y 0 a -6 grados en 1.97 s.
+  .c-case__result-icon--pulse img { animation: c-case-bell 1.97s ease-in-out infinite; transform-origin: 50% 20%; }
+}
+
+@media (max-width: 767px) {
+  .c-case .c-case__result-icon { --bw: 84px; --bh: 84px; }
+}
+
+@keyframes c-case-bell {
+  0%, 100% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.14) rotate(-6deg); }
+  65% { transform: scale(1.14) rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-case .c-case__result-icon--pulse img { animation: none; }
+}

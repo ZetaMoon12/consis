@@ -77,6 +77,28 @@ final class Tabs extends Widget_Base {
 		);
 
 		$this->add_control(
+			'autoplay',
+			[
+				'label'       => esc_html__( 'Recorrer las pestañas al entrar', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => '',
+				'description' => esc_html__( 'Pasa de la primera a la última pestaña una sola vez (como en el diseño) y se detiene con cualquier interacción, con el cursor encima o con "reducir movimiento".', 'consis-core' ),
+			]
+		);
+
+		$this->add_control(
+			'autoplay_interval',
+			[
+				'label'     => esc_html__( 'Tiempo por pestaña (ms)', 'consis-core' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 2800,
+				'min'       => 1500,
+				'max'       => 10000,
+				'condition' => [ 'autoplay' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
 			'tabs_align',
 			[
 				'label'     => esc_html__( 'Alineación de las pestañas', 'consis-core' ),

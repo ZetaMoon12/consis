@@ -1,22 +1,35 @@
 /**
- * Capas apiladas: marca el widget como pendiente y lo "apila" al entrar en
- * pantalla. Sin IntersectionObserver o con movimiento reducido, se muestra tal cual.
+ * Capas apiladas: entrada (is-pending -> sube cada capa) y bucle "sacar ficha"
+ * (is-entered). El bucle solo corre con el widget en pantalla (is-offscreen lo
+ * pausa). Con movimiento reducido, o en movil si el movimiento esta desactivado
+ * (data-motion-mobile="off"), no se hace nada: queda el estado final estatico.
  */
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = window.matchMedia('(max-width: 767px)');
 
 function init(root) {
-  if (root.dataset.layersReady || reduced || !('IntersectionObserver' in window)) return;
+  if (root.dataset.layersReady || reduced.matches || !('IntersectionObserver' in window)) return;
+  if (mobile.matches && root.dataset.motionMobile === 'off') return;
   root.dataset.layersReady = '1';
   const rect = root.getBoundingClientRect();
-  if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) return; // Ya visible: sin animación.
-  root.classList.add('is-pending');
+  const visible = rect.top < window.innerHeight * 0.85 && rect.bottom > 0;
+  let entered = false;
+  const enter = () => {
+    if (entered) return;
+    entered = true;
+    requestAnimationFrame(() => {
+      root.classList.remove('is-pending');
+      root.classList.add('is-entered');
+    });
+  };
+  if (visible) enter(); // Ya visible: sin entrada, pero con bucle.
+  else root.classList.add('is-pending');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      requestAnimationFrame(() => root.classList.remove('is-pending'));
-      io.disconnect();
+      root.classList.toggle('is-offscreen', !entry.isIntersecting);
+      if (entry.isIntersecting) enter();
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
   io.observe(root);
 }
 

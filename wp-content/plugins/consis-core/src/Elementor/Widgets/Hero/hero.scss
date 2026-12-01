@@ -145,3 +145,60 @@
     &__buttons { width: 100%; }
   }
 }
+
+// ---------------------------------------------------------------- Entrada al cargar
+// AE: el texto del hero entra al cargar con fade + subida (~140 px de comp
+// = 24-32 px reales) en 1.07 s. Es CSS puro (sin JS): el estado inicial lo fija
+// la animación desde el primer fotograma, así no hay parpadeo ni contenido que
+// dependa de JS para mostrarse. Se desactiva con reduced-motion, en el editor
+// de Elementor y, en móvil, si el widget tiene "Animar en mobile" desactivado.
+@keyframes c-hero-in {
+  from { opacity: 0; transform: translateY(var(--hero-rise, 28px)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes c-hero-title-in {
+  from { opacity: 0.45; transform: translateY(var(--hero-rise, 28px)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes c-hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.elementor-editor-active) .c-hero {
+    --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    .c-hero__top,
+    .c-hero__eyebrow,
+    .c-hero__subtitle,
+    .c-hero__buttons {
+      animation: c-hero-in 1070ms var(--hero-ease) var(--hero-delay, 0ms) both;
+    }
+
+    // Título (LCP): nunca parte de opacidad 0 (sube y se aclara desde 45 %),
+    // sin retardo, para que el navegador lo pinte y lo mida desde el primer fotograma.
+    .c-hero__title { animation: c-hero-title-in 900ms var(--hero-ease) both; }
+
+    .c-hero__top { --hero-rise: 12px; animation-name: c-hero-fade; animation-duration: 600ms; }
+    .c-hero__eyebrow { --hero-delay: 40ms; }
+    .c-hero__subtitle { --hero-delay: 120ms; }
+    .c-hero__buttons { --hero-delay: 220ms; }
+  }
+
+  @include mobile {
+    body:not(.elementor-editor-active) .c-hero {
+      --hero-rise: 24px;
+
+      &[data-motion-mobile='off'] {
+        .c-hero__top,
+        .c-hero__eyebrow,
+        .c-hero__title,
+        .c-hero__subtitle,
+        .c-hero__buttons { animation: none; }
+      }
+    }
+  }
+}

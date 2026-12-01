@@ -48,6 +48,15 @@ final class Resource_Cards extends Widget_Base {
 		return '.c-res__item';
 	}
 
+	/**
+	 * El JS propio solo hace falta con el resaltado secuencial de mosaicos (o en el editor).
+	 *
+	 * @param array<string, mixed> $settings Ajustes guardados.
+	 */
+	protected function needs_own_script( array $settings, bool $editor ): bool {
+		return $editor || ( 'yes' === ( $settings['tiles_cycle'] ?? '' ) && 'tiles' === ( $settings['layout'] ?? '' ) );
+	}
+
 	protected function is_dynamic_content(): bool {
 		return 'manual' !== ( $this->raw_settings()['source'] ?? 'manual' );
 	}
@@ -85,6 +94,31 @@ final class Resource_Cards extends Widget_Base {
 					'cards'   => esc_html__( 'Tarjetas', 'consis-core' ),
 					'tiles'   => esc_html__( 'Mosaicos de color', 'consis-core' ),
 				],
+			]
+		);
+
+		$this->add_control(
+			'tiles_cycle',
+			[
+				'label'       => esc_html__( 'Resaltar los mosaicos de uno en uno', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => '',
+				'description' => esc_html__( 'Diseño AE: los mosaicos son blancos y cada uno se tiñe con su color (fundido 0,57 s, se mantiene 1 s, se apaga en 0,6 s) en orden y en bucle. Se detiene fuera de pantalla, con "reducir movimiento" y, si la animación móvil está desactivada, en móvil. En reposo (y sin movimiento) quedan blancos.', 'consis-core' ),
+				'condition'   => [ 'layout' => 'tiles' ],
+			]
+		);
+
+		$this->add_control(
+			'tiles_cycle_step',
+			[
+				'label'       => esc_html__( 'Intervalo entre mosaicos (ms)', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 1767,
+				'min'         => 700,
+				'max'         => 5000,
+				'step'        => 50,
+				'description' => esc_html__( 'AE: 1767 ms.', 'consis-core' ),
+				'condition'   => [ 'layout' => 'tiles', 'tiles_cycle' => 'yes' ],
 			]
 		);
 
@@ -215,6 +249,7 @@ final class Resource_Cards extends Widget_Base {
 		return [
 			'items'  => $items,
 			'layout' => in_array( $settings['layout'] ?? '', [ 'feature', 'cards', 'tiles' ], true ) ? $settings['layout'] : 'cards',
+			'cycle'  => 'yes' === ( $settings['tiles_cycle'] ?? '' ) && 'tiles' === ( $settings['layout'] ?? '' ) ? max( 700, min( 5000, (int) ( $settings['tiles_cycle_step'] ?? 1767 ) ) ) : 0,
 			'empty'  => 'manual' !== $source ? (string) ( $settings['empty_text'] ?? '' ) : '',
 		];
 	}

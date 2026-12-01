@@ -108,6 +108,44 @@
     &:hover { transform: translateY(-3px); }
   }
 
+  // Resaltado secuencial (diseño AE): mosaicos blancos que se tiñen de uno en uno.
+  // En reposo (y sin movimiento) quedan blancos; `.is-lit` lo pone resource-cards.js.
+  &--cycle &__card {
+    --res-fade-in: 567ms;
+    --res-fade-out: 600ms;
+
+    isolation: isolate;
+    color: var(--c-navy, #203669);
+    background: #fff;
+    border: 1.5px solid color-mix(in srgb, var(--c-accent, #335dcb) 35%, #fff);
+    box-shadow: none;
+    transition: color var(--res-fade-out) ease, box-shadow var(--res-fade-out) ease;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: '';
+      background: linear-gradient(100deg, var(--res-1) 0%, var(--res-2) 100%);
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity var(--res-fade-out) ease;
+    }
+  }
+
+  &--cycle &__item.is-lit &__card {
+    color: #fff;
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--res-2) 30%, transparent);
+    transition-duration: var(--res-fade-in);
+
+    &::before { opacity: 1; transition-duration: var(--res-fade-in); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &--cycle &__card,
+    &--cycle &__card::before { transition: none; }
+  }
+
   // ------------------------------------------------------------ Destacado
   &__feature {
     display: grid;

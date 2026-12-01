@@ -89,6 +89,40 @@ final class Logos extends Widget_Base {
 		);
 
 		$this->add_control(
+			'marquee',
+			[
+				'label'     => esc_html__( 'Desplazamiento automático', 'consis-core' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'default'   => 'yes',
+				'condition' => [ 'layout' => 'row' ],
+			]
+		);
+
+		$this->add_control(
+			'marquee_speed',
+			[
+				'label'       => esc_html__( 'Velocidad (px/s)', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 100,
+				'min'         => 20,
+				'max'         => 300,
+				'description' => esc_html__( 'Referencia a 1200 px de ancho; en pantallas menores se escala. Se pausa con el cursor, el foco o el botón, y no se mueve con "reducir movimiento".', 'consis-core' ),
+				'condition'   => [ 'layout' => 'row', 'marquee' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'marquee_arrows',
+			[
+				'label'       => esc_html__( 'Flechas con desplazamiento automático', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'description' => esc_html__( 'Muestra las flechas ‹ › a los lados: cada clic mueve la tira el ancho de un logo y el desplazamiento automático continúa.', 'consis-core' ),
+				'condition'   => [ 'layout' => 'row', 'marquee' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
 			'mode',
 			[
 				'label'   => esc_html__( 'Color', 'consis-core' ),

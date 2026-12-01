@@ -125,6 +125,10 @@ final class Repository implements Service {
 			}
 			$results[] = [
 				'icon'  => (int) get_post_meta( $id, "result_{$i}_icon", true ),
+				'video_webm'   => (int) get_post_meta( $id, "result_{$i}_video_webm", true ),
+				'video_alpha'  => (int) get_post_meta( $id, "result_{$i}_video_alpha", true ),
+				'video_poster' => (int) get_post_meta( $id, "result_{$i}_video_poster", true ),
+				'motion'       => self::meta( $id, "result_{$i}_motion" ),
 				'title' => $title,
 				'text'  => $text,
 			];

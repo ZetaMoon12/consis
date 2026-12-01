@@ -102,3 +102,29 @@
     }
   }
 }
+
+// --------------------------------- Puntos que recorren el anillo (AE "ciclo", chain.js)
+.c-chain__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.c-chain__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: var(--chain-node);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(15 29 61 / 30%);
+  opacity: 0;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-chain__dots { display: none; }
+}

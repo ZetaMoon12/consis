@@ -25,6 +25,20 @@ trait Has_Reveal_Animation {
 	}
 
 	/**
+	 * Duración por defecto (ms) de la animación de entrada.
+	 */
+	protected function default_motion_duration(): int {
+		return 800;
+	}
+
+	/**
+	 * Cascada por defecto (ms) entre los hijos animados.
+	 */
+	protected function default_motion_stagger(): int {
+		return 90;
+	}
+
+	/**
 	 * Selector CSS de los hijos que se animan en cascada ('' = sin cascada).
 	 */
 	protected function motion_children(): string {
@@ -68,7 +82,7 @@ trait Has_Reveal_Animation {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [ 'ms' => [ 'min' => 100, 'max' => 3000, 'step' => 50 ] ],
-				'default'    => [ 'unit' => 'ms', 'size' => 800 ],
+				'default'    => [ 'unit' => 'ms', 'size' => $this->default_motion_duration() ],
 				'condition'  => $on,
 			]
 		);
@@ -93,7 +107,7 @@ trait Has_Reveal_Animation {
 					'type'       => Controls_Manager::SLIDER,
 					'size_units' => [ 'ms' ],
 					'range'      => [ 'ms' => [ 'min' => 0, 'max' => 600, 'step' => 10 ] ],
-					'default'    => [ 'unit' => 'ms', 'size' => 90 ],
+					'default'    => [ 'unit' => 'ms', 'size' => $this->default_motion_stagger() ],
 					'description' => esc_html__( '0 = el bloque entra completo.', 'consis-core' ),
 					'condition'  => $on,
 				]
@@ -147,7 +161,7 @@ trait Has_Reveal_Animation {
 
 		$attrs = [
 			'data-motion'          => $type,
-			'data-motion-duration' => (string) (int) ( $settings['consis_motion_duration']['size'] ?? 800 ),
+			'data-motion-duration' => (string) (int) ( $settings['consis_motion_duration']['size'] ?? $this->default_motion_duration() ),
 			'data-motion-delay'    => (string) (int) ( $settings['consis_motion_delay']['size'] ?? 0 ),
 		];
 

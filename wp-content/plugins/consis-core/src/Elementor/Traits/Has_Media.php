@@ -111,6 +111,8 @@ trait Has_Media {
 		$orbit->add_control( 'image', [ 'label' => esc_html__( 'Imagen', 'consis-core' ), 'type' => Controls_Manager::MEDIA ] );
 		$orbit->add_control( 'label', [ 'label' => esc_html__( 'Nombre', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Módulo' ] );
 		$orbit->add_control( 'link', [ 'label' => esc_html__( 'Enlace', 'consis-core' ), 'type' => Controls_Manager::URL ] );
+		$orbit->add_control( 'video_x', [ 'label' => esc_html__( 'Modo video: posición X (%)', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'min' => 0, 'max' => 100, 'step' => 0.1, 'default' => '', 'description' => esc_html__( 'Solo en "Animación en video". Vacío = posición por defecto (nodos 1-4: arriba, derecha, abajo, izquierda).', 'consis-core' ) ] );
+		$orbit->add_control( 'video_y', [ 'label' => esc_html__( 'Modo video: posición Y (%)', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'min' => 0, 'max' => 100, 'step' => 0.1, 'default' => '' ] );
 		$this->add_control(
 			"{$prefix}_orbit_nodes",
 			[
@@ -124,16 +126,77 @@ trait Has_Media {
 		);
 
 		$this->add_control(
+			"{$prefix}_orbital_video",
+			[
+				'label'        => esc_html__( 'Usar animación en video', 'consis-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => '',
+				'description'  => esc_html__( 'Sustituye imagen central y nodos por un video (WebM / MP4 alfa) con áreas de clic invisibles sobre cada nodo.', 'consis-core' ),
+				'condition'    => [ "{$prefix}_type" => 'orbital' ],
+			]
+		);
+
+		$this->add_control(
+			"{$prefix}_orbital_hit",
+			[
+				'label'      => esc_html__( 'Tamaño del área de clic (%)', 'consis-core' ),
+				'type'       => Controls_Manager::NUMBER,
+				'min'        => 5,
+				'max'        => 60,
+				'step'       => 0.5,
+				'default'    => 20,
+				'description' => esc_html__( 'Diámetro de cada área de clic como % del ancho del video.', 'consis-core' ),
+				'condition'  => [ "{$prefix}_type" => 'orbital', "{$prefix}_orbital_video" => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			"{$prefix}_orbital_pause_hover",
+			[
+				'label'       => esc_html__( 'Detener al interactuar', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'description' => esc_html__( 'El video se detiene mientras el cursor o el foco están sobre un nodo (y reanuda ~1 s después). En móvil, al tocar un nodo se detiene hasta tocar fuera.', 'consis-core' ),
+				'condition'   => [ "{$prefix}_type" => 'orbital', "{$prefix}_orbital_video" => 'yes' ],
+			]
+		);
+
+		// Condición de los controles de video: tipo video, u orbital en modo video.
+		$video_terms = [
+			'relation' => 'or',
+			'terms'    => [
+				[ 'name' => "{$prefix}_type", 'value' => 'video' ],
+				[ 'terms' => [ [ 'name' => "{$prefix}_type", 'value' => 'orbital' ], [ 'name' => "{$prefix}_orbital_video", 'value' => 'yes' ] ] ],
+			],
+		];
+		$video_loop_from_terms = [
+			'relation' => 'or',
+			'terms'    => [
+				[ 'terms' => [ [ 'name' => "{$prefix}_type", 'value' => 'video' ], [ 'name' => "{$prefix}_video_loop", 'value' => 'yes' ] ] ],
+				[ 'terms' => [ [ 'name' => "{$prefix}_type", 'value' => 'orbital' ], [ 'name' => "{$prefix}_orbital_video", 'value' => 'yes' ], [ 'name' => "{$prefix}_video_loop", 'value' => 'yes' ] ] ],
+			],
+		];
+		$poster_terms = [
+			'relation' => 'or',
+			'terms'    => [
+				[ 'name' => "{$prefix}_type", 'operator' => 'in', 'value' => [ 'video', 'lottie' ] ],
+				[ 'terms' => [ [ 'name' => "{$prefix}_type", 'value' => 'orbital' ], [ 'name' => "{$prefix}_orbital_video", 'value' => 'yes' ] ] ],
+			],
+		];
+
+		$this->add_control(
 			"{$prefix}_idle_mobile",
 			[
 				'label'        => esc_html__( 'Animar en móvil', 'consis-core' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
+				'description'  => esc_html__( 'Si lo desactivas (o el visitante tiene ahorro de datos) solo se muestra el póster, sin animar. Sube un póster para que no quede un hueco vacío.', 'consis-core' ),
 				'conditions'   => [
 					'relation' => 'or',
 					'terms'    => [
 						[ 'terms' => [ [ 'name' => "{$prefix}_type", 'value' => 'image' ], [ 'name' => "{$prefix}_idle", 'operator' => '!==', 'value' => 'none' ] ] ],
 						[ 'name' => "{$prefix}_type", 'value' => 'orbital' ],
+						[ 'name' => "{$prefix}_type", 'operator' => 'in', 'value' => [ 'lottie', 'video' ] ],
 					],
 				],
 			]
@@ -201,7 +264,7 @@ trait Has_Media {
 				'label'      => esc_html__( 'Video WebM', 'consis-core' ),
 				'type'       => Controls_Manager::MEDIA,
 				'media_types' => [ 'video' ],
-				'condition'  => [ "{$prefix}_type" => 'video' ],
+				'conditions'  => $video_terms,
 			]
 		);
 
@@ -211,16 +274,50 @@ trait Has_Media {
 				'label'       => esc_html__( 'Video MP4 (respaldo)', 'consis-core' ),
 				'type'        => Controls_Manager::MEDIA,
 				'media_types' => [ 'video' ],
-				'condition'   => [ "{$prefix}_type" => 'video' ],
+				'conditions'   => $video_terms,
 			]
 		);
 
 		$this->add_control(
-			"{$prefix}_poster",
+				"{$prefix}_video_alpha_mp4",
+				[
+					'label'       => esc_html__( 'Video MP4 con transparencia (Safari / iPhone)', 'consis-core' ),
+					'type'        => Controls_Manager::MEDIA,
+					'media_types' => [ 'video' ],
+					'description' => esc_html__( 'Opcional. MP4 con el doble de alto: la mitad superior es la imagen a color y la inferior es la máscara de transparencia en blanco y negro (blanco = visible, negro = transparente). Solo lo usan Safari y los navegadores de iPhone/iPad; el resto usa el WebM.', 'consis-core' ),
+					'conditions'   => $video_terms,
+				]
+			);
+
+			$this->add_control(
+				"{$prefix}_video_loop",
+				[
+					'label'     => esc_html__( 'Repetir en bucle', 'consis-core' ),
+					'type'      => Controls_Manager::SWITCHER,
+					'default'   => 'yes',
+					'conditions' => $video_terms,
+				]
+			);
+
+			$this->add_control(
+				"{$prefix}_video_loop_from",
+				[
+					'label'       => esc_html__( 'Repetir desde (segundos)', 'consis-core' ),
+					'type'        => Controls_Manager::NUMBER,
+					'min'         => 0,
+					'step'        => 0.001,
+					'default'     => '',
+					'description' => esc_html__( '0 repite el video completo. Si el video tiene una intro, indica el segundo donde empieza la parte que se repite.', 'consis-core' ),
+					'conditions'   => $video_loop_from_terms,
+				]
+			);
+
+			$this->add_control(
+				"{$prefix}_poster",
 			[
 				'label'     => esc_html__( 'Poster (imagen mientras carga)', 'consis-core' ),
 				'type'      => Controls_Manager::MEDIA,
-				'condition' => [ "{$prefix}_type" => [ 'video', 'lottie' ] ],
+				'conditions' => $poster_terms,
 			]
 		);
 
@@ -269,17 +366,11 @@ trait Has_Media {
 			"{$prefix}_ratio",
 			[
 				'label'       => esc_html__( 'Proporción', 'consis-core' ),
-				'type'        => Controls_Manager::SELECT,
+				// Texto libre (no SELECT): los videos de After Effects usan su proporción exacta, p. ej. 412/410.
+				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
-				'options'     => [
-					''     => esc_html__( 'Original', 'consis-core' ),
-					'1/1'  => '1:1',
-					'4/3'  => '4:3',
-					'3/2'  => '3:2',
-					'16/9' => '16:9',
-					'3/4'  => '3:4',
-				],
-				'description' => esc_html__( 'Reserva el espacio antes de cargar (Lottie y video).', 'consis-core' ),
+				'placeholder' => esc_html__( 'Original (ej. 1/1, 16/9)', 'consis-core' ),
+				'description' => esc_html__( 'Ancho/alto, por ejemplo 1/1 o 16/9. Vacío = proporción original. Reserva el espacio antes de cargar (Lottie y video).', 'consis-core' ),
 				'selectors'   => [ $selector => 'aspect-ratio: {{VALUE}};' ],
 				'condition'   => $not_none,
 			]
@@ -341,7 +432,10 @@ trait Has_Media {
 	 * @param array<string, mixed> $settings Ajustes.
 	 */
 	protected function media_needs_loader( string $prefix, array $settings ): bool {
-		return in_array( $settings[ "{$prefix}_type" ] ?? '', [ 'lottie', 'video' ], true );
+		$type = $settings[ "{$prefix}_type" ] ?? '';
+
+		return in_array( $type, [ 'lottie', 'video' ], true )
+			|| ( 'orbital' === $type && 'yes' === ( $settings[ "{$prefix}_orbital_video" ] ?? '' ) );
 	}
 
 	/**
@@ -428,6 +522,10 @@ trait Has_Media {
 				return;
 
 			case 'orbital':
+				if ( 'yes' === ( $settings[ "{$prefix}_orbital_video" ] ?? '' ) ) {
+					$this->render_orbital_video( $prefix, $class, $settings );
+					return;
+				}
 				$center = (int) ( $settings[ "{$prefix}_orbit_center" ]['id'] ?? 0 );
 				$nodes  = array_values( array_filter( (array) ( $settings[ "{$prefix}_orbit_nodes" ] ?? [] ), static fn( $n ) => ! empty( $n['image']['id'] ) ) );
 				if ( ! $center && ! $nodes ) {
@@ -463,38 +561,129 @@ trait Has_Media {
 					return;
 				}
 				$poster = (string) ( $settings[ "{$prefix}_poster" ]['url'] ?? '' );
+				$still  = 'yes' === ( $settings[ "{$prefix}_idle_mobile" ] ?? 'yes' ) ? '' : ' data-still-mobile="1"';
 				printf(
-					'<div class="%1$s %1$s--lottie c-media c-media--lottie" data-consis-lottie="%2$s" data-loop="%3$s"%4$s>%5$s<canvas></canvas></div>',
+					'<div class="%1$s %1$s--lottie c-media c-media--lottie" data-consis-lottie="%2$s" data-loop="%3$s"%4$s%6$s>%5$s<canvas></canvas></div>',
 					esc_attr( $class ),
 					esc_url( $src ),
 					'yes' === ( $settings[ "{$prefix}_lottie_loop" ] ?? 'yes' ) ? 'true' : 'false',
 					$a11y, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Construido con esc_attr.
-					'' !== $poster ? '<img class="c-media__poster" src="' . esc_url( $poster ) . '" alt="" loading="lazy" decoding="async">' : ''
+					'' !== $poster ? '<img class="c-media__poster" src="' . esc_url( $poster ) . '" alt="" loading="lazy" decoding="async">' : '',
+					$still // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Atributo fijo.
 				);
 				return;
 
 			case 'video':
-				$webm   = (string) ( $settings[ "{$prefix}_video_webm" ]['url'] ?? '' );
-				$mp4    = (string) ( $settings[ "{$prefix}_video_mp4" ]['url'] ?? '' );
-				$poster = (string) ( $settings[ "{$prefix}_poster" ]['url'] ?? '' );
-				if ( '' === $webm && '' === $mp4 ) {
-					return;
-				}
-				$sources = '';
-				if ( '' !== $webm ) {
-					$sources .= '<source data-src="' . esc_url( $webm ) . '" type="video/webm">';
-				}
-				if ( '' !== $mp4 ) {
-					$sources .= '<source data-src="' . esc_url( $mp4 ) . '" type="video/mp4">';
-				}
-				printf(
-					'<div class="%1$s %1$s--video c-media c-media--video"><video data-consis-video muted loop playsinline preload="none"%2$s%3$s>%4$s</video></div>',
-					esc_attr( $class ),
-					'' !== $poster ? ' poster="' . esc_url( $poster ) . '"' : '',
-					$a11y, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Construido con esc_attr.
-					$sources // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Construido con esc_url.
-				);
+				$this->render_video_media( $prefix, $class, $settings, $a11y, '' );
 				return;
 		}
+	}
+
+	/**
+	 * Video (WebM + MP4 alfa para Safari) gestionado por el loader.
+	 * $overlay: marcado ya escapado que se superpone (áreas de clic del orbital).
+	 *
+	 * @param array<string, mixed> $settings Ajustes.
+	 */
+	private function render_video_media( string $prefix, string $class, array $settings, string $a11y, string $overlay, string $wrap_extra = '', string $style = '' ): void {
+		$webm   = (string) ( $settings[ "{$prefix}_video_webm" ]['url'] ?? '' );
+		$mp4    = (string) ( $settings[ "{$prefix}_video_mp4" ]['url'] ?? '' );
+		$alpha  = (string) ( $settings[ "{$prefix}_video_alpha_mp4" ]['url'] ?? '' );
+		$poster = (string) ( $settings[ "{$prefix}_poster" ]['url'] ?? '' );
+		$still  = 'yes' === ( $settings[ "{$prefix}_idle_mobile" ] ?? 'yes' ) ? '' : ' data-still-mobile="1"';
+		if ( '' === $webm && '' === $mp4 && '' === $alpha ) {
+			// Sin video: en el orbital se conservan igualmente los enlaces.
+			if ( '' !== $overlay ) {
+				printf(
+					'<div class="%1$s %1$s--video c-media c-media--video%2$s"%3$s>%4$s</div>',
+					esc_attr( $class ),
+					$wrap_extra, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Clases fijas.
+					'' !== $style ? ' style="' . esc_attr( $style ) . '"' : '',
+					$overlay // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Construido con funciones de escape.
+				);
+			}
+			return;
+		}
+		$sources = '';
+		if ( '' !== $webm ) {
+			$sources .= '<source data-src="' . esc_url( $webm ) . '" type="video/webm">';
+		}
+		if ( '' !== $mp4 ) {
+			$sources .= '<source data-src="' . esc_url( $mp4 ) . '" type="video/mp4">';
+		}
+		// Bucle: por defecto atributo loop; sin bucle (una vez) o repetir desde un segundo (JS).
+		$loop_attr = ' loop';
+		if ( 'yes' !== ( $settings[ "{$prefix}_video_loop" ] ?? 'yes' ) ) {
+			$loop_attr = ' data-loop="0"';
+		} else {
+			$loop_from = max( 0.0, (float) ( $settings[ "{$prefix}_video_loop_from" ] ?? 0 ) );
+			if ( $loop_from > 0 ) {
+				$loop_attr = ' data-loop-from="' . esc_attr( (string) round( $loop_from, 3 ) ) . '"';
+			}
+		}
+		printf(
+			'<div class="%1$s %1$s--video c-media c-media--video%7$s"%5$s%8$s><video data-consis-video muted%6$s playsinline preload="none"%2$s%3$s>%4$s</video>%9$s</div>',
+			esc_attr( $class ),
+			( '' !== $poster ? ' poster="' . esc_url( $poster ) . '"' : '' ) . ( '' !== $alpha ? ' data-alpha-mp4="' . esc_url( $alpha ) . '"' : '' ),
+			$a11y, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Construido con esc_attr.
+			$sources, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Construido con esc_url.
+			$still, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Atributo fijo.
+			$loop_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Atributo fijo o construido con esc_attr.
+			$wrap_extra, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Clases fijas.
+			'' !== $style ? ' style="' . esc_attr( $style ) . '"' : '',
+			$overlay // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Construido con funciones de escape.
+		);
+	}
+
+	/**
+	 * Orbital en video: el video ocupa el contenedor y los nodos son áreas
+	 * de clic circulares transparentes encima.
+	 *
+	 * @param array<string, mixed> $settings Ajustes.
+	 */
+	private function render_orbital_video( string $prefix, string $class, array $settings ): void {
+		// Posiciones por defecto (centro de cada nodo, % del video): arriba, derecha, abajo, izquierda.
+		$defaults = [ [ 50, 13 ], [ 85, 50 ], [ 50, 87 ], [ 17, 50 ] ];
+		$hit      = (float) ( $settings[ "{$prefix}_orbital_hit" ] ?? 20 );
+		$hit      = $hit > 0 ? max( 5.0, min( 60.0, $hit ) ) : 20.0;
+		$links    = '';
+		foreach ( array_values( (array) ( $settings[ "{$prefix}_orbit_nodes" ] ?? [] ) ) as $i => $node ) {
+			$url = (string) ( $node['link']['url'] ?? '' );
+			if ( '' === $url ) {
+				continue;
+			}
+			$x = isset( $node['video_x'] ) && '' !== (string) $node['video_x'] ? max( 0.0, min( 100.0, (float) $node['video_x'] ) ) : ( $defaults[ $i ][0] ?? null );
+			$y = isset( $node['video_y'] ) && '' !== (string) $node['video_y'] ? max( 0.0, min( 100.0, (float) $node['video_y'] ) ) : ( $defaults[ $i ][1] ?? null );
+			if ( null === $x || null === $y ) {
+				continue;
+			}
+			$label = trim( (string) ( $node['label'] ?? '' ) );
+			if ( '' === $label ) {
+				/* translators: %d: número de módulo. */
+				$label = sprintf( __( 'Módulo %d', 'consis-core' ), $i + 1 );
+			}
+			if ( ! empty( $node['link']['is_external'] ) ) {
+				$label .= ' ' . __( '(se abre en una pestaña nueva)', 'consis-core' );
+			}
+			$extern = ! empty( $node['link']['is_external'] ) ? ' target="_blank"' : '';
+			$rel    = trim( ( ! empty( $node['link']['nofollow'] ) ? 'nofollow ' : '' ) . ( ! empty( $node['link']['is_external'] ) ? 'noopener' : '' ) );
+			$links .= sprintf(
+				'<a class="c-orbit-video__hit" href="%1$s" style="left:%2$s%%;top:%3$s%%;"%4$s%5$s><span class="screen-reader-text">%6$s</span></a>',
+				esc_url( $url ),
+				esc_attr( (string) round( $x, 2 ) ),
+				esc_attr( (string) round( $y, 2 ) ),
+				$extern, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Atributo fijo.
+				'' !== $rel ? ' rel="' . esc_attr( $rel ) . '"' : '',
+				esc_html( $label )
+			);
+		}
+
+		$alt  = trim( (string) ( $settings[ "{$prefix}_alt" ] ?? '' ) );
+		$a11y = '' === $alt ? ' aria-hidden="true"' : ' role="img" aria-label="' . esc_attr( $alt ) . '"';
+		if ( '' !== $links && 'yes' === ( $settings[ "{$prefix}_orbital_pause_hover" ] ?? 'yes' ) ) {
+			$a11y .= ' data-orbit-pause="1"';
+		}
+
+		$this->render_video_media( $prefix, $class, $settings, $a11y, $links, ' c-orbit-video', '--hit:' . round( $hit, 2 ) . '%;' );
 	}
 }

@@ -74,3 +74,81 @@
 
   &--dark &__text a { color: var(--c-accent-2, #3f70dd); }
 }
+
+// ------------------------------------------ Ilustración opcional (Has_Media)
+.c-icon-list--has-media .c-icon-list__layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-6, 32px);
+  align-items: center;
+}
+
+.c-icon-list__media {
+  width: clamp(140px, 18vw, 220px);
+  aspect-ratio: 1;
+}
+
+@include mobile {
+  .c-icon-list--has-media .c-icon-list__layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .c-icon-list__media { width: 120px; }
+}
+
+// ------------------------------------------ Tarjeta oscura (AE "Banner beneficios")
+// Base casi negra con brillos del color de la página en dos esquinas; ícono grande a la izquierda y
+// lista en blanco a la derecha. Contraste AA: el texto queda sobre negro / acento oscuro (los
+// brillos claros solo ocupan el borde de las esquinas, fuera de la caja de texto).
+.c-icon-list--card {
+  --divider-color: rgb(255 255 255 / 18%);
+
+  padding: clamp(28px, 4.5vw, 56px) clamp(24px, 5vw, 64px);
+  color: #fff;
+  background:
+    radial-gradient(ellipse 55% 70% at 100% 0%, var(--c-accent, #335dcb) 0%, var(--c-accent-deep, #203669) 38%, transparent 72%),
+    radial-gradient(ellipse 45% 65% at 0% 100%, var(--c-accent, #335dcb) 0%, var(--c-accent-deep, #203669) 40%, transparent 72%),
+    #05070c;
+  border-radius: clamp(20px, 2.4vw, 32px);
+
+  .c-icon-list__title { color: #fff; }
+
+  .c-icon-list__text a { color: #fff; text-decoration: underline; }
+
+  .c-icon-list__layout { gap: clamp(24px, 5vw, 72px); }
+
+  .c-icon-list__media {
+    width: clamp(160px, 24vw, 300px);
+    justify-self: center;
+  }
+
+  // Con ilustración: ícono a la izquierda (ocupa las dos filas), título y lista a la derecha.
+  &.c-icon-list--has-media {
+    display: grid;
+    grid-template-columns: minmax(180px, 36%) minmax(0, 1fr);
+    column-gap: clamp(24px, 5vw, 72px);
+    align-items: center;
+
+    .c-icon-list__layout { display: contents; }
+
+    .c-icon-list__media { grid-row: 1 / span 2; grid-column: 1; }
+
+    .c-icon-list__title { grid-column: 2; grid-row: 1; }
+
+    .c-icon-list__items { grid-column: 2; grid-row: 2; }
+  }
+}
+
+@include mobile {
+  .c-icon-list--card.c-icon-list--has-media {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+
+    .c-icon-list__media { grid-row: auto; grid-column: 1; }
+
+    .c-icon-list__title { grid-column: 1; grid-row: auto; justify-self: start; }
+
+    .c-icon-list__items { grid-column: 1; grid-row: auto; justify-self: stretch; }
+  }
+}

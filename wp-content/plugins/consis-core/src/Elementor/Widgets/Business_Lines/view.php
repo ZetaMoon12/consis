@@ -16,12 +16,15 @@ defined( 'ABSPATH' ) || exit;
 
 $consis_items = is_array( $settings['items'] ?? null ) ? $settings['items'] : [];
 $consis_uid   = 'lines-' . $widget->get_id();
+$consis_auto  = 'yes' === ( $settings['autoplay'] ?? '' ) && count( $consis_items ) > 1
+	? ' data-autoplay="' . esc_attr( (string) max( 1500, (int) ( $settings['autoplay_interval'] ?? 3500 ) ) ) . '"'
+	: '';
 ?>
 <div <?php echo $widget->root_attributes( [ 'c-lines-wrap' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings ); ?>
 
 	<?php if ( $consis_items ) : ?>
-		<div class="c-lines" data-consis-lines data-trigger="<?php echo 'click' === ( $settings['trigger'] ?? 'hover' ) ? 'click' : 'hover'; ?>">
+		<div class="c-lines" data-consis-lines data-trigger="<?php echo 'click' === ( $settings['trigger'] ?? 'hover' ) ? 'click' : 'hover'; ?>"<?php echo $consis_auto; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado arriba. ?>>
 			<?php
 			foreach ( $consis_items as $consis_i => $consis_item ) :
 				$consis_open = 0 === $consis_i;

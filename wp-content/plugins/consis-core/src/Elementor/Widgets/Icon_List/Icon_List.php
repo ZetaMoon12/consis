@@ -14,6 +14,7 @@ namespace Consis\Core\Elementor\Widgets\Icon_List;
 use Consis\Core\Elementor\Base\Widget_Base;
 use Consis\Core\Elementor\Traits\Has_Card_Style;
 use Consis\Core\Elementor\Traits\Has_Heading;
+use Consis\Core\Elementor\Traits\Has_Media;
 use Consis\Core\Elementor\Traits\Has_Reveal_Animation;
 use Consis\Core\Elementor\Traits\Has_Theme_Color;
 use Elementor\Controls_Manager;
@@ -25,6 +26,7 @@ defined( 'ABSPATH' ) || exit;
 final class Icon_List extends Widget_Base {
 
 	use Has_Heading;
+	use Has_Media;
 	use Has_Card_Style;
 	use Has_Theme_Color;
 	use Has_Reveal_Animation;
@@ -39,6 +41,10 @@ final class Icon_List extends Widget_Base {
 
 	public function get_icon(): string {
 		return 'eicon-bullet-list';
+	}
+
+	protected function media_prefixes(): array {
+		return [ 'media' ];
 	}
 
 	protected function motion_children(): string {
@@ -112,6 +118,11 @@ final class Icon_List extends Widget_Base {
 
 		$this->end_controls_section();
 
+		// Ilustración opcional a la izquierda de la lista (p. ej. ícono 3D de "Beneficios").
+		$this->start_controls_section( 'section_media', [ 'label' => esc_html__( 'Ilustración (opcional)', 'consis-core' ) ] );
+		$this->register_media_content( 'media', [ 'label' => esc_html__( 'Ilustración junto a la lista', 'consis-core' ), 'default_type' => 'none' ] );
+		$this->end_controls_section();
+
 		$this->start_controls_section( 'section_layout', [ 'label' => esc_html__( 'Diseño', 'consis-core' ) ] );
 
 		$this->add_control(
@@ -123,6 +134,7 @@ final class Icon_List extends Widget_Base {
 				'options' => [
 					'light' => esc_html__( 'Clara (sobre fondo blanco)', 'consis-core' ),
 					'dark'  => esc_html__( 'Oscura (sobre fondo negro)', 'consis-core' ),
+					'card'  => esc_html__( 'Tarjeta oscura (degradado del color de la página, como el diseño)', 'consis-core' ),
 				],
 			]
 		);
@@ -187,6 +199,10 @@ final class Icon_List extends Widget_Base {
 		$this->end_controls_section();
 
 		// Estilo.
+		$this->start_controls_section( 'section_style_media', [ 'label' => esc_html__( 'Ilustración', 'consis-core' ), 'tab' => Controls_Manager::TAB_STYLE ] );
+		$this->register_media_style( 'media', '{{WRAPPER}} .c-icon-list__media' );
+		$this->end_controls_section();
+
 		$this->start_controls_section(
 			'section_style_title',
 			[

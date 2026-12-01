@@ -16,7 +16,8 @@ defined( 'ABSPATH' ) || exit;
 $consis_n     = count( $layers );
 $consis_front = 'bottom' === ( $settings['order'] ?? 'top' ) ? 'bottom' : 'top';
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-layers', 'yes' === ( $settings['animate'] ?? '' ) ? 'is-animated' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<?php $consis_cycle = max( 2.6, 1.3 * max( 1, $consis_n - 1 ) ); // Ciclo del bucle: ~1,3 s entre capas (5 capas = 5,2 s). ?>
+<div <?php echo $widget->root_attributes( [ 'c-layers', 'yes' === ( $settings['animate'] ?? '' ) ? 'is-animated' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> style="--layers-cycle:<?php echo esc_attr( (string) round( $consis_cycle, 2 ) ); ?>s">
 	<ul class="c-layers__stack" role="list">
 		<?php
 		foreach ( $layers as $consis_i => $consis_l ) :

@@ -35,6 +35,9 @@ final class Assets implements Service {
 	/** Contadores animados (data-counter). */
 	public const HANDLE_COUNTER = 'consis-counter';
 
+	/** Fondo blanco/oscuro/blanco ligado al scroll (contenedores .js-bg-shift). */
+	public const HANDLE_BG_SHIFT = 'consis-bg-shift';
+
 	private const CORE_STYLES = [
 		self::HANDLE_COMMON => 'assets/src/scss/common.scss',
 	];
@@ -43,6 +46,7 @@ final class Assets implements Service {
 		self::HANDLE_MOTION => 'assets/src/runtime/motion.js',
 		self::HANDLE_LOTTIE => 'assets/src/runtime/lottie-loader.js',
 		self::HANDLE_COUNTER => 'assets/src/runtime/counter.js',
+		self::HANDLE_BG_SHIFT => 'assets/src/runtime/bg-shift.js',
 	];
 
 	private const WIDGET_PATTERN = '#^src/Elementor/Widgets/[^/]+/([a-z0-9-]+)\.(scss|js)$#';
@@ -57,6 +61,7 @@ final class Assets implements Service {
 		// dependencias de la página al guardar el documento desde admin-ajax.
 		add_action( 'init', [ $this, 'register_widget_assets' ], 20 );
 		add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'enqueue_editor' ] );
+		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_bg_shift' ] );
 		add_filter( 'script_loader_tag', [ $this, 'module_tag' ], 10, 2 );
 	}
 
@@ -139,6 +144,21 @@ final class Assets implements Service {
 			]
 		);
 		wp_script_add_data( $handle, 'consis_module', true );
+	}
+
+	/**
+	 * Fondo ligado al scroll: solo en la portada (los contenedores .js-bg-shift
+	 * son del Home) y fuera del editor/vista previa de Elementor.
+	 */
+	public function enqueue_bg_shift(): void {
+		if ( ! is_front_page() || self::is_elementor_edit() ) {
+			return;
+		}
+		wp_enqueue_script( self::HANDLE_BG_SHIFT );
+	}
+
+	private static function is_elementor_edit(): bool {
+		return isset( $_GET['elementor-preview'] ) || ( class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->preview->is_preview_mode() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	}
 
 	public function enqueue_editor(): void {

@@ -14,8 +14,12 @@ defined( 'ABSPATH' ) || exit;
 
 $consis_tabs = is_array( $settings['tabs'] ?? null ) ? $settings['tabs'] : [];
 $consis_uid  = 'tabs-' . $widget->get_id();
+$consis_attrs = [ 'data-consis-tabs' => '' ];
+if ( 'yes' === ( $settings['autoplay'] ?? '' ) && count( $consis_tabs ) > 1 ) {
+	$consis_attrs['data-autoplay'] = (string) max( 1500, (int) ( $settings['autoplay_interval'] ?? 2800 ) );
+}
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-tabs' ], $settings, [ 'data-consis-tabs' => '' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-tabs' ], $settings, $consis_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings ); ?>
 
 	<?php if ( $consis_tabs ) : ?>

@@ -25,7 +25,7 @@
     background: color-mix(in srgb, var(--c-accent, #335dcb) 24%, transparent);
     border: 1px solid rgb(255 255 255 / 8%);
     border-radius: var(--r-sm, 8px);
-    transition: background 320ms var(--ease-out, ease), box-shadow 320ms;
+    transition: background 400ms var(--ease-out, ease), box-shadow 400ms;
 
     &.is-open {
       background: linear-gradient(90deg, var(--c-accent, #335dcb) 0%, var(--c-accent-2, #3f70dd) 60%, color-mix(in srgb, var(--c-accent-2, #3f70dd) 70%, #fff) 100%);
@@ -82,7 +82,7 @@
     flex-shrink: 0;
     width: 16px;
     height: 16px;
-    transition: transform 320ms var(--ease-out, ease);
+    transition: transform 400ms var(--ease-out, ease);
 
     &::before,
     &::after {
@@ -108,15 +108,15 @@
     grid-template-rows: 0fr;
     visibility: hidden;
     transition:
-      grid-template-rows 360ms var(--ease-out, ease),
-      visibility 0s linear 360ms;
+      grid-template-rows 400ms var(--ease-out, ease),
+      visibility 0s linear 400ms;
   }
 
   &__item.is-open &__panel {
     grid-template-rows: 1fr;
     visibility: visible;
     transition:
-      grid-template-rows 360ms var(--ease-out, ease),
+      grid-template-rows 400ms var(--ease-out, ease),
       visibility 0s;
   }
 
@@ -124,13 +124,22 @@
     min-height: 0;
     overflow: hidden;
     padding: 0 var(--faq-pad-x);
-    opacity: 0.95;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out, ease);
 
     > :first-child { margin-top: 0; }
 
     > :last-child { padding-bottom: var(--faq-pad-y); margin-bottom: 0; }
 
     a { color: inherit; }
+  }
+
+  // Al abrir, el texto aparece con fundido de 0.4 s (AE "preguntas mobile").
+  &__item.is-open &__answer { opacity: 0.95; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & * { transition: none !important; }
   }
 
   // Variante clara.

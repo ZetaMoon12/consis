@@ -16,7 +16,7 @@ $consis_nodes = is_array( $settings['nodes'] ?? null ) ? array_values( $settings
 $consis_intro = array_filter( array_map( 'trim', explode( "\n", (string) ( $settings['intro'] ?? '' ) ) ) );
 $consis_count = max( 1, count( $consis_nodes ) );
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-chain' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-chain' ], $settings, [ 'data-consis-chain' => '1' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_heading( 'title', 'c-chain__title', $settings ); ?>
 	<?php if ( $consis_intro ) : ?>
 		<ul class="c-chain__intro">

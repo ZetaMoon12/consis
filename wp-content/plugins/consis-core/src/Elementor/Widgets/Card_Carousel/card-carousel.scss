@@ -15,7 +15,11 @@
     gap: 16px 32px;
   }
 
+  // Por encima del .swiper (margen superior negativo, z-index 1) para que no
+  // tape la parte baja de las flechas.
   &__arrows {
+    position: relative;
+    z-index: 2;
     display: flex;
     gap: 18px;
   }
@@ -53,6 +57,13 @@
   &--bleed &__viewport {
     overflow: visible;
     clip-path: inset(-40px -100vw -40px 0);
+  }
+
+  // Dentro del contenedor: Swiper recorta (overflow hidden); se deja aire
+  // vertical para que no corte la sombra de las tarjetas.
+  &:not(.c-carousel--bleed) &__viewport {
+    padding: 12px 0 40px;
+    margin: -12px 0 -40px;
   }
 
   &__slide { height: auto; }

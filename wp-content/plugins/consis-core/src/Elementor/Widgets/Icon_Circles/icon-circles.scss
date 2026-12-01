@@ -79,3 +79,29 @@
     &__item { flex-basis: calc((100% - (var(--circles-per-row) - 1) * 14px) / var(--circles-per-row)); }
   }
 }
+
+// ---------------------------------------------------- Moneda en video (AE)
+.c-circles--coins {
+  .c-circles__circle--coin {
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+  }
+
+  .c-coin__video,
+  .c-coin__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .c-coin__canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  // Safari/iOS: el video fuente queda oculto y el canvas compone el alfa.
+  .c-coin__video.is-composited { visibility: hidden; }
+}

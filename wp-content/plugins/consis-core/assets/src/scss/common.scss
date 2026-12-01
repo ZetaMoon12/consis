@@ -3,6 +3,8 @@
 // para funcionar aunque cambie el tema.
 @use 'mixins' as *;
 @use 'media-motion';
+@use 'bg-shift';
+@use 'pin-stage';
 
 // ---------------------------------------------------------------- Botones
 .c-btn {
@@ -102,6 +104,7 @@
 
   img { height: auto; }
   video { object-fit: cover; }
+  canvas.c-media__alpha { object-fit: cover; }
 }
 
 .c-media--lottie {
@@ -230,3 +233,40 @@ a.c-card:hover,
   transition-property: transform;
 }
 
+
+// Botón de pausa/reanudación de animaciones automáticas (WCAG 2.2.2).
+// Lo crea shared/pause-toggle.js; mismo aspecto que el de Logos.
+.c-pause {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  box-shadow: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--c-accent-2, #3f70dd);
+    outline-offset: 3px;
+  }
+
+  &[hidden] { display: none; }
+
+  &__ico-play { display: none; }
+  &.is-paused &__ico-play { display: block; }
+  &.is-paused &__ico-pause { display: none; }
+
+  // Fuera de una fila de controles: centrado bajo el bloque que anima.
+  &--block {
+    display: flex;
+    margin: 16px auto 0;
+  }
+}

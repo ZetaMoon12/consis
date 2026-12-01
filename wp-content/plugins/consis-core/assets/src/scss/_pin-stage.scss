@@ -1,0 +1,88 @@
+// Escena fijada + tarjeta que la cubre (Home: globo -> sección siguiente).
+// Opt-in por clases en los contenedores de Elementor:
+//   .is-pin-stage  la sección queda fija (position: sticky) mientras la
+//                  siguiente avanza; el tramo de scroll fijado es el margen
+//                  superior de .is-card-over (--pin-runway, por defecto 130vh).
+//                  La sección es más alta que la ventana: Globe/globe.js calcula
+//                  --pin-offset (alto de ventana - alto de la sección, negativo)
+//                  para que se fije con el globo COMPLETO en pantalla.
+//   .is-card-over  sección "tarjeta": esquinas superiores redondeadas y sombra;
+//                  en escritorio/tablet sube por encima de la escena fijada.
+// Variables (en el contenedor): --pin-top (alto del header, 76px, tope del
+// offset), --pin-offset (lo calcula el JS), --pin-runway (tramo fijado).
+// Solo en el front: en el editor de Elementor (body.elementor-editor-active)
+// no hay sticky ni margen. .is-covered (lo pone Globe/globe.js) oculta la escena
+// cuando la tarjeta la tapa del todo.
+// Requisito: ningún ancestro con overflow distinto de visible/clip (el tema
+// usa overflow-x: clip, que no rompe sticky).
+
+.is-card-over {
+  position: relative;
+  z-index: 2;
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -16px 40px rgb(0 0 0 / 18%);
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  body:not(.elementor-editor-active) {
+    .is-pin-stage {
+      --pin-top: 76px;
+
+      position: sticky;
+      // Sin JS: se fija bajo el header. Con JS: puede ser negativo.
+      top: var(--pin-offset, var(--pin-top));
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+
+      // Tarjeta encima del todo: fuera del orden de tabulación y de lectores.
+      &.is-covered { visibility: hidden; }
+    }
+
+    // La barra de administración también ocupa la parte alta.
+    &.admin-bar .is-pin-stage {
+      --pin-top: calc(76px + var(--wp-admin--admin-bar--height, 32px));
+    }
+
+    // Tramo de scroll con el globo fijo (giro rápido + tramo lento por tiempo);
+    // después la tarjeta entra desde abajo.
+    .is-pin-stage ~ .is-card-over {
+      margin-top: var(--pin-runway, 130vh);
+    }
+
+    // La escena sigue fija hasta el final de su contenedor: todo lo que viene
+    // después de la tarjeta debe pintarse por encima y con fondo propio. Sin
+    // pisar el position de otro stage posterior.
+    .is-pin-stage ~ .is-card-over ~ :where(*:not(.is-pin-stage)) {
+      position: relative;
+      z-index: 2;
+    }
+
+    // Título + globo COMPLETO: la sección mide más que la ventana y al fijarse
+    // se ve la esfera entera (cifras y título quedan cortados bajo el header).
+    // Diámetro limitado por el alto de ventana; sin recorte inferior
+    // (--globe-visible 118 = esfera entera + holgura bajo ella).
+    // --globe-size va con !important para ganar al control de Elementor.
+    .is-pin-stage .c-globe {
+      --globe-size: max(240px, min(820px, 92vw, 78svh)) !important;
+    }
+
+    .is-pin-stage .c-globe--video {
+      --globe-visible: 118;
+    }
+
+    .is-pin-stage .c-globe__head { margin-bottom: clamp(12px, 2vh, 28px); }
+
+    .is-pin-stage .c-globe__metric { min-height: clamp(84px, 13vh, 118px); }
+
+    // Pines y etiquetas ocultos hasta el tramo lento (Globe/globe.js marca
+    // data-globe-phase = wait | spin | slow).
+    .is-pin-stage .c-globe__pins { transition: opacity 300ms; }
+
+    .is-pin-stage .c-globe[data-globe-phase='wait'] .c-globe__pins,
+    .is-pin-stage .c-globe[data-globe-phase='spin'] .c-globe__pins {
+      opacity: 0;
+    }
+  }
+}

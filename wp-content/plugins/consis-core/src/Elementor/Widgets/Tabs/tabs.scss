@@ -21,7 +21,8 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    opacity: 0.75;
+    // AE: numeral gris claro (0.83) cuando no está activo, blanco al activarse.
+    opacity: 0.83;
     cursor: pointer;
     transition: opacity 200ms;
 

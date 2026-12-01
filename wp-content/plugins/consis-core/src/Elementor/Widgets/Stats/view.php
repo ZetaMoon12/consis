@@ -27,11 +27,12 @@ $consis_count = 'yes' === ( $settings['count'] ?? 'yes' );
 		?>
 		<li class="c-stats__item c-card elementor-repeater-item-<?php echo esc_attr( (string) ( $consis_item['_id'] ?? '' ) ); ?>">
 			<p class="c-stats__number">
-				<?php echo esc_html( (string) ( $consis_item['prefix'] ?? '' ) ); ?><span
+				<span aria-hidden="true"><?php echo esc_html( (string) ( $consis_item['prefix'] ?? '' ) ); ?><span
 				<?php if ( $consis_count ) : ?>
-					data-counter data-to="<?php echo esc_attr( (string) $consis_num ); ?>" data-decimals="<?php echo (int) $consis_decimals; ?>" data-duration="<?php echo (int) ( $settings['duration'] ?? 1600 ); ?>"
+					data-counter data-ease="quad" data-to="<?php echo esc_attr( (string) $consis_num ); ?>" data-decimals="<?php echo (int) $consis_decimals; ?>" data-duration="<?php echo (int) ( $settings['duration'] ?? 670 ); ?>"
 				<?php endif; ?>
-				><?php echo esc_html( $consis_display ); ?></span><?php echo esc_html( (string) ( $consis_item['suffix'] ?? '' ) ); ?>
+				><?php echo esc_html( $consis_display ); ?></span><?php echo esc_html( (string) ( $consis_item['suffix'] ?? '' ) ); ?></span>
+				<span class="screen-reader-text"><?php echo esc_html( (string) ( $consis_item['prefix'] ?? '' ) . $consis_display . (string) ( $consis_item['suffix'] ?? '' ) ); ?></span>
 			</p>
 			<p class="c-stats__label"><?php echo nl2br( esc_html( (string) ( $consis_item['label'] ?? '' ) ) ); ?></p>
 		</li>

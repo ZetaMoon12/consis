@@ -43,6 +43,19 @@ final class Stats extends Widget_Base {
 		return '.c-stats__item';
 	}
 
+	// AE (CAJAS): las cajas aparecen a la vez con un fundido de ~0.6 s y el contador sube en 0.67 s.
+	protected function default_motion(): string {
+		return 'fade';
+	}
+
+	protected function default_motion_duration(): int {
+		return 600;
+	}
+
+	protected function default_motion_stagger(): int {
+		return 0;
+	}
+
 	protected function runtime_depends( array $settings, bool $editor ): array {
 		return ( $editor || 'yes' === ( $settings['count'] ?? 'yes' ) ) ? [ Assets::HANDLE_COUNTER ] : [];
 	}
@@ -102,7 +115,7 @@ final class Stats extends Widget_Base {
 			[
 				'label'     => esc_html__( 'Duración del conteo (ms)', 'consis-core' ),
 				'type'      => Controls_Manager::NUMBER,
-				'default'   => 1600,
+				'default'   => 670,
 				'min'       => 200,
 				'max'       => 6000,
 				'condition' => [ 'count' => 'yes' ],

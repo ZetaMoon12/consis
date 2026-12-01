@@ -2,6 +2,8 @@
 /*
 !/.gitignore
 !/README.md
+!/CLAUDE.md
+!/.claude/
 !/.gitattributes
 
 # Solo se versionan el tema y el plugin propios

@@ -20,9 +20,15 @@
     gap: 12px;
   }
 
+  &__viewport {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &--row &__viewport { overflow: hidden; }
+
   &__track {
     display: grid;
-    flex: 1;
     grid-auto-flow: column;
     grid-auto-columns: calc((100% - (var(--logos-per-row) - 1) * var(--logos-gap)) / var(--logos-per-row));
     gap: var(--logos-gap);
@@ -36,6 +42,57 @@
 
     &::-webkit-scrollbar { display: none; }
   }
+
+  // Desplazamiento automático (JS añade clones y las variables --marquee-*).
+  &.is-marquee &__track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    will-change: transform;
+    animation: c-logos-marquee var(--marquee-dur, 30s) linear infinite;
+  }
+
+  &.is-marquee &__item {
+    flex: 0 0 var(--marquee-col);
+    margin-right: var(--marquee-gap);
+    scroll-snap-align: none;
+  }
+
+  &.is-marquee.is-held &__track,
+  &.is-marquee.is-offscreen &__track,
+  &.is-marquee &__frame:hover &__track,
+  &.is-marquee &__frame:focus-within &__track { animation-play-state: paused; }
+
+  // Bordes suaves: los logos entran y salen sin cortes bruscos.
+  &.is-marquee &__viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+
+  &__toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--c-navy, #203669);
+    background: none;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    box-shadow: none;
+    cursor: pointer;
+
+    &[hidden] { display: none; }
+  }
+
+  &__ico-play { display: none; }
+  &.is-held &__ico-play { display: block; }
+  &.is-held &__ico-pause { display: none; }
 
   &--grid &__track {
     grid-auto-flow: row;
@@ -80,5 +137,17 @@
     cursor: pointer;
 
     &:disabled { opacity: 0.3; cursor: default; }
+    &[hidden] { display: none; }
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
   }
+
+  &__toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+
+@keyframes c-logos-marquee {
+  to { transform: translate3d(calc(-1 * var(--marquee-shift, 0px)), 0, 0); }
+}
+
+@include reduced-motion {
+  .c-logos__track { animation: none !important; }
 }

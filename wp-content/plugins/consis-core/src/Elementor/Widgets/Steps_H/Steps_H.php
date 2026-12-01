@@ -70,7 +70,7 @@ final class Steps_H extends Widget_Base {
 			]
 		);
 
-		$this->add_control( 'autoplay', [ 'label' => esc_html__( 'Avance automático', 'consis-core' ), 'type' => Controls_Manager::SWITCHER ] );
+		$this->add_control( 'autoplay', [ 'label' => esc_html__( 'Avance automático', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ] );
 		$this->add_control( 'interval', [ 'label' => esc_html__( 'Intervalo (ms)', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'default' => 3500, 'min' => 1000, 'condition' => [ 'autoplay' => 'yes' ] ] );
 
 		$this->add_control( 'color_a', [ 'label' => esc_html__( 'Color A (impares)', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'default' => '#b8541d', 'separator' => 'before' ] );

@@ -37,6 +37,20 @@ final class Compare extends Widget_Base {
 		return 'eicon-table';
 	}
 
+	// AE (CUADRO / comps de página): las dos columnas hacen solo fade (sin
+	// desplazamiento), ~0.7 s, con ~0.5 s entre una y otra.
+	protected function default_motion(): string {
+		return 'fade';
+	}
+
+	protected function default_motion_duration(): int {
+		return 700;
+	}
+
+	protected function default_motion_stagger(): int {
+		return 500;
+	}
+
 	protected function motion_children(): string {
 		return '.c-compare__col';
 	}

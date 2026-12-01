@@ -17,6 +17,7 @@ use Consis\Core\Elementor\Traits\Has_Card_Style;
 use Consis\Core\Elementor\Traits\Has_Heading;
 use Consis\Core\Elementor\Traits\Has_Reveal_Animation;
 use Consis\Core\Elementor\Traits\Has_Section;
+use Consis\Core\Support\Assets;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
@@ -51,6 +52,24 @@ final class Features extends Widget_Base {
 		return $editor || 'carousel' === ( $settings['layout'] ?? 'grid' );
 	}
 
+	protected function runtime_depends( array $settings, bool $editor ): array {
+		// Ilustraciones animadas por tarjeta (video con alfa): cargador de video.
+		if ( ! $editor ) {
+			$has = false;
+			foreach ( (array) ( $settings['items'] ?? [] ) as $item ) {
+				if ( ! empty( $item['anim_webm']['url'] ) || ! empty( $item['anim_alpha_mp4']['url'] ) ) {
+					$has = true;
+					break;
+				}
+			}
+			if ( ! $has ) {
+				return [];
+			}
+		}
+
+		return [ Assets::HANDLE_LOTTIE ];
+	}
+
 	protected function register_controls(): void {
 		$this->start_controls_section( 'section_head', [ 'label' => esc_html__( 'Encabezado y botón', 'consis-core' ) ] );
 		$this->register_section_content( [ 'title' => 'Funcionalidades' ] );
@@ -60,6 +79,9 @@ final class Features extends Widget_Base {
 
 		$repeater = new Repeater();
 		$repeater->add_control( 'image', [ 'label' => esc_html__( 'Imagen', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'image', 'svg' ] ] );
+		$repeater->add_control( 'anim_webm', [ 'label' => esc_html__( 'Ilustración animada: WebM (con alfa)', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'video' ], 'description' => esc_html__( 'Opcional. Sustituye a la imagen; se reproduce en bucle al entrar en pantalla.', 'consis-core' ) ] );
+		$repeater->add_control( 'anim_alpha_mp4', [ 'label' => esc_html__( 'Ilustración animada: MP4 alfa apilado (Safari)', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'video' ] ] );
+		$repeater->add_control( 'anim_poster', [ 'label' => esc_html__( 'Ilustración animada: póster', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'image' ], 'description' => esc_html__( 'Se ve mientras carga y con "reducir movimiento".', 'consis-core' ) ] );
 		$repeater->add_control( 'title', [ 'label' => esc_html__( 'Título', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'label_block' => true, 'default' => esc_html__( 'Funcionalidad', 'consis-core' ) ] );
 		$repeater->add_control( 'text', [ 'label' => esc_html__( 'Texto (opcional)', 'consis-core' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3 ] );
 		$repeater->add_control( 'link', [ 'label' => esc_html__( 'Enlace (opcional)', 'consis-core' ), 'type' => Controls_Manager::URL ] );
@@ -132,6 +154,44 @@ final class Features extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'autoplay',
+			[
+				'label'     => esc_html__( 'Avance automático', 'consis-core' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'default'   => 'yes',
+				'condition' => [ 'layout' => 'carousel' ],
+			]
+		);
+
+		$this->add_control(
+			'autoplay_speed',
+			[
+				'label'       => esc_html__( 'Duración del paso (ms)', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 300,
+				'max'         => 2000,
+				'step'        => 50,
+				'default'     => 800,
+				'description' => esc_html__( 'AE: 530-1200 ms según la página.', 'consis-core' ),
+				'condition'   => [ 'layout' => 'carousel', 'autoplay' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'autoplay_pause',
+			[
+				'label'       => esc_html__( 'Pausa entre pasos (ms)', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 300,
+				'max'         => 5000,
+				'step'        => 50,
+				'default'     => 1400,
+				'description' => esc_html__( 'AE: 600-2000 ms según la página. Se detiene al pasar el cursor, con el foco, fuera de pantalla y con "reducir movimiento".', 'consis-core' ),
+				'condition'   => [ 'layout' => 'carousel', 'autoplay' => 'yes' ],
+			]
+		);
+
 		$this->add_responsive_control(
 			'max_width',
 			[
@@ -174,13 +234,21 @@ final class Features extends Widget_Base {
 	protected function view_data( array $settings ): array {
 		$num = static fn( $v, float $d ): float => is_numeric( $v ) ? max( 1.0, (float) $v ) : $d;
 
-		return [
-			'config' => [
-				'desktop' => $num( $settings['per_view'] ?? null, 3.6 ),
-				'tablet'  => $num( $settings['per_view_tablet'] ?? null, 2.3 ),
-				'mobile'  => $num( $settings['per_view_mobile'] ?? null, 1.2 ),
-				'space'   => 16,
-			],
+		$config = [
+			'desktop' => $num( $settings['per_view'] ?? null, 3.6 ),
+			'tablet'  => $num( $settings['per_view_tablet'] ?? null, 2.3 ),
+			'mobile'  => $num( $settings['per_view_mobile'] ?? null, 1.2 ),
+			'space'   => 16,
 		];
+
+		// Avance automático (AE: una tarjeta por paso, mueve 0.55-1.2 s, pausa 0.6-2 s).
+		if ( 'yes' === ( $settings['autoplay'] ?? 'yes' ) ) {
+			$config['autoplay'] = [
+				'speed' => max( 300, (int) ( $settings['autoplay_speed'] ?? 800 ) ),
+				'pause' => max( 300, (int) ( $settings['autoplay_pause'] ?? 1400 ) ),
+			];
+		}
+
+		return [ 'config' => $config ];
 	}
 }

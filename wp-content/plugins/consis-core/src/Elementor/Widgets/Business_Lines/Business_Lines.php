@@ -82,6 +82,28 @@ final class Business_Lines extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'autoplay',
+			[
+				'label'       => esc_html__( 'Rotación automática', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'description' => esc_html__( 'Al entrar en pantalla el panel activo avanza solo, en bucle. Se pausa con el puntero o el foco y se cancela con cualquier interacción. No se mueve con "reducir movimiento".', 'consis-core' ),
+			]
+		);
+
+		$this->add_control(
+			'autoplay_interval',
+			[
+				'label'     => esc_html__( 'Tiempo por panel (ms)', 'consis-core' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 3500,
+				'min'       => 1500,
+				'step'      => 100,
+				'condition' => [ 'autoplay' => 'yes' ],
+			]
+		);
+
 		$this->add_responsive_control(
 			'height',
 			[

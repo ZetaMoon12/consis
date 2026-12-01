@@ -121,7 +121,8 @@
     box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
     opacity: 0;
     transform: translateY(4px) scale(0.9);
-    transition: opacity 320ms, transform 320ms var(--ease-out, ease);
+    // AE: sale en 0.6 s; al abrirse (is-active) entra en 0.53 s.
+    transition: opacity 600ms, transform 600ms var(--ease-out, ease);
   }
 
   &__dot { opacity: 0; transition: opacity 300ms; }
@@ -132,11 +133,53 @@
   &__pin.is-active &__label {
     opacity: 1;
     transform: none;
+    transition-duration: 530ms;
   }
 
   // Sin JS o con movimiento reducido las etiquetas se ven desde el inicio.
   &:not(.is-ready) &__label { opacity: 1; transform: none; }
   &:not(.is-ready) &__dot { opacity: 1; }
+
+  // ------------------------------------------------ Modo video
+  // El video (440x438, esfera = 90 % del fotograma, centrada) lleva el mapa
+  // girando con alfa: se escala a 111 % para que la esfera coincida con la caja,
+  // y los pines (JS) se proyectan sobre ella con `translate`.
+  &--video {
+    --globe-visible: 118;
+  }
+
+  &--video &__sphere {
+    top: calc(var(--globe-size) * 0.13);
+    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--globe-sphere) 55%, #000) 0%, color-mix(in srgb, var(--globe-sphere) 25%, #000) 70%, #02050d 100%);
+    border: 0;
+    overflow: visible;
+  }
+
+  &--video &__media--video {
+    inset: auto;
+    top: -5.55%;
+    left: -5.55%;
+    width: 111.1%;
+    max-width: none;
+    height: 111.1%;
+  }
+
+  &--video &__shade { display: none; }
+
+  // Las etiquetas de los pines cercanos al borde no se recortan en escritorio.
+  &--video &__stage { overflow: visible; }
+
+  &--video &__pin {
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: var(--f, 0);
+    scale: calc(0.3 + 0.7 * var(--f, 0));
+  }
+
+  &--video &__metrics { top: 0; }
+
+  &--video &__cta { top: calc(var(--globe-size) * 1.02); }
 
   // ------------------------------------------------ Métricas
   &__metrics {
@@ -205,6 +248,11 @@
     }
 
     &__metric { min-height: 88px; }
+
+    &--video { --globe-visible: 108; }
+    &--video &__stage { overflow: hidden; }
+    &--video &__sphere { top: calc(var(--globe-size) * 0.3); }
+    &--video &__cta { top: calc(var(--globe-size) * 0.94); }
 
     &__cta { top: 62%; }
   }

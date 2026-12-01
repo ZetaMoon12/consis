@@ -21,6 +21,7 @@ use Consis\Core\Elementor\Traits\Has_Button;
 use Consis\Core\Elementor\Traits\Has_Heading;
 use Consis\Core\Elementor\Traits\Has_Reveal_Animation;
 use Consis\Core\Elementor\Traits\Has_Section;
+use Consis\Core\Support\Assets;
 use Elementor\Controls_Manager;
 
 defined( 'ABSPATH' ) || exit;
@@ -54,6 +55,24 @@ final class Case_List extends Widget_Base {
 
 	protected function needs_own_script( array $settings, bool $editor ): bool {
 		return true;
+	}
+
+	protected function runtime_depends( array $settings, bool $editor ): array {
+		// Ilustraciones animadas de los resultados (video con alfa): el cargador solo
+		// se encola si algún caso mostrado tiene video (en el editor, siempre).
+		if ( $editor ) {
+			return [ Assets::HANDLE_LOTTIE ];
+		}
+		$ids   = 'selected' === ( $settings['selection'] ?? 'all' ) ? array_map( 'intval', (array) ( $settings['case_ids'] ?? [] ) ) : [];
+		$cases = post_type_exists( Post_Types::CASE ) ? Repository::cases( $ids ) : [];
+		foreach ( $cases as $case ) {
+			foreach ( (array) ( $case['results'] ?? [] ) as $result ) {
+				if ( ! empty( $result['video_webm'] ) || ! empty( $result['video_alpha'] ) ) {
+					return [ Assets::HANDLE_LOTTIE ];
+				}
+			}
+		}
+		return [];
 	}
 
 	protected function register_controls(): void {
