@@ -1,0 +1,48 @@
+#!/bin/sh
+# Antes de cada commit: exporta el contenido de la BD local al snapshot y lo añade al commit.
+# Para saltarlo: git commit --no-verify
+
+ROOT="$(git rev-parse --show-toplevel)"
+PLUGIN="wp-content/plugins/consis-core/content"
+PHAR="/c/laragon/bin/wp-cli/wp-cli.phar"
+
+# PHP con mysqli (el que sirve el sitio). Laragon puede tener versiones sin
+# php.ini (sin extensiones): se prueba de la más nueva a la más vieja.
+# CONSIS_PHP permite fijarlo a mano.
+pick_php() {
+	for exe in ${CONSIS_PHP:-} $(ls -d /c/laragon/bin/php/*/php.exe 2>/dev/null | sort -rV) $(command -v php 2>/dev/null); do
+		[ -n "$exe" ] && [ -f "$exe" ] || continue
+		if "$exe" -r 'exit(extension_loaded("mysqli") ? 0 : 1);' >/dev/null 2>&1; then
+			echo "$exe"
+			return 0
+		fi
+	done
+	return 1
+}
+
+if command -v wp >/dev/null 2>&1 && wp --info >/dev/null 2>&1 && wp eval 'exit(0);' --path="$ROOT" >/dev/null 2>&1; then
+	WP="wp"
+else
+	PHP_EXE="$(pick_php)"
+	if [ -z "$PHP_EXE" ] || [ ! -f "$PHAR" ]; then
+		echo "pre-commit: no encuentro un php con mysqli ni WP-CLI en /c/laragon/bin." >&2
+		echo "Define CONSIS_PHP con la ruta de php.exe o salta este paso con: git commit --no-verify" >&2
+		exit 1
+	fi
+	WP="$PHP_EXE $PHAR"
+fi
+
+LOG="$(mktemp)"
+$WP consis content export --path="$ROOT" >"$LOG" 2>&1
+STATUS=$?
+grep -v -i 'imagick' "$LOG" | grep -v '^$'
+rm -f "$LOG"
+if [ "$STATUS" -ne 0 ]; then
+	echo "" >&2
+	echo "pre-commit: no se pudo exportar el contenido con: $WP" >&2
+	echo "Comprueba que MySQL de Laragon está encendido, o salta este paso con: git commit --no-verify" >&2
+	exit 1
+fi
+
+git add "$ROOT/$PLUGIN/snapshot.json.php" "$ROOT/$PLUGIN/snapshot.hash" || exit 1
+exit 0

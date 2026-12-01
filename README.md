@@ -7,6 +7,9 @@ Solo se versionan:
 
 - `wp-content/themes/consis`: tema a medida (Vite + SCSS, autoload PSR-4 `Consis\Theme\`).
 - `wp-content/plugins/consis-core`: widgets de Elementor, CPTs y ajustes (`Consis\Core\`).
+- `wp-content/plugins/consis-core/content/`: snapshot del contenido de la BD (ver *Contenido y medios*).
+- `wp-content/uploads/<año>/`: medios (sin `uploads/elementor/`, que se regenera).
+- `.githooks/`: gancho `pre-commit` que exporta el contenido.
 
 ## Requisitos
 
@@ -23,6 +26,34 @@ wp elementor flush_css
 
 Sin `vendor/` el tema y el plugin usan un autoloader PSR-4 interno, y sin
 `dist/` la página carga sin estilos (queda un aviso en `debug.log`).
+
+Tras clonar, activa el gancho una vez: `git config core.hooksPath .githooks`.
+
+## Contenido y medios (local → producción)
+
+La BD local es la fuente de verdad; el admin de producción no se edita.
+
+- `wp consis content export` vuelca páginas, entradas, casos, eventos, reportes,
+  layouts, plantillas y kit de Elementor, menús, adjuntos, términos, formularios
+  de Fluent Forms (sin envíos) y las opciones del sitio que importan (portada,
+  ajustes de Elementor, `theme_mods`) a `consis-core/content/snapshot.json.php`
+  y `snapshot.hash`. Las URLs de `consis.local` quedan como marcadores. No
+  incluye usuarios, comentarios ni envíos de formularios. El gancho
+  `pre-commit` lo ejecuta y lo añade al commit (saltarlo: `git commit --no-verify`).
+- En el servidor, `wp consis content import --yes` respalda el contenido actual
+  completo en `../consis-sync-backups/` (junto a la raíz de WordPress, fuera de
+  la web; si no puede, en `uploads/consis-sync-backups/`; se guardan 3), valida
+  el snapshot (integridad, columnas, recuentos) y reemplaza esas tablas y
+  opciones, pone la URL del servidor, vacía la caché de Elementor, la de objetos
+  y WP Super Cache. Sin cambios en el hash no hace nada (`--force` para repetir).
+- Si no se ejecuta el comando, el plugin importa solo al terminar una petición
+  (con `fastcgi_finish_request`) o en wp-cron/admin (solo en entornos distintos de `local`; se desactiva con
+  `define( 'CONSIS_SYNC_DISABLE', true );`). Un fallo queda en el log del
+  servidor y no se reintenta con el mismo snapshot.
+- Restaurar un respaldo: `wp consis content import --file=<respaldo> --yes`.
+- `export` solo corre en local e `import` no corre en local (salvo `--force` /
+  `--allow-local`). En nginx conviene bloquear
+  `location ~* /(consis-sync-backups|consis-core/content)/ { deny all; }`.
 
 ## Convenciones
 

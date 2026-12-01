@@ -5,6 +5,7 @@
 !/CLAUDE.md
 !/.claude/
 !/.gitattributes
+!/.githooks/
 
 # Solo se versionan el tema y el plugin propios
 !/wp-content/
@@ -16,9 +17,14 @@
 /wp-content/plugins/*
 !/wp-content/plugins/consis-core/
 
+# Medios: viajan con el repo para que producción tenga los mismos archivos
+# que el snapshot de contenido (ver README, "Contenido y medios").
+!/wp-content/uploads/
+/wp-content/uploads/*
+!/wp-content/uploads/20[0-9][0-9]/
+
 # Nunca versionar
 wp-config.php
-wp-content/uploads/
 node_modules/
 vendor/
 *.log
