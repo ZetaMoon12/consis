@@ -6,10 +6,11 @@
   --logos-color: var(--c-navy, #203669);
   --logos-gap: clamp(20px, 3vw, 40px);
 
-  &__title {
+  .c-logos__title {
     max-width: 640px;
     margin: 0 auto clamp(24px, 4vw, 44px);
-    font-weight: 400;
+    font-size: fluid(29.9, 22);
+    font-weight: 700;
     text-align: center;
     color: inherit;
   }

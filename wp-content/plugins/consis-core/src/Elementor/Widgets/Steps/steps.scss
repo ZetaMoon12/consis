@@ -7,7 +7,8 @@
   .c-section__title {
     max-width: 22em;
     margin-inline: auto;
-    font-weight: 400;
+    font-size: fluid(52.2, 30);
+    font-weight: 700;
   }
 
   // Contenedor posicionado: ancho máximo y centrado (antes en la lista). Lleva la
@@ -63,16 +64,17 @@
     opacity: 0.35;
   }
 
-  &__title {
+  .c-steps__title {
     margin: 0;
-    font-size: 0.9375rem;
+    font-size: fluid(20, 16);
+    font-weight: 700;
+    line-height: 1.2;
   }
 
-  &__text {
+  .c-steps__text {
     margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.45;
     opacity: 0.92;
+    @include body-20;
   }
 }
 

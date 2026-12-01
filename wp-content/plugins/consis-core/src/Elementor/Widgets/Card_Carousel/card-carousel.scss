@@ -7,6 +7,17 @@
     list-style: none;
   }
 
+  .c-section__title {
+    font-size: fluid(58.6, 32);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .c-section__subtitle {
+    font-size: fluid(20, 16);
+    line-height: 1.3;
+  }
+
   .c-section__head {
     display: flex;
     flex-wrap: wrap;
@@ -106,9 +117,8 @@
     }
   }
 
-  &__text {
-    font-size: 0.875rem;
-    line-height: 1.4;
+  .c-carousel__text {
+    @include body-20;
   }
 }
 

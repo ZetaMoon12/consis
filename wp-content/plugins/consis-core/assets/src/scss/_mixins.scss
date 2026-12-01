@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 // Breakpoints alineados con Elementor y con el tema (mobile ≤ 767, tablet ≤ 1024).
 // Los widgets usan los tokens del tema como variables CSS (--c-*, --fs-*, --sp-*…).
 $bp-mobile: 767px;
@@ -7,3 +9,16 @@ $bp-tablet: 1024px;
 @mixin tablet-down { @media (max-width: $bp-tablet) { @content; } }
 @mixin desktop { @media (min-width: #{$bp-tablet + 1}) { @content; } }
 @mixin reduced-motion { @media (prefers-reduced-motion: reduce) { @content; } }
+
+// Tamaño fluido: llega a $max px con la mesa del diseño (1920 px) y nunca baja de $min px.
+@function fluid($max, $min) {
+  @return clamp(#{$min}px, #{math.div($max, 19.2)}vw, #{$max}px);
+}
+
+// Texto de cuerpo del diseño: 20 px (interlínea 24 = 1.2 en escritorio; más abierta en tablet y móvil).
+@mixin body-20 {
+  font-size: fluid(20, 16);
+  line-height: 1.2;
+
+  @include tablet-down { line-height: 1.4; }
+}

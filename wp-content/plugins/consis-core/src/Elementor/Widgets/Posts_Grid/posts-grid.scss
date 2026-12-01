@@ -1,8 +1,13 @@
+@use 'mixins' as *;
+
 .c-posts {
   --posts-text: var(--c-navy, #203669);
   --posts-border: color-mix(in srgb, var(--c-accent, #335dcb) 55%, #fff);
 
-  .c-section__title { font-weight: 400; }
+  .c-section__title {
+    font-size: fluid(34.9, 26);
+    font-weight: 700;
+  }
 
   &__grid {
     display: grid;
@@ -13,21 +18,24 @@
     list-style: none;
   }
 
-  &__card {
+  .c-posts__card {
     display: flex;
     flex-direction: column;
     gap: 2px;
     height: 100%;
     min-height: 150px;
     padding: 20px 18px;
-    font-size: 0.9375rem;
-    line-height: 1.35;
+    font-size: fluid(20, 16);
+    line-height: 1.25;
     color: var(--posts-text);
     text-decoration: none;
     background: rgb(255 255 255 / 85%);
     border: 1.5px solid var(--posts-border);
     border-radius: 14px;
   }
+
+  .c-posts__cat { font-weight: 400; }
+  .c-posts__title { font-weight: 700; }
 
   // Tarjeta destacada con borde en degradado (naranja → verde, como en el diseño).
   &__featured {
@@ -39,7 +47,12 @@
       linear-gradient(90deg, var(--c-orange, #eaa646), var(--c-green, #3ba752)) border-box;
   }
 
-  &__more {
+  .c-posts__featured .c-posts__cat { font-weight: 700; }
+  .c-posts__featured .c-posts__title { font-weight: 400; }
+
+  .c-posts__more {
+    font-size: fluid(20, 16);
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 14px;

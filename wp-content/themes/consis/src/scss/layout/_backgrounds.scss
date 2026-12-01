@@ -1,17 +1,45 @@
 // Fondos reutilizables del sistema. También sirven como "Clases CSS" en
 // contenedores de Elementor (Avanzado → Clases CSS).
 
-// Red de líneas y nodos sobre blanco.
+// Red de líneas y nodos sobre blanco. La red y la trama de puntos viven en un
+// pseudo-elemento confinado al tercio exterior de UN lado (derecha por defecto;
+// `.bg-network--left` la espeja a la izquierda) y se funden a blanco hacia el
+// centro mediante máscara. El resto de la sección es blanco liso.
 .bg-network {
+  --network-width: 35%;
+  --network-dir: to left; // dirección del desvanecido: del borde hacia el centro.
+
+  position: relative;
+  isolation: isolate;
   color: var(--c-navy);
   background-color: var(--c-white);
-  // Red de líneas y nodos que se desvanece hacia la izquierda + trama de puntos.
-  background-image:
-    linear-gradient(100deg, var(--c-white) 30%, rgb(255 255 255 / 55%) 70%, rgb(255 255 255 / 15%) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360'%3E%3Cg fill='none' stroke='%23c9d8ea' stroke-width='1.2'%3E%3Cpath d='M30 60L170 20L330 110L250 300L80 250ZM170 20L250 300M30 60L330 110M80 250L330 110M330 110L410 40M250 300L400 330M80 250L10 340'/%3E%3C/g%3E%3Cg fill='%23b5c9e0'%3E%3Ccircle cx='30' cy='60' r='4'/%3E%3Ccircle cx='170' cy='20' r='3'/%3E%3Ccircle cx='330' cy='110' r='5'/%3E%3Ccircle cx='250' cy='300' r='3.5'/%3E%3Ccircle cx='80' cy='250' r='4.5'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(circle at 1px 1px, rgb(181 201 224 / 55%) 1px, transparent 0);
-  background-size: 100% 100%, 420px 360px, 14px 14px;
-  background-repeat: no-repeat, repeat, repeat;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: auto 0;
+    z-index: -1;
+    width: var(--network-width);
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360'%3E%3Cg fill='none' stroke='%23c9d8ea' stroke-width='1.2'%3E%3Cpath d='M30 60L170 20L330 110L250 300L80 250ZM170 20L250 300M30 60L330 110M80 250L330 110M330 110L410 40M250 300L400 330M80 250L10 340'/%3E%3C/g%3E%3Cg fill='%23b5c9e0'%3E%3Ccircle cx='30' cy='60' r='4'/%3E%3Ccircle cx='170' cy='20' r='3'/%3E%3Ccircle cx='330' cy='110' r='5'/%3E%3Ccircle cx='250' cy='300' r='3.5'/%3E%3Ccircle cx='80' cy='250' r='4.5'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(circle at 1px 1px, rgb(181 201 224 / 55%) 1px, transparent 0);
+    background-size: 420px 360px, 14px 14px;
+    background-repeat: repeat, repeat;
+    mask-image: linear-gradient(var(--network-dir), #000 0%, #000 35%, transparent 100%);
+  }
+}
+
+// Variante espejo: red a la izquierda.
+.bg-network--left {
+  --network-dir: to right;
+
+  &::after { inset-inline: 0 auto; }
+}
+
+@media (max-width: 767px) {
+  .bg-network { --network-width: 60%; }
 }
 
 // Solo puntos (más sutil).
@@ -22,15 +50,29 @@
   background-size: 24px 24px;
 }
 
-// Negro con luz del color del tema en las esquinas.
+// Negro con luz del color del tema: arriba-derecha y abajo-izquierda (como el hero).
 .bg-dark-glow {
   position: relative;
   isolation: isolate;
   color: var(--c-text-invert);
   background-color: var(--c-black);
   background-image:
-    radial-gradient(60% 70% at 0% 0%, var(--c-glow) 0%, transparent 60%),
-    radial-gradient(50% 60% at 100% 100%, var(--c-glow) 0%, transparent 60%);
+    radial-gradient(60% 70% at 100% 0%, var(--c-glow) 0%, transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, var(--c-glow) 0%, transparent 60%);
+}
+
+// Variante para la sección oscura justo antes del footer: solo la luz de arriba-derecha, que se
+// desvanece a negro puro antes del borde inferior. El footer pinta la luz de abajo-izquierda sobre
+// el mismo negro, de modo que ambos forman un único fondo continuo.
+.bg-dark-glow--top {
+  --glow-strong: color-mix(in srgb, var(--c-accent-2) 85%, transparent);
+
+  // Dos luces: una pequeña en la esquina superior derecha y otra, mayor, centrada en el borde
+  // inferior derecho. La segunda tiene el mismo valor en la unión que la del footer (que la
+  // continúa hacia abajo con el mismo radio horizontal), así no hay costura.
+  background-image:
+    radial-gradient(60% 70% at 100% 0%, var(--c-glow) 0%, transparent 60%),
+    radial-gradient(34% 100% at 100% 100%, var(--glow-strong) 0%, transparent 100%);
 }
 
 // Degradado oscuro del color del tema (heros).

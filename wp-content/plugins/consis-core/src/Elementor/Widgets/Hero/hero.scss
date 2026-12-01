@@ -84,6 +84,17 @@
     color: inherit;
   }
 
+  .c-hero__eyebrow {
+    font-size: fluid(17.5, 14);
+    font-weight: 400;
+  }
+
+  .c-hero__btn--1,
+  .c-hero__btn--2 {
+    font-size: fluid(17.5, 15);
+    font-weight: 700;
+  }
+
   &__title {
     margin: 0 0 var(--sp-5, 24px);
     color: inherit;

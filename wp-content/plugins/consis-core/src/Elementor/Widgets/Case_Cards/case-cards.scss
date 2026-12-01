@@ -1,5 +1,10 @@
+@use 'mixins' as *;
+
 .c-cases {
-  .c-section__title { font-weight: 400; }
+  .c-section__title {
+    font-size: fluid(36.3, 26);
+    font-weight: 700;
+  }
 
   &__grid {
     display: grid;
@@ -24,15 +29,16 @@
     box-shadow: 0 10px 30px rgb(15 29 61 / 14%);
   }
 
-  &__eyebrow { font-size: 0.875rem; }
+  .c-cases__eyebrow { font-size: fluid(17, 15); }
 
-  &__title {
-    font-size: 1rem;
+  .c-cases__title {
+    font-size: fluid(17, 15);
+    font-weight: 600;
     line-height: 1.35;
   }
 
-  &__text {
-    font-size: 0.875rem;
+  .c-cases__text {
+    font-size: fluid(17, 15);
     line-height: 1.45;
     opacity: 0.95;
   }

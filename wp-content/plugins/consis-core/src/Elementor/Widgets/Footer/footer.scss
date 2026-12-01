@@ -3,14 +3,21 @@
 .c-footer {
   --footer-text: #fff;
   --footer-hover: var(--c-accent-2, #3f70dd);
+  --footer-glow: color-mix(in srgb, var(--c-accent-2, #3f70dd) 85%, transparent);
   --footer-line: rgb(255 255 255 / 70%);
 
   color: var(--footer-text);
 
+  // Continúa el fondo de la sección oscura anterior (`.bg-dark-glow--top`): mismo negro base y solo la
+  // luz de abajo-izquierda; el borde superior queda en negro puro para que no haya costura.
   &.c-bg--dark {
+    margin-top: 0;
+    border-top: 0;
+    background-color: var(--c-black, #050608);
+    // Arriba-derecha continúa la luz de la sección anterior (mismo color y radio horizontal en la unión).
     background-image:
-      radial-gradient(40% 90% at 100% 0%, var(--c-glow, rgb(51 93 203 / 55%)) 0%, transparent 70%),
-      radial-gradient(35% 90% at 0% 100%, var(--c-glow, rgb(51 93 203 / 55%)) 0%, transparent 70%);
+      radial-gradient(34% 70% at 100% 0%, var(--footer-glow) 0%, transparent 100%),
+      radial-gradient(42% 100% at 0% 100%, var(--footer-glow) 0%, transparent 100%);
   }
 
   &__inner {
@@ -28,6 +35,12 @@
     border-bottom: 1px solid var(--footer-line);
 
     @include tablet-down { grid-template-columns: minmax(0, 1fr); }
+
+    // Escritorio ancho: logo a ~278 px y columnas con los anchos del diseño (205/236/206/176/99 de 1200).
+    @media (min-width: 1500px) {
+      grid-template-columns: 278fr 922fr;
+      gap: 0;
+    }
   }
 
   &__logo {
@@ -45,6 +58,10 @@
 
   &__logo-text { font-size: 1.25rem; font-weight: 800; }
 
+  .c-footer__tagline {
+    font-size: 14.4px;
+  }
+
   &__tagline {
     max-width: 22ch;
     margin: 0;
@@ -57,12 +74,30 @@
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 28px 24px;
+
+    @media (min-width: 1500px) {
+      // !important: el control "columnas" del widget fija repeat(N, 1fr) con mayor especificidad.
+      grid-template-columns: 205fr 236fr 206fr 176fr 147fr !important;
+      column-gap: 0;
+
+      margin-right: -48px; // la última columna (Contacto) puede sobresalir del contenedor para que "Agenda una" quepa en una línea.
+
+      > * { padding-right: 12px; }
+    }
   }
 
-  &__col-title {
+  .c-footer__col-title {
     margin: 0 0 18px;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: fluid(19, 15);
+    font-weight: 700;
+  }
+
+  .c-footer__list a { font-size: fluid(17, 14); font-weight: 400; }
+
+  .c-footer__bottom,
+  .c-footer__legal a {
+    font-size: fluid(19, 14);
+    font-weight: 400;
   }
 
   &__list {

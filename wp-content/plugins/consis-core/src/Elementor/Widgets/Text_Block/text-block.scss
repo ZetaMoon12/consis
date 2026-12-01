@@ -1,10 +1,17 @@
+@use 'mixins' as *;
+
 .c-text-block {
   max-width: 860px;
 
-  &__title {
+  .c-text-block__title {
     margin: 0 0 0.8em;
-    font-weight: 400;
+    font-size: fluid(39.5, 28);
+    font-weight: 700;
     color: inherit;
+  }
+
+  .c-text-block__text {
+    @include body-20;
   }
 
   &__text {

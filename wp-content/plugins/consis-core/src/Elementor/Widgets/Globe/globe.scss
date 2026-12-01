@@ -17,14 +17,17 @@
     margin: 0 auto clamp(24px, 4vw, 48px);
   }
 
-  &__title {
+  .c-globe__title {
     margin: 0 0 0.6em;
-    font-weight: 400;
+    font-size: fluid(52.2, 30);
+    font-weight: 700;
     color: inherit;
   }
 
-  &__subtitle {
+  .c-globe__subtitle {
     margin: 0;
+    font-size: fluid(20, 16);
+    line-height: 1.3;
     color: inherit;
     opacity: 0.92;
   }
@@ -210,14 +213,15 @@
     box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
   }
 
-  &__metric-number {
-    font-weight: 400;
+  .c-globe__metric-number {
+    font-size: fluid(42.3, 26);
+    font-weight: 600;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
 
   &__metric-label {
-    font-size: 0.75rem;
+    font-size: fluid(14.8, 12);
     line-height: 1.25;
   }
 
@@ -228,7 +232,11 @@
     z-index: 2;
     transform: translateX(-50%);
 
-    .c-btn { min-width: 240px; }
+    .c-btn {
+      min-width: 240px;
+      font-size: fluid(17, 15);
+      font-weight: 600;
+    }
   }
 
   @include mobile {

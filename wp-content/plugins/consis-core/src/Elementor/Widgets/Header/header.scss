@@ -98,8 +98,8 @@ body.consis-header-transparent .site-header:has(.c-header) {
     align-items: center;
     gap: 6px;
     padding: 10px 0;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: fluid(19, 15);
+    font-weight: 400;
     color: var(--header-link);
     text-decoration: none;
     background: none;
@@ -223,6 +223,11 @@ body.consis-header-transparent .site-header:has(.c-header) {
     .c-btn {
       padding: 0.55em 1.3em;
       font-size: 0.875rem;
+    }
+
+    .c-header__btn.c-btn {
+      font-size: fluid(19, 14);
+      font-weight: 400;
     }
 
     .c-btn--outline {

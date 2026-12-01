@@ -181,6 +181,12 @@
   margin-top: clamp(28px, 4vw, 48px);
 }
 
+// Botón inferior de las secciones (diseño: SemiBold 17 px).
+.c-section__foot .c-btn.c-section__btn {
+  font-size: fluid(17, 15);
+  font-weight: 600;
+}
+
 // Tarjeta base reutilizable por los widgets (métricas, casos, artículos).
 .c-card {
   position: relative;
