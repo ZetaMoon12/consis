@@ -6,6 +6,7 @@
 !/.claude/
 !/.gitattributes
 !/.githooks/
+!/.github/
 
 # Solo se versionan el tema y el plugin propios
 !/wp-content/

@@ -55,6 +55,11 @@ La BD local es la fuente de verdad; el admin de producción no se edita.
   `--allow-local`). En nginx conviene bloquear
   `location ~* /(consis-sync-backups|consis-core/content)/ { deny all; }`.
 
+**Despliegue**: cada push a `main` lanza `.github/workflows/deploy.yml`, que por
+SSH ejecuta `~/bin/deploy-consis.sh` en el servidor (pull, respaldo de la BD,
+`wp consis content import`, cachés, comprobación de la portada y vuelta atrás si
+falla). Se puede relanzar a mano desde Actions (*Run workflow*).
+
 ## Convenciones
 
 - **Barril**: `inc/bootstrap.php` (tema) y `src/bootstrap.php` (plugin) son el único
