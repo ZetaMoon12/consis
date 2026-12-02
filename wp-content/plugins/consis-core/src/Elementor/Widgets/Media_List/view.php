@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 $consis_start = 'left' === ( $settings['start'] ?? 'right' ) ? 0 : 1;
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-mlist' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-mlist', 'wide' === ( $settings['layout'] ?? '' ) ? 'c-mlist--wide' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings ); ?>
 	<?php foreach ( $rows as $consis_i => $consis_r ) : ?>
 		<div class="c-mlist__row<?php echo ( ( $consis_i + $consis_start ) % 2 ) ? ' is-image-right' : ''; ?> elementor-repeater-item-<?php echo esc_attr( $consis_r['_id'] ); ?>">

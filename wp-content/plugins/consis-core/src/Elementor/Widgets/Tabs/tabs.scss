@@ -139,3 +139,136 @@
   outline-offset: 4px;
   border-radius: 12px;
 }
+
+// ---------------------------------------------------------------------------
+// Disposición "Iconos" (Soluciones): fila de iconos en escritorio, acordeón en móvil.
+// Solo se activa con .c-tabs--icons; la disposición por defecto no cambia.
+// ---------------------------------------------------------------------------
+.c-tabs--icons {
+  --tabs-gap: clamp(32px, 3.9vw, 75px);
+  --tabs-image: min(484px, 48%);
+
+  .c-tabs__list {
+    display: grid;
+    grid-template-columns: repeat(var(--tabs-n, 5), minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 0;
+    max-width: none;
+    margin: 0;
+  }
+
+  // Los elementos desaparecen del layout: botones en la fila 1, paneles en la fila 2.
+  .c-tabs__item { display: contents; }
+
+  .c-tabs__tab.has-icon {
+    display: flex;
+    grid-row: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 12px;
+    font-size: 0;
+    opacity: 0.55;
+
+    &[aria-selected='true'],
+    &:hover { opacity: 1; }
+
+    // Subrayado del icono activo (ancho del icono).
+    &::after {
+      inset: auto auto 0 50%;
+      width: var(--tabs-icon, 52px);
+      height: 1.5px;
+      margin-left: calc(var(--tabs-icon, 52px) / -2);
+    }
+  }
+
+  .c-tabs__icon {
+    display: block;
+    width: var(--tabs-icon, 52px);
+    height: var(--tabs-icon, 52px);
+    object-fit: contain;
+  }
+
+  .c-tabs__chev { display: none; }
+
+  .c-tabs__panel {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--tabs-image, 484px));
+    align-items: center;
+    padding: clamp(32px, 3.3vw, 64px) clamp(0px, 5.3vw, 102px) 0;
+    gap: var(--tabs-gap);
+  }
+
+  .c-tabs__title {
+    margin: 0 0 clamp(14px, 1.2vw, 22px);
+    font-size: fluid(48.7, 30);
+    font-weight: 700;
+    line-height: 1.19;
+  }
+
+  .c-tabs__text,
+  .c-tabs__text p { font-size: fluid(20, 15); line-height: 1.1; }
+
+  .c-tabs__btn-wrap { margin: clamp(28px, 2.9vw, 56px) 0 0; }
+
+  .c-tabs__btn {
+    min-width: min(100%, 235px);
+    padding: 0.85em 1.6em;
+    font-size: fluid(17.5, 15);
+    font-weight: 700;
+  }
+
+  .c-tabs__image img {
+    aspect-ratio: 484 / 352;
+    border-radius: 22px;
+  }
+
+  @include mobile {
+    .c-tabs__list { display: block; }
+    .c-tabs__item { display: block; border-bottom: 1px solid rgb(255 255 255 / 28%); }
+    .c-tabs__item:last-child { border-bottom: 0; }
+
+    .c-tabs__tab.has-icon {
+      width: 100%;
+      justify-content: space-between;
+      padding: 14px 0;
+      opacity: 1;
+
+      &::after { display: none; }
+    }
+
+    .c-tabs__icon {
+      width: 40px;
+      height: 40px;
+      opacity: 0.6;
+    }
+
+    .c-tabs__tab[aria-selected='true'] .c-tabs__icon { opacity: 1; }
+
+    .c-tabs__chev {
+      display: block;
+      flex: 0 0 auto;
+      transition: transform 260ms var(--ease-out, ease);
+    }
+
+    .c-tabs__tab[aria-selected='true'] .c-tabs__chev { transform: rotate(180deg); }
+
+    .c-tabs__panel {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 0 28px;
+
+      &[hidden] { display: none; }
+    }
+
+    .c-tabs__image { margin-bottom: 18px; }
+    .c-tabs__image img { aspect-ratio: 368 / 269; border-radius: 16px; }
+    .c-tabs__title { font-size: fluid(48.7, 30); }
+    .c-tabs__btn-wrap { margin-top: 24px; text-align: center; }
+  }
+}
+
+// Internas de solución (Ajustes de página → Tarjeta flotante): la imagen de Arquitectura es una franja 820 × 288 del diseño.
+@include desktop {
+  body.consis-float-card .c-tabs__image img { aspect-ratio: 820 / 288; }
+}

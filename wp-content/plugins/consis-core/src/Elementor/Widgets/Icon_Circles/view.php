@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 $consis_items  = is_array( $settings['items'] ?? null ) ? $settings['items'] : [];
 $consis_inside = 'inside' === ( $settings['label_position'] ?? 'below' );
+$consis_hidden = 'hidden' === ( $settings['label_position'] ?? 'below' );
 if ( ! $consis_items ) {
 	return;
 }
@@ -49,7 +50,7 @@ if ( $consis_coin ) {
 							<?php endif; ?>
 						</video>
 					</span>
-					<span class="c-circles__label<?php echo $consis_inside ? ' screen-reader-text' : ''; ?>"><?php echo esc_html( $consis_label ); ?></span>
+					<span class="c-circles__label<?php echo $consis_inside || $consis_hidden ? ' c-circles__label--sr' : ''; ?>"><?php echo esc_html( $consis_label ); ?></span>
 				<?php else : ?>
 					<span class="c-circles__circle<?php echo empty( $consis_item['image']['id'] ) ? ' is-drawn' : ''; ?>">
 						<?php
@@ -64,7 +65,7 @@ if ( $consis_coin ) {
 						?>
 					</span>
 					<?php if ( ! $consis_inside ) : ?>
-						<span class="c-circles__label"><?php echo esc_html( $consis_label ); ?></span>
+						<span class="c-circles__label<?php echo $consis_hidden ? ' c-circles__label--sr' : ''; ?>"><?php echo esc_html( $consis_label ); ?></span>
 					<?php endif; ?>
 				<?php endif; ?>
 			</li>

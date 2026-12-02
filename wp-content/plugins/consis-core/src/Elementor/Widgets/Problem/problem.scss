@@ -161,3 +161,94 @@
     }
   }
 }
+
+// ---------------------------------------------------------------- Tarjeta flotante de página
+// Ajustes de página → "Tarjeta flotante de solución" (clase body.consis-float-card).
+// - El contenido de las secciones boxed se limita a la columna izquierda (el
+//   contenedor reserva a la derecha el ancho de la tarjeta + el hueco).
+// - El widget Problema renderiza su tarjeta en .c-float-host. Sin JS queda en
+//   su sitio, absoluta a la derecha de la columna; problem.js la mueve junto a
+//   la sección (fuera de los contextos de apilamiento de las secciones, que son
+//   isolation: isolate) y la alterna entre absoluta (reposo / tope), fija y
+//   frenada antes del footer.
+// - En ≤ 1024 px la tarjeta no se muestra (el diseño móvil no la incluye).
+// - En el editor de Elementor no se posiciona: queda en flujo, debajo del texto.
+body.consis-float-card {
+  --fc-w: 305px;
+  --fc-gap: 75px;
+  --fc-top: calc(var(--consis-header-h, 76px) + 24px);
+  --fc-offset: 14px; // la tarjeta arranca así de por debajo del inicio del widget Problema
+}
+
+.c-problem--float {
+  display: block;
+  position: relative;
+
+  .c-problem__title { text-align: center; }
+}
+
+.c-float-host {
+  --problem-side: var(--fc-w, 305px);
+}
+
+.c-problem--float-inner {
+  display: block;
+  gap: 0;
+  width: var(--problem-side, 305px);
+
+  .c-problem__side { width: 100%; max-width: none; }
+}
+
+@include desktop {
+  body.consis-float-card:not(.elementor-editor-active) {
+    // Columna de contenido a la izquierda: el hueco de la derecha es para la tarjeta.
+    [data-elementor-type="wp-page"] > .e-con.e-parent > .e-con-inner { padding-inline-end: calc(var(--fc-w) + var(--fc-gap)); }
+
+    .c-float-host {
+      position: absolute;
+      top: var(--fc-offset);
+      left: calc(100% + var(--fc-gap));
+      z-index: 30;
+
+      // Posición dentro de .c-problem--float (antes de que el JS lo mueva).
+      &:not(.is-float-ready) { pointer-events: auto; }
+
+      &.is-float-ready { left: var(--fc-left, auto); }
+      &.is-float-fixed { position: fixed; top: var(--fc-top); }
+    }
+  }
+}
+
+// Tablet y móvil: sin tarjeta fija (en el render móvil no aparece).
+@include tablet-down {
+  body.consis-float-card:not(.elementor-editor-active) .c-float-host { display: none; }
+}
+
+// En el editor la tarjeta queda en flujo, centrada bajo el texto.
+.elementor-editor-active .c-float-host { margin-top: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-float-host { transition: none; }
+}
+
+// Widgets de página con tarjeta flotante: nunca más anchos que la columna.
+@include desktop {
+  body.consis-float-card:not(.elementor-editor-active) [data-elementor-type="wp-page"] > .e-con.e-parent > .e-con-inner > .elementor-widget { max-width: 100%; }
+
+  // Opt-out de la columna: el widget vuelve a centrarse en toda la anchura del
+  // contenedor (p. ej. las preguntas frecuentes del render, centradas en la
+  // página). Clase CSS del widget: consis-fc-wide. Pasa por debajo de la tarjeta.
+  body.consis-float-card:not(.elementor-editor-active) [data-elementor-type="wp-page"] > .e-con.e-parent > .e-con-inner > .elementor-widget.consis-fc-wide {
+    max-width: none;
+    margin-inline-end: calc((var(--fc-w) + var(--fc-gap)) * -1);
+  }
+}
+
+// Si la tarjeta es más alta que la ventana, que se pueda recorrer sin salirse de la pantalla.
+@include desktop {
+  body.consis-float-card:not(.elementor-editor-active) .c-float-host.is-float-fixed .c-problem__card {
+    max-height: calc(100vh - var(--fc-top) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

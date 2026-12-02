@@ -233,6 +233,31 @@ body.consis-header-transparent .site-header:has(.c-header) {
     color: var(--mega-desc);
   }
 
+  // Tercer nivel: sub-accesos bajo un enlace del panel (p. ej. Servicios).
+  &__sub-list {
+    display: grid;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 0 0 0 14px;
+    list-style: none;
+    border-left: 1px solid var(--mega-line);
+  }
+
+  &__sub-link {
+    display: block;
+    max-width: 300px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--mega-desc);
+    text-decoration: none;
+    transition: color 200ms;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current='page'] { color: var(--header-link-hover); }
+  }
+
   // ---------------------------------------------------------- Botones
   &__actions {
     display: flex;
@@ -371,6 +396,7 @@ body.consis-header-transparent .site-header:has(.c-header) {
       .c-header__drawer-link,
       .c-header__mega-title,
       .c-header__mega-desc,
+      .c-header__sub-link,
       .c-header__col-title { color: #fff; }
 
       .c-header__col-title { border-color: rgb(255 255 255 / 80%); }
@@ -432,6 +458,7 @@ body.consis-header-transparent .site-header:has(.c-header) {
 
     .c-header__mega-title { font-size: 1.0625rem; font-weight: 400; }
     .c-header__mega-desc { font-size: 1rem; }
+    .c-header__sub-link { font-size: 1rem; }
   }
 
   // ---------------------------------------------------------- Transparente

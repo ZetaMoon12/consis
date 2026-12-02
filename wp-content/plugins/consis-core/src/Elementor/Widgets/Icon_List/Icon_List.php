@@ -263,6 +263,28 @@ final class Icon_List extends Widget_Base {
 			]
 		);
 		$this->register_heading_style( 'title', '{{WRAPPER}} .c-icon-list__title', [ 'typography' => 'h3', 'align' => true ] );
+		$this->add_responsive_control(
+			'icon_margin',
+			[
+				'label'       => esc_html__( 'Margen vertical del icono', 'consis-core' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [ 'px' => [ 'min' => -80, 'max' => 40 ] ],
+				'description' => esc_html__( 'Negativo: el icono sobresale de la fila y no la hace más alta (iconos grandes junto a textos de una línea).', 'consis-core' ),
+				'selectors'   => [ '{{WRAPPER}} .c-icon-list__icon' => 'margin-block: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'title_gap',
+			[
+				'label'      => esc_html__( 'Espacio bajo el título', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 160 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list__title' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+			]
+		);
 		$this->end_controls_section();
 
 		$this->start_controls_section(

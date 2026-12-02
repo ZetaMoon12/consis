@@ -27,7 +27,7 @@ $consis_render_buttons = static function () use ( $widget, $settings ): void {
 	echo '</div>';
 };
 ?>
-<section <?php echo $widget->root_attributes( [ 'c-hero', 'c-hero--' . $consis_layout, 'c-bg--' . $consis_bg, 'yes' === ( $settings['reverse'] ?? '' ) ? 'c-hero--reverse' : '', $consis_media ? 'c-hero--has-media' : '', $consis_over ? 'c-hero--overlap' : '', $consis_btn_on && $consis_btns ? 'c-hero--btn-over' : '', 'yes' === ( $settings['mobile_btn_on_media'] ?? '' ) && ! $consis_over ? 'c-hero--m-btn-over' : '', 'yes' === ( $settings['mobile_label'] ?? '' ) ? 'c-hero--m-label' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section <?php echo $widget->root_attributes( [ 'c-hero', 'c-hero--' . $consis_layout, 'c-bg--' . $consis_bg, 'yes' === ( $settings['reverse'] ?? '' ) ? 'c-hero--reverse' : '', $consis_media ? 'c-hero--has-media' : '', $consis_over ? 'c-hero--overlap' : '', $consis_btn_on && $consis_btns ? 'c-hero--btn-over' : '', 'yes' === ( $settings['mobile_btn_on_media'] ?? '' ) && ! $consis_over ? 'c-hero--m-btn-over' : '', 'yes' === ( $settings['mobile_label'] ?? '' ) ? 'c-hero--m-label' : '', 'yes' === ( $settings['mobile_btn_first'] ?? '' ) ? 'c-hero--m-btn-first' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="c-hero__inner">
 		<?php if ( $crumbs || '' !== $consis_label ) : ?>
 			<div class="c-hero__top">

@@ -86,6 +86,7 @@ final class Icon_Circles extends Widget_Base {
 				'options' => [
 					'below'  => esc_html__( 'Debajo del círculo', 'consis-core' ),
 					'inside' => esc_html__( 'Dentro del círculo', 'consis-core' ),
+					'hidden' => esc_html__( 'Solo texto accesible (oculta)', 'consis-core' ),
 				],
 			]
 		);

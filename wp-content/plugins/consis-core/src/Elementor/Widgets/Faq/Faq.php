@@ -177,6 +177,16 @@ final class Faq extends Widget_Base {
 			]
 		);
 		$this->register_heading_style( 'title', '{{WRAPPER}} .c-faq__title', [ 'typography' => 'h2', 'align' => true ] );
+		$this->add_responsive_control(
+			'title_gap',
+			[
+				'label'      => esc_html__( 'Espacio bajo el título', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 160 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-faq__title' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+			]
+		);
 		$this->end_controls_section();
 
 		$this->start_controls_section(

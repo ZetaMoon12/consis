@@ -29,7 +29,7 @@ $consis_extra = [
 	'data-pps-dur'   => (string) max( 0.4, min( 12.0, (float) ( $settings['duration'] ?? 2.4 ) ) ),
 ];
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-pps' ], $settings, $consis_extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-pps', 'yes' === ( $settings['ends_big'] ?? '' ) ? 'c-pps--ends-big' : '' ], $settings, $consis_extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings ); ?>
 
 	<?php if ( $consis_steps ) : ?>

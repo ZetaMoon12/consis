@@ -187,3 +187,12 @@
     canvas { object-fit: contain; }
   }
 }
+
+// Internas de solución (Ajustes de página → Tarjeta flotante): las tarjetas pasan por debajo de la
+// columna a ambos lados (el carrusel sangra a toda la pantalla) y la imagen llena su marco redondeado.
+body.consis-float-card .c-features--carousel .c-features__viewport { clip-path: inset(-40px -100vw -40px -100vw); }
+
+body.consis-float-card .c-features--illustration .c-features__media:not(.c-features__media--anim) img {
+  object-fit: cover;
+  border-radius: 18px;
+}

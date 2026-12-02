@@ -79,3 +79,72 @@
 }
 
 :where(.elementor-widget-consis-media-list) { width: 100%; }
+
+// Diseño de Soluciones: foto apaisada (688 × 254 a 1920), borde azul, esquinas muy redondeadas
+// y viñetas con check. Solo con .c-mlist--wide; el diseño por defecto no cambia.
+.c-mlist--wide {
+  --mlist-image: 670px;
+  --mlist-gap: clamp(48px, 9.2vw, 176px);
+
+  gap: var(--mlist-gap);
+  max-width: 1200px;
+
+  .c-section__head { margin-bottom: calc(clamp(20px, 3.3vw, 63px) - var(--mlist-gap)); }
+
+  .c-mlist__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--mlist-image));
+    gap: clamp(24px, 1.6vw, 30px);
+
+    &.is-image-right .c-mlist__media { order: 2; }
+    &:not(.is-image-right) { grid-template-columns: minmax(0, var(--mlist-image)) minmax(0, 1fr); }
+  }
+
+  .c-mlist__media {
+    border-width: 2px;
+    border-color: var(--mlist-border, #1560c0);
+    border-radius: clamp(18px, 1.5vw, 29px);
+    box-shadow: none;
+  }
+
+  .c-mlist__img { aspect-ratio: 688 / 254; }
+
+  .c-mlist__title {
+    margin: 0 0 clamp(14px, 1.4vw, 26px);
+    font-size: fluid(42.6, 26);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .c-mlist__items {
+    gap: 0;
+
+    li {
+      padding-left: 1.55em;
+      font-size: fluid(20, 17.7);
+      line-height: 1.2;
+
+      &::before {
+        top: 0.1em;
+        width: 1.1em;
+        height: 1.1em;
+        background: currentcolor;
+        border: 0;
+        border-radius: 0;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2.55 3.26 36.37 36.48'%3E%3Cpath d='M27.04,9.84C21.16,6.62 13.88,8.22 9.89,13.44C5.87,18.70 6.29,26.14 10.87,30.90C15.44,35.66 22.86,36.39 28.27,32.58C33.69,28.78 35.55,21.56 32.54,15.55C32.26,14.99 32.60,14.34 33.14,14.13C33.71,13.91 34.25,14.20 34.52,14.75C37.92,21.67 35.71,29.97 29.49,34.33C23.20,38.74 14.61,37.89 9.31,32.36C4.02,26.83 3.55,18.25 8.18,12.17C12.81,6.07 21.22,4.26 28.05,7.96C28.59,8.25 28.88,8.85 28.57,9.44C28.29,9.98 27.66,10.18 27.04,9.84'/%3E%3Cpath d='M13.82,21.65L19.05,26.88L27.29,18.64L24.97,16.32L19.80,21.49C19.43,21.86 18.76,21.95 18.36,21.55L16.13,19.34L13.82,21.65M11.59,22.43C11.10,21.94 11.15,21.29 11.59,20.85L15.32,17.12C15.82,16.60 16.51,16.68 16.99,17.17L19.05,19.23L24.15,14.13C24.64,13.64 25.30,13.63 25.80,14.13L29.52,17.85C29.95,18.28 29.98,18.96 29.53,19.41L19.80,29.14C19.33,29.60 18.69,29.53 18.26,29.10L11.59,22.43'/%3E%3Cpath d='M32.09,11.59C32.09,12.17 31.62,12.65 31.03,12.65C30.44,12.65 29.96,12.17 29.96,11.59C29.96,11.00 30.44,10.52 31.03,10.52C31.62,10.52 32.09,11.00 32.09,11.59'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+    }
+  }
+
+  .c-mlist__note {
+    margin-top: clamp(-40px, -2vw, -8px);
+    font-size: fluid(20, 12);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  @include mobile {
+    .c-mlist__row,
+    .c-mlist__row:not(.is-image-right) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .c-mlist__row.is-image-right .c-mlist__media { order: 0; }
+  }
+}

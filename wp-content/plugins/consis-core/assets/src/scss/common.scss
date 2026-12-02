@@ -102,6 +102,24 @@
 }
 
 
+
+// Variantes anchas de las internas de solución (renders del cliente): luz grande arriba-derecha y abajo-izquierda
+// (sección del Problema) y una única luz muy extendida arriba-derecha (cierre oscuro con Funcionalidades, FAQ…).
+// Perfil de caída medido sobre el render: casi plena en el primer 20 %, curva suave hasta transparente.
+.bg-dark-glow.bg-dark-glow--wide {
+  --gw: var(--c-glow-hi, var(--c-glow));
+
+  background-image:
+    radial-gradient(47% 65% at 100% 0%, color-mix(in srgb, var(--gw) 100%, transparent) 0%, color-mix(in srgb, var(--gw) 96%, transparent) 20%, color-mix(in srgb, var(--gw) 72%, transparent) 40%, color-mix(in srgb, var(--gw) 40%, transparent) 60%, color-mix(in srgb, var(--gw) 13%, transparent) 80%, transparent 100%),
+    radial-gradient(47% 60% at 0% 100%, color-mix(in srgb, var(--gw) 95%, transparent) 0%, color-mix(in srgb, var(--gw) 78%, transparent) 20%, color-mix(in srgb, var(--gw) 50%, transparent) 42%, color-mix(in srgb, var(--gw) 25%, transparent) 63%, color-mix(in srgb, var(--gw) 7%, transparent) 84%, transparent 100%);
+}
+
+.bg-dark-glow.bg-dark-glow--wide-top {
+  --gw: var(--c-glow-hi, var(--c-glow));
+
+  background-image: radial-gradient(130% 75% at 100% 0%, color-mix(in srgb, var(--gw) 100%, transparent) 0%, color-mix(in srgb, var(--gw) 98%, transparent) 10%, color-mix(in srgb, var(--gw) 70%, transparent) 40%, color-mix(in srgb, var(--gw) 57%, transparent) 50%, color-mix(in srgb, var(--gw) 31%, transparent) 70%, color-mix(in srgb, var(--gw) 7%, transparent) 90%, transparent 100%);
+}
+
 // ---------------------------------------------------------------- Medios
 .c-media {
   position: relative;

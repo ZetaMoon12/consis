@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Consis\Core\Elementor;
 
 use Consis\Core\Contracts\Service;
+use Consis\Core\Elementor\PageSettings\FloatCard;
 use Consis\Core\Elementor\PageSettings\ThemeColor;
 
 defined( 'ABSPATH' ) || exit;
@@ -83,6 +84,7 @@ final class Manager implements Service {
 		add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
 
 		( new ThemeColor() )->register();
+		( new FloatCard() )->register();
 	}
 
 	public function register_category( \Elementor\Elements_Manager $elements_manager ): void {

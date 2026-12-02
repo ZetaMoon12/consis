@@ -80,6 +80,15 @@ final class Path_Steps extends Widget_Base {
 		);
 
 		$this->add_control(
+			'ends_big',
+			[
+				'label'       => esc_html__( 'Primer y último paso como titulares grandes', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'description' => esc_html__( 'El primero y el último paso muestran el título grande (sin texto), como origen y destino del camino (diseño de Protección de Crédito). Por defecto todos los pasos tienen el mismo tamaño.', 'consis-core' ),
+			]
+		);
+
+		$this->add_control(
 			'node_positions',
 			[
 				'label'       => esc_html__( 'Posición de los nodos (% de cada tramo)', 'consis-core' ),

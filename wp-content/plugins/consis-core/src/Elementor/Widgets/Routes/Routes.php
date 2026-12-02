@@ -83,6 +83,28 @@ final class Routes extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'box_width',
+			[
+				'label'      => esc_html__( 'Ancho de las cajas de origen y destino', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 100, 'max' => 400 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-routes__grid' => 'grid-template-columns: {{SIZE}}{{UNIT}} minmax(0, 1fr) {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'box_min_height',
+			[
+				'label'      => esc_html__( 'Alto mínimo de las cajas', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 500 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-routes__box' => 'min-height: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_style', [ 'label' => esc_html__( 'Estilo', 'consis-core' ), 'tab' => Controls_Manager::TAB_STYLE ] );

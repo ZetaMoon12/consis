@@ -131,6 +131,37 @@ final class Steps_H extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'peek',
+			[
+				'label'       => esc_html__( 'Escritorio: barras cerradas con el texto recortado', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'description' => esc_html__( 'Las barras cerradas dejan ver el inicio del título y del texto, tapados por la siguiente (diseño de Salud). Por defecto solo muestran el número.', 'consis-core' ),
+			]
+		);
+
+		$this->add_responsive_control(
+			'text_width',
+			[
+				'label'      => esc_html__( 'Ancho del texto del paso', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 160, 'max' => 700 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-steps-h-wrap' => '--steps-text-w: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'title_gap',
+			[
+				'label'      => esc_html__( 'Espacio bajo el título', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 120 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-steps-h__heading' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
 		$this->add_responsive_control(
 			'max_width',
 			[

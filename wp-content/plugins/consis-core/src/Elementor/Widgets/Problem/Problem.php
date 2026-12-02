@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Consis\Core\Elementor\Widgets\Problem;
 
 use Consis\Core\Elementor\Base\Widget_Base;
+use Consis\Core\Elementor\PageSettings\FloatCard;
 use Consis\Core\Elementor\Traits\Has_Button;
 use Consis\Core\Elementor\Traits\Has_Card_Style;
 use Consis\Core\Elementor\Traits\Has_Heading;
@@ -41,6 +42,16 @@ final class Problem extends Widget_Base {
 
 	public function get_icon(): string {
 		return 'eicon-sidebar';
+	}
+
+	/**
+	 * El JS solo hace falta con la tarjeta flotante de la página (Ajustes de
+	 * página → Tarjeta flotante de solución); la variante sticky antigua es CSS.
+	 *
+	 * @param array<string, mixed> $settings Ajustes guardados.
+	 */
+	protected function needs_own_script( array $settings, bool $editor ): bool {
+		return $editor || FloatCard::is_active();
 	}
 
 	protected function default_motion(): string {
@@ -99,6 +110,23 @@ final class Problem extends Widget_Base {
 			]
 		);
 
+		foreach ( [
+			'title_gap' => [ esc_html__( 'Espacio bajo el título', 'consis-core' ), '{{WRAPPER}} .c-problem__title' ],
+			'lead_gap'  => [ esc_html__( 'Espacio bajo el texto destacado', 'consis-core' ), '{{WRAPPER}} .c-problem__lead' ],
+			'h2_gap'    => [ esc_html__( 'Espacio bajo los subtítulos del contenido', 'consis-core' ), '{{WRAPPER}} .c-problem__content h2, {{WRAPPER}} .c-problem__content h3' ],
+		] as $control => [ $label, $selector ] ) {
+			$this->add_responsive_control(
+				$control,
+				[
+					'label'      => $label,
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px' ],
+					'range'      => [ 'px' => [ 'min' => 0, 'max' => 240 ] ],
+					'selectors'  => [ $selector => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+				]
+			);
+		}
+
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_side', [ 'label' => esc_html__( 'Tarjeta lateral', 'consis-core' ) ] );
@@ -136,6 +164,7 @@ final class Problem extends Widget_Base {
 			'sticky',
 			[
 				'label'     => esc_html__( 'Fija al hacer scroll', 'consis-core' ),
+				'description' => esc_html__( 'Variante antigua. Se ignora si la página tiene activada la Tarjeta flotante de solución (Ajustes de página).', 'consis-core' ),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'   => 'yes',
 				'separator' => 'before',
@@ -151,6 +180,18 @@ final class Problem extends Widget_Base {
 				'range'      => [ 'px' => [ 'min' => 0, 'max' => 240 ] ],
 				'selectors'  => [ '{{WRAPPER}} .c-problem' => '--problem-top: {{SIZE}}{{UNIT}};' ],
 				'condition'  => [ 'sticky' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'fc_offset',
+			[
+				'label'       => esc_html__( 'Tarjeta flotante: desplazamiento inicial (px)', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => -200,
+				'max'         => 300,
+				'description' => esc_html__( 'Solo con la tarjeta flotante de página: distancia de la tarjeta bajo el inicio de este widget mientras no está fija (por defecto 14).', 'consis-core' ),
+				'selectors'   => [ '{{WRAPPER}} .c-problem' => '--fc-offset: {{VALUE}}px;' ],
 			]
 		);
 
@@ -173,6 +214,8 @@ final class Problem extends Widget_Base {
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [ 'name' => 'lead_typography', 'label' => esc_html__( 'Texto destacado', 'consis-core' ), 'selector' => '{{WRAPPER}} .c-problem__lead', 'global' => [ 'default' => 'globals/typography?id=lead' ] ] );
 		$this->add_group_control( Group_Control_Typography::get_type(), [ 'name' => 'content_typography', 'label' => esc_html__( 'Contenido', 'consis-core' ), 'selector' => '{{WRAPPER}} .c-problem__content', 'global' => [ 'default' => 'globals/typography?id=small' ] ] );
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [ 'name' => 'content_h2_typography', 'label' => esc_html__( 'Subtítulos del contenido (H2/H3)', 'consis-core' ), 'selector' => '{{WRAPPER}} .c-problem__content h2, {{WRAPPER}} .c-problem__content h3' ] );
 
 		$this->add_control( 'text_color', [ 'label' => esc_html__( 'Color del texto', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} .c-problem__main' => 'color: {{VALUE}};' ] ] );
 

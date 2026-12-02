@@ -76,6 +76,17 @@ final class Text_Block extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'title_gap',
+			[
+				'label'      => esc_html__( 'Espacio bajo el título', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 160 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-text-block__title' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
 		$this->add_control(
 			'center_block',
 			[
@@ -112,6 +123,17 @@ final class Text_Block extends Widget_Base {
 					'start' => esc_html__( 'A la izquierda del texto', 'consis-core' ),
 				],
 				'condition' => [ 'media_type!' => 'none' ],
+			]
+		);
+		$this->add_responsive_control(
+			'media_col',
+			[
+				'label'      => esc_html__( 'Ancho de la columna del medio', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 120, 'max' => 600 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-text-block' => '--tb-media: {{SIZE}}{{UNIT}};' ],
+				'condition'  => [ 'media_type!' => 'none' ],
 			]
 		);
 		$this->end_controls_section();

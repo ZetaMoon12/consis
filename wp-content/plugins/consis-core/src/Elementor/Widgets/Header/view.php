@@ -62,6 +62,15 @@ $consis_columns = static function ( array $tree ) use ( $consis_is_current ): vo
 								<span class="c-header__mega-desc"><?php echo esc_html( $link['desc'] ); ?></span>
 							<?php endif; ?>
 						</a>
+						<?php if ( ! empty( $link['children'] ) ) : ?>
+							<ul class="c-header__sub-list">
+								<?php foreach ( $link['children'] as $sub ) : ?>
+									<li>
+										<a class="c-header__sub-link" href="<?php echo esc_url( $sub['url'] ); ?>"<?php echo $consis_is_current( $sub ) ? ' aria-current="page"' : ''; ?><?php echo '_blank' === $sub['target'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $sub['title'] ); ?></a>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>

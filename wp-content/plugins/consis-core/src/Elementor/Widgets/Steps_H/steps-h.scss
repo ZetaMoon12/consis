@@ -90,7 +90,7 @@
 
 
   &__text {
-    max-width: 44ch;
+    max-width: var(--steps-text-w, 44ch);
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.4;
@@ -153,4 +153,28 @@
 
   .c-steps-h__item.is-active .c-steps-h__body,
   .c-steps-h__item.is-active .c-steps-h__title { animation: none; }
+}
+
+// Barras cerradas con el texto recortado (diseño de Salud): el título y el inicio del texto asoman bajo la barra siguiente.
+// Solo escritorio; en móvil se mantiene la lista apilada.
+@include desktop {
+  .c-steps-h-wrap--peek {
+    --steps-peek-w: 440px;
+
+    .c-steps-h__item:not(.is-active) .c-steps-h__title {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
+
+    .c-steps-h__item:not(.is-active) .c-steps-h__body {
+      display: block;
+      min-width: var(--steps-peek-w);
+      padding: 0 12px 16px;
+    }
+
+    .c-steps-h__item:not(.is-active) .c-steps-h__toggle { flex: 1 1 auto; }
+  }
 }

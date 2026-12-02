@@ -73,6 +73,13 @@
     @include mobile { line-height: 1.2; }
   }
 
+  // Primer y último paso como titulares grandes (origen y destino del camino).
+  &--ends-big &__item:first-child &__title,
+  &--ends-big &__item:last-child &__title {
+    font-size: fluid(34, 18);
+    line-height: 1.2;
+  }
+
   &__svg {
     position: absolute;
     inset: 0;

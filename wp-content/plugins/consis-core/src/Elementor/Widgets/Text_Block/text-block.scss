@@ -48,16 +48,16 @@
 // Con ilustración opcional: texto + medio en dos columnas (una sola en móvil).
 .c-text-block--media {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--tb-media, 260px));
   gap: 32px;
   align-items: center;
   max-width: 1040px;
 
-  .c-text-block__media { justify-self: center; width: 100%; max-width: 260px; }
+  .c-text-block__media { justify-self: center; width: 100%; max-width: var(--tb-media, 260px); }
 }
 
 .c-text-block--media-start {
-  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--tb-media, 260px)) minmax(0, 1fr);
 
   .c-text-block__main { order: 2; }
   .c-text-block__media { order: 1; }

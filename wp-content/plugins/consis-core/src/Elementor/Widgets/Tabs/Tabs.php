@@ -61,6 +61,9 @@ final class Tabs extends Widget_Base {
 		$repeater->add_control( 'text', [ 'label' => esc_html__( 'Texto', 'consis-core' ), 'type' => Controls_Manager::WYSIWYG ] );
 		$repeater->add_control( 'highlight', [ 'label' => esc_html__( 'Texto destacado (bajo la línea)', 'consis-core' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3 ] );
 		$repeater->add_control( 'image', [ 'label' => esc_html__( 'Imagen', 'consis-core' ), 'type' => Controls_Manager::MEDIA ] );
+		$repeater->add_control( 'icon_image', [ 'label' => esc_html__( 'Icono de la pestaña (imagen/SVG)', 'consis-core' ), 'type' => Controls_Manager::MEDIA, 'media_types' => [ 'image', 'svg' ], 'description' => esc_html__( 'Solo en la disposición Iconos: la pestaña muestra este icono (la etiqueta queda para lectores de pantalla).', 'consis-core' ) ] );
+		$repeater->add_control( 'btn_text', [ 'label' => esc_html__( 'Texto del botón del panel', 'consis-core' ), 'type' => Controls_Manager::TEXT ] );
+		$repeater->add_control( 'btn_link', [ 'label' => esc_html__( 'Enlace del botón del panel', 'consis-core' ), 'type' => Controls_Manager::URL ] );
 
 		$this->add_control(
 			'tabs',
@@ -73,6 +76,20 @@ final class Tabs extends Widget_Base {
 					[ 'label' => '01', 'title' => 'Primera pestaña' ],
 					[ 'label' => '02', 'title' => 'Segunda pestaña' ],
 				],
+			]
+		);
+
+		$this->add_control(
+			'layout',
+			[
+				'label'       => esc_html__( 'Disposición', 'consis-core' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'tabs',
+				'options'     => [
+					'tabs'  => esc_html__( 'Pestañas (por defecto)', 'consis-core' ),
+					'icons' => esc_html__( 'Iconos: fila de iconos en escritorio y acordeón con foto y botón en móvil', 'consis-core' ),
+				],
+				'description' => esc_html__( 'En "Iconos" cada pestaña usa su icono; el panel activo muestra título, texto, botón y foto. En móvil los iconos pasan a acordeón vertical.', 'consis-core' ),
 			]
 		);
 
