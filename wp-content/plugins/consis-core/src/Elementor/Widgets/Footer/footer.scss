@@ -3,7 +3,7 @@
 .c-footer {
   --footer-text: #fff;
   --footer-hover: var(--c-accent-2, #3f70dd);
-  --footer-glow: color-mix(in srgb, var(--c-accent-2, #3f70dd) 85%, transparent);
+  --footer-glow: var(--c-glow-hi, color-mix(in srgb, var(--c-accent-2, #3f70dd) 85%, transparent));
   --footer-line: rgb(255 255 255 / 70%);
 
   color: var(--footer-text);

@@ -19,7 +19,7 @@ $consis_args = wp_parse_args(
 	]
 );
 ?>
-<section class="entry-cta bg-dark-glow">
+<section class="entry-cta bg-dark-glow bg-dark-glow--top">
 	<div class="container entry-cta__inner">
 		<h2 class="entry-cta__title"><?php echo esc_html( $consis_args['title'] ); ?></h2>
 		<?php if ( '' !== $consis_args['text'] ) : ?>

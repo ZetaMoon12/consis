@@ -97,16 +97,24 @@
     --res-1: var(--c-accent-deep, #0d2f17);
     --res-2: var(--c-accent, #1f7436);
 
-    min-height: 170px;
-    padding: 24px 26px;
+    min-height: fluid(175, 150);
+    padding: fluid(24, 20) fluid(26, 20);
     color: #fff;
-    background: linear-gradient(120deg, var(--res-1) 0%, var(--res-2) 100%);
-    border: 0;
+    background: linear-gradient(100deg, var(--res-1) 0%, var(--res-2) 100%);
+    border: 1.5px solid rgb(255 255 255 / 45%);
+    border-radius: fluid(26, 18);
     box-shadow: 0 14px 34px color-mix(in srgb, var(--res-2) 30%, transparent);
     transition: transform 240ms var(--ease-out, ease);
 
     &:hover { transform: translateY(-3px); }
   }
+
+  // Tipografía de los mosaicos (diseño): título y enlace Bold 20, texto 17.5.
+  &--tiles &__grid { gap: fluid(32, 16); }
+  &--tiles &__title { font-size: fluid(20, 16); }
+  &--tiles &__text { font-size: fluid(17.5, 15); line-height: 1.2; }
+  &--tiles &__link { margin-top: auto; font-size: fluid(20, 16); font-weight: 700; }
+  &--tiles &__card { gap: fluid(10, 8); }
 
   // Resaltado secuencial (diseño AE): mosaicos blancos que se tiñen de uno en uno.
   // En reposo (y sin movimiento) quedan blancos; `.is-lit` lo pone resource-cards.js.

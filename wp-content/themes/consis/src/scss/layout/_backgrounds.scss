@@ -65,7 +65,7 @@
 // desvanece a negro puro antes del borde inferior. El footer pinta la luz de abajo-izquierda sobre
 // el mismo negro, de modo que ambos forman un único fondo continuo.
 .bg-dark-glow--top {
-  --glow-strong: color-mix(in srgb, var(--c-accent-2) 85%, transparent);
+  --glow-strong: var(--c-glow-hi, color-mix(in srgb, var(--c-accent-2) 85%, transparent));
 
   // Dos luces: una pequeña en la esquina superior derecha y otra, mayor, centrada en el borde
   // inferior derecho. La segunda tiene el mismo valor en la unión que la del footer (que la
@@ -82,3 +82,11 @@
 }
 
 .bg-surface { background-color: var(--c-surface); }
+
+// Sección que sobresale hacia la anterior (p. ej. el destacado del blog sube sobre el hero): se pinta
+// por encima de la sección previa aunque ambas sean contextos de apilamiento.
+// (Doble clase: `.e-con` de Elementor fija `z-index: var(--z-index)` con la misma especificidad.)
+.z-over.z-over {
+  position: relative;
+  z-index: 2;
+}

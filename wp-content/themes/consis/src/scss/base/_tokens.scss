@@ -115,6 +115,9 @@ $themes: (
   azul: (var(--c-blue), var(--c-blue-2), var(--c-navy), rgb(51 93 203 / 55%)),
   verde: (var(--c-green), var(--c-green-2), var(--c-green-deep), rgb(59 167 82 / 50%)),
   rojo: (var(--c-red), var(--c-red-2), var(--c-red-deep), rgb(228 0 24 / 45%)),
+  // Luz intensa (Blog y Eventos): 5.º valor = luz del footer y del cierre oscuro (`--c-glow-hi`).
+  verde-luz: (var(--c-green), var(--c-green-2), var(--c-green-deep), rgb(34 228 102 / 88%), rgb(34 232 104 / 88%)),
+  rojo-luz: (var(--c-red), var(--c-red-2), var(--c-red-deep), rgb(255 40 48 / 90%), rgb(255 44 50 / 90%)),
   dorado: (var(--c-gold), var(--c-gold-2), var(--c-gold-deep), rgb(248 220 101 / 45%)),
   cian: (var(--c-cyan), var(--c-cyan-2), var(--c-cyan-deep), rgb(12 168 204 / 50%)),
   naranja: (var(--c-orange), var(--c-orange-2), var(--c-orange-deep), rgb(234 166 70 / 50%)),
@@ -126,6 +129,10 @@ $themes: (
     --c-accent-2: #{list.nth($v, 2)};
     --c-accent-deep: #{list.nth($v, 3)};
     --c-glow: #{list.nth($v, 4)};
+
+    @if list.length($v) > 4 {
+      --c-glow-hi: #{list.nth($v, 5)};
+    }
   }
 }
 

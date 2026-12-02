@@ -307,6 +307,18 @@ final class Hero extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'content_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del texto', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'custom' ],
+				'range'      => [ 'px' => [ 'min' => 400, 'max' => 1400 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-hero__content' => 'max-width: {{SIZE}}{{UNIT}};' ],
+				'condition'  => [ 'layout' => 'centered' ],
+			]
+		);
+
+		$this->add_responsive_control(
 			'text_column',
 			[
 				'label'      => esc_html__( 'Ancho de la columna de texto', 'consis-core' ),

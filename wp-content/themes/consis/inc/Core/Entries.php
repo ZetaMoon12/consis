@@ -21,9 +21,9 @@ final class Entries implements Service {
 	 * Color de tema por tipo de contenido (mismo sistema que las páginas).
 	 */
 	private const THEMES = [
-		'post'          => 'verde',
+		'post'          => 'verde-luz',
 		'consis_case'   => 'azul',
-		'consis_event'  => 'rojo',
+		'consis_event'  => 'rojo-luz',
 		'consis_report' => 'cian',
 	];
 

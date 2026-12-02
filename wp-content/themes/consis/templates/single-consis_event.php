@@ -55,8 +55,10 @@ while ( have_posts() ) :
 			</figure>
 		<?php endif; ?>
 
-		<div class="entry-body container">
-			<div class="entry-prose"><?php the_content(); ?></div>
+		<div class="entry-main bg-network bg-network--left">
+			<div class="entry-body container">
+				<div class="entry-prose"><?php the_content(); ?></div>
+			</div>
 		</div>
 
 		<?php get_template_part( 'templates/parts/entry-cta' ); ?>

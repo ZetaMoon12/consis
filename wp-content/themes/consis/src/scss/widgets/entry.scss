@@ -227,7 +227,7 @@
   &__title {
     margin: 0;
     font-size: clamp(1.5rem, 3vw, 2.25rem);
-    font-weight: var(--fw-regular);
+    font-weight: var(--fw-bold);
     line-height: var(--lh-heading);
     color: inherit;
   }
@@ -278,3 +278,6 @@
   .entry-cover { margin-top: -24px; }
   .entry-cases { grid-template-columns: minmax(0, 1fr); }
 }
+
+// Cuerpo de lectura sobre la sección blanca con red (el pseudo-elemento de la red queda detrás).
+.entry-main { background-color: var(--c-white); }

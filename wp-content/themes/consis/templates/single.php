@@ -58,6 +58,7 @@ while ( have_posts() ) :
 			</figure>
 		<?php endif; ?>
 
+		<div class="entry-main bg-network bg-network--left">
 		<div class="entry-body container">
 			<div class="entry-prose">
 				<?php the_content(); ?>
@@ -74,6 +75,7 @@ while ( have_posts() ) :
 				</ul>
 			<?php endif; ?>
 		</div>
+		</div>
 
 		<?php
 		$consis_related = get_posts(
@@ -87,7 +89,7 @@ while ( have_posts() ) :
 		);
 		if ( $consis_related ) :
 			?>
-			<section class="entry-related bg-network" aria-labelledby="entry-related-title">
+			<section class="entry-related bg-surface" aria-labelledby="entry-related-title">
 				<div class="container">
 					<h2 id="entry-related-title" class="entry-section-title"><?php esc_html_e( 'Sigue leyendo', 'consis' ); ?></h2>
 					<ul class="c-blog__grid" role="list">

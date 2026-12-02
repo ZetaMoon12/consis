@@ -31,6 +31,10 @@ final class ThemeColor {
 		'azul'    => [ 'Azul', 'var(--c-blue, #335dcb)', 'var(--c-blue-2, #3f70dd)', 'var(--c-navy, #203669)', 'rgb(51 93 203 / 55%)' ],
 		'verde'   => [ 'Verde', 'var(--c-green, #3ba752)', 'var(--c-green-2, #5cc46e)', 'var(--c-green-deep, #0f2716)', 'rgb(59 167 82 / 50%)' ],
 		'rojo'    => [ 'Rojo', 'var(--c-red, #c10c25)', 'var(--c-red-2, #e40018)', 'var(--c-red-deep, #3d0710)', 'rgb(228 0 24 / 45%)' ],
+		// Variantes con luz intensa (Blog y Eventos): mismo acento, pero la luz del hero y del footer es más viva.
+		// El sexto valor (--c-glow-hi) solo existe aquí; sin él, el footer y el cierre oscuro derivan la luz del acento.
+		'verde-luz' => [ 'Verde (luz intensa)', 'var(--c-green, #3ba752)', 'var(--c-green-2, #5cc46e)', 'var(--c-green-deep, #0f2716)', 'rgb(34 228 102 / 88%)', 'rgb(34 232 104 / 88%)' ],
+		'rojo-luz'  => [ 'Rojo (luz intensa)', 'var(--c-red, #c10c25)', 'var(--c-red-2, #e40018)', 'var(--c-red-deep, #3d0710)', 'rgb(255 40 48 / 90%)', 'rgb(255 44 50 / 90%)' ],
 		'dorado'  => [ 'Dorado', 'var(--c-gold, #f8dc65)', 'var(--c-gold-2, #d8a945)', 'var(--c-gold-deep, #3d2e05)', 'rgb(248 220 101 / 45%)' ],
 		'cian'    => [ 'Cian', 'var(--c-cyan, #0ca8cc)', 'var(--c-cyan-2, #4fc8e4)', 'var(--c-cyan-deep, #023441)', 'rgb(12 168 204 / 50%)' ],
 		'naranja' => [ 'Naranja', 'var(--c-orange, #eaa646)', 'var(--c-orange-2, #f3b553)', 'var(--c-orange-deep, #3f2706)', 'rgb(234 166 70 / 50%)' ],
@@ -58,13 +62,17 @@ final class ThemeColor {
 	 */
 	public static function dictionary(): array {
 		$dictionary = [];
-		foreach ( self::THEMES as $key => [ , $accent, $accent2, $deep, $glow ] ) {
+		foreach ( self::THEMES as $key => $theme ) {
+			[ , $accent, $accent2, $deep, $glow ] = $theme;
+			$glow_hi                              = $theme[5] ?? '';
+
 			$dictionary[ $key ] = sprintf(
-				'--c-accent:%1$s;--c-accent-2:%2$s;--c-accent-deep:%3$s;--c-glow:%4$s;',
+				'--c-accent:%1$s;--c-accent-2:%2$s;--c-accent-deep:%3$s;--c-glow:%4$s;%5$s',
 				$accent,
 				$accent2,
 				$deep,
-				$glow
+				$glow,
+				'' !== $glow_hi ? '--c-glow-hi:' . $glow_hi . ';' : ''
 			);
 		}
 		$dictionary['custom'] = '';
