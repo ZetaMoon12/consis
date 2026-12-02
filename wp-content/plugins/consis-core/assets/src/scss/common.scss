@@ -120,6 +120,21 @@
   background-image: radial-gradient(130% 75% at 100% 0%, color-mix(in srgb, var(--gw) 100%, transparent) 0%, color-mix(in srgb, var(--gw) 98%, transparent) 10%, color-mix(in srgb, var(--gw) 70%, transparent) 40%, color-mix(in srgb, var(--gw) 57%, transparent) 50%, color-mix(in srgb, var(--gw) 31%, transparent) 70%, color-mix(in srgb, var(--gw) 7%, transparent) 90%, transparent 100%);
 }
 
+// Cierre oscuro partido en dos contenedores (Funcionalidades | resto): cada mitad lleva su propia luz.
+// `--flat`: negro liso (el resto, sin segunda luz superior); `--glow-start` / `--glow-end`: solo la luz
+// de arriba-derecha / solo la de abajo-derecha de `bg-dark-glow--top`.
+.bg-dark-glow.bg-dark-glow--flat { background-image: none; }
+
+.bg-dark-glow.bg-dark-glow--glow-start {
+  background-image: radial-gradient(60% 70% at 100% 0%, var(--c-glow) 0%, transparent 60%);
+}
+
+.bg-dark-glow.bg-dark-glow--glow-end {
+  --glow-strong: var(--c-glow-hi, color-mix(in srgb, var(--c-accent-2) 85%, transparent));
+
+  background-image: radial-gradient(34% 100% at 100% 100%, var(--glow-strong) 0%, transparent 100%);
+}
+
 // ---------------------------------------------------------------- Medios
 .c-media {
   position: relative;

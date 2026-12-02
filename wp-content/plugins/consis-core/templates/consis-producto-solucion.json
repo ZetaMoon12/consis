@@ -441,13 +441,13 @@
             "elType": "container",
             "settings": {
                 "content_width": "boxed",
-                "css_classes": "bg-network",
+                "css_classes": "bg-network consis-fc-stop",
                 "flex_align_items": "flex-start",
                 "padding": {
                     "unit": "px",
                     "top": "96",
                     "right": "24",
-                    "bottom": "96",
+                    "bottom": "28",
                     "left": "24",
                     "isLinked": false
                 },
@@ -455,7 +455,7 @@
                     "unit": "px",
                     "top": "72",
                     "right": "24",
-                    "bottom": "72",
+                    "bottom": "28",
                     "left": "24",
                     "isLinked": false
                 },
@@ -463,7 +463,7 @@
                     "unit": "px",
                     "top": "56",
                     "right": "20",
-                    "bottom": "56",
+                    "bottom": "28",
                     "left": "20",
                     "isLinked": false
                 },
@@ -485,16 +485,6 @@
                     "id": "1036c1f",
                     "elType": "widget",
                     "settings": {
-                        "_element_width": "initial",
-                        "_element_custom_width": {
-                            "unit": "px",
-                            "size": 820
-                        },
-                        "_element_width_mobile": "inherit",
-                        "_element_custom_width_mobile": {
-                            "unit": "%",
-                            "size": 100
-                        },
                         "title_text": "Funcionalidades",
                         "items": [
                             {
@@ -565,21 +555,59 @@
                     },
                     "elements": [],
                     "widgetType": "consis-features"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "f3c7a91",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "bg-network consis-fc-stop",
+                "flex_align_items": "flex-start",
+                "padding": {
+                    "unit": "px",
+                    "top": "28",
+                    "right": "24",
+                    "bottom": "96",
+                    "left": "24",
+                    "isLinked": false
                 },
+                "padding_tablet": {
+                    "unit": "px",
+                    "top": "28",
+                    "right": "24",
+                    "bottom": "72",
+                    "left": "24",
+                    "isLinked": false
+                },
+                "padding_mobile": {
+                    "unit": "px",
+                    "top": "28",
+                    "right": "20",
+                    "bottom": "56",
+                    "left": "20",
+                    "isLinked": false
+                },
+                "flex_gap": {
+                    "unit": "px",
+                    "size": 56,
+                    "column": "56",
+                    "row": "56"
+                },
+                "flex_gap_mobile": {
+                    "unit": "px",
+                    "size": 56,
+                    "column": "56",
+                    "row": "56"
+                }
+            },
+            "elements": [
                 {
                     "id": "5c44ca9",
                     "elType": "widget",
                     "settings": {
-                        "_element_width": "initial",
-                        "_element_custom_width": {
-                            "unit": "px",
-                            "size": 820
-                        },
-                        "_element_width_mobile": "inherit",
-                        "_element_custom_width_mobile": {
-                            "unit": "%",
-                            "size": 100
-                        },
                         "title_text": "Cuentas por pagar y estados de cuenta",
                         "title_tag": "h3",
                         "text": "<p>El Administrador Universal de Cuentas (UAA) consolida las transacciones financieras de cada tercero en un repositorio unificado, con liquidación neta y compensación automática. Cuentas por pagar 100% automáticas desde siniestros, reaseguro, devolución de primas y comisiones, y sincronización bidireccional con los módulos de Tesorería de tu ERP.</p>",
@@ -628,16 +656,6 @@
                         "max_width": {
                             "unit": "px",
                             "size": 820
-                        },
-                        "_element_width": "initial",
-                        "_element_custom_width": {
-                            "unit": "px",
-                            "size": 820
-                        },
-                        "_element_width_mobile": "inherit",
-                        "_element_custom_width_mobile": {
-                            "unit": "%",
-                            "size": 100
                         }
                     },
                     "elements": [],
@@ -647,16 +665,6 @@
                     "id": "d4fd775",
                     "elType": "widget",
                     "settings": {
-                        "_element_width": "initial",
-                        "_element_custom_width": {
-                            "unit": "px",
-                            "size": 820
-                        },
-                        "_element_width_mobile": "inherit",
-                        "_element_custom_width_mobile": {
-                            "unit": "%",
-                            "size": 100
-                        },
                         "title_text": "",
                         "items": [
                             {

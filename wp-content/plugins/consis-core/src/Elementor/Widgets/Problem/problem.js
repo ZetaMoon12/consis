@@ -11,7 +11,12 @@
  *  - reposo: absoluta en su sitio, al nivel del widget (se mueve con la página);
  *  - fija:   position fixed a la altura de --fc-top (bajo el header fijo);
  *  - tope:   absoluta, con su borde inferior 24 px antes del primer elemento posterior
- *            `.consis-fc-stop` o `.c-case-inline` ("Caso de éxito"); si no hay, antes del footer.
+ *            `.consis-fc-stop` (clase CSS manual, p. ej. en un contenedor de primer nivel: ese
+ *            contenedor y los siguientes ocupan todo el ancho, sin hueco), las preguntas
+ *            frecuentes (`consis-faq`) o `.c-case-inline` ("Caso de éxito"); si no hay, antes del footer.
+ *            Si ese elemento abre su sección (es el primer hijo visible de su padre, y así hacia
+ *            arriba hasta el hijo directo del documento), el límite es el top de esa sección
+ *            entera, para no invadir su padding superior (p. ej. sección oscura del FAQ).
  * Solo escritorio (> 1024 px) y fuera del editor. Sin JS la tarjeta queda
  * absoluta en reposo; con "reducir movimiento" el comportamiento es el mismo
  * (no hay animación, solo posición).
@@ -57,13 +62,37 @@ const setup = (host) => {
 
   // Primer elemento tope posterior al host. Se usa el propio widget (no su sección de primer
   // nivel): en varias internas comparte sección con Tabs/Hub/Caso de éxito.
-  const stopSection = () => {
+  const findStop = () => {
     for (const selector of STOP_SELECTORS) {
       for (const el of page.querySelectorAll(selector)) {
         if (host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) return el;
       }
     }
     return null;
+  };
+
+  // Elemento que ocupa espacio (ignora <style>/<script>, display:none, etc.).
+  const occupies = (el) => el.getClientRects().length > 0;
+
+  // Sube mientras el elemento sea el primer hijo visible de su padre y este no sea el documento.
+  const outermostOpener = (el) => {
+    let current = el;
+    while (current.parentElement && current.parentElement !== page && !current.parentElement.hasAttribute('data-elementor-type')) {
+      const first = Array.from(current.parentElement.children).find(occupies);
+      if (first !== current) break;
+      current = current.parentElement;
+    }
+    return current;
+  };
+
+  // El DOM no cambia: se resuelve una sola vez (en el primer cálculo, con el layout ya pintado).
+  let stopEl;
+  const stopSection = () => {
+    if (stopEl === undefined) {
+      const found = findStop();
+      stopEl = found ? outermostOpener(found) : null;
+    }
+    return stopEl;
   };
 
   const place = () => {

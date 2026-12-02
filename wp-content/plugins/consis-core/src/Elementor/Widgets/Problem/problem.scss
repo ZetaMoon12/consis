@@ -247,6 +247,38 @@ body.consis-float-card {
     --container-widget-width: calc(100% + var(--fc-w) + var(--fc-gap));
     width: calc(100% + var(--fc-w) + var(--fc-gap));
   }
+
+  // Zona a todo ancho bajo la tarjeta: un contenedor de primer nivel con la clase CSS `consis-fc-stop`
+  // y todos los contenedores de primer nivel que le sigan NO reservan el hueco de la tarjeta (la tarjeta
+  // se detiene encima de `consis-fc-stop`, ver problem.js). El host de la tarjeta no es `.e-con`, así que
+  // el selector `~` no le afecta. Dentro, `consis-fc-wide` y el FAQ dejan de expandirse al hueco.
+  // Las páginas sin esta clase (Acsel) no cambian.
+  $fc-body: 'body.consis-float-card:not(.elementor-editor-active) [data-elementor-type="wp-page"]';
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop > .e-con-inner,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop ~ .e-con.e-parent > .e-con-inner {
+    padding-inline-end: 0;
+  }
+
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop > .e-con-inner > .elementor-widget.consis-fc-wide,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop > .e-con-inner > .elementor-widget-consis-faq,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop ~ .e-con.e-parent > .e-con-inner > .elementor-widget.consis-fc-wide,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop ~ .e-con.e-parent > .e-con-inner > .elementor-widget-consis-faq {
+    max-width: 100%;
+    margin-inline-end: 0;
+    --container-widget-width: 100%;
+    width: 100%;
+  }
+
+  // Los widgets con tope de 820 px por defecto (Funcionalidades, Hub, Caso de éxito) ocupan toda la
+  // columna en la zona a todo ancho.
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop > .e-con-inner .c-features,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop > .e-con-inner .c-hub,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop > .e-con-inner .c-case-inline,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop ~ .e-con.e-parent > .e-con-inner .c-features,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop ~ .e-con.e-parent > .e-con-inner .c-hub,
+  #{$fc-body} > .e-con.e-parent.consis-fc-stop ~ .e-con.e-parent > .e-con-inner .c-case-inline {
+    max-width: none;
+  }
 }
 
 // Si la tarjeta es más alta que la ventana, que se pueda recorrer sin salirse de la pantalla.
