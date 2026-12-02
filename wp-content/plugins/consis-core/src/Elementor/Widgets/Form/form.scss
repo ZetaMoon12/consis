@@ -33,6 +33,96 @@
     border-radius: 24px;
   }
 
+  // Contacto: tarjeta blanca con borde de 2 px en degradado navy → azul claro.
+  &.c-form--outline {
+    --f-border: var(--c-accent, #335dcb);
+    --f-muted: #6b7a99;
+
+    max-width: 440px;
+    padding: clamp(24px, 3.4vw, 48px);
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(to top right, var(--c-navy, #203669), #9cc4ec) border-box;
+    border: 2px solid transparent;
+    border-radius: clamp(24px, 2.1vw, 40px);
+
+    .frm-fluent-form fieldset { display: block; }
+
+    .ff-el-group,
+    .ff-el-group.ff-consis-half {
+      flex: none;
+      width: 100%;
+      margin-bottom: clamp(24px, 2vw, 32px);
+    }
+
+    .ff-el-input--label { margin-bottom: 8px; }
+
+    .ff-el-input--label label {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--c-navy, #203669);
+    }
+
+    .ff-el-form-control {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 15px;
+      line-height: 1.3;
+      color: var(--c-navy, #203669);
+      border: 1px solid var(--f-border);
+      border-radius: 6px;
+
+      &::placeholder { color: var(--f-muted); opacity: 1; }
+
+      &:focus { box-shadow: none; }
+
+      &:focus-visible {
+        outline: 2px solid var(--c-navy, #203669);
+        outline-offset: 2px;
+      }
+    }
+
+    // País: mismo aspecto que los inputs (flecha propia, texto gris cuando no hay valor).
+    select.ff-el-form-control {
+      padding-right: 38px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23203669' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+      background-position: right 14px center;
+      background-repeat: no-repeat;
+      background-size: 12px 8px;
+
+      &:invalid,
+      &:has(option[value='']:checked) { color: var(--f-muted); }
+
+      option { color: var(--c-navy, #203669); }
+    }
+
+    textarea.ff-el-form-control {
+      min-height: 40px;
+      resize: vertical;
+    }
+
+    .ff-el-tc label,
+    .ff_tc_label { font-size: 13px; line-height: 1.4; color: var(--c-navy, #203669); }
+
+    input[type='checkbox'] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--c-accent, #335dcb);
+    }
+
+    .ff_submit_btn_wrapper { margin-top: 8px; }
+
+    @include tablet-down { max-width: 560px; }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      background: Canvas;
+    }
+  }
+
   &__head {
     display: grid;
     gap: 8px;

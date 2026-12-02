@@ -38,8 +38,34 @@
   &::after { inset-inline: 0 auto; }
 }
 
+// Variante a dos lados (Contacto): usar junto con .bg-network; no combinar con --left.
+// Todo vive en un solo ::after (dos redes + puntos en capas de fondo) y NO en ::before: Elementor
+// pinta el overlay de cada contenedor en `.e-con::before` (content, width, left, opacity propios, con
+// la misma especificidad y carga posterior), lo que anulaba la capa izquierda. La red derecha es la
+// marcada; la izquierda (SVG ya espejado) es más tenue. Una máscara horizontal controla la
+// intensidad de cada lado y deja la trama de puntos apenas visible detrás de todo el contenido.
+.bg-network--both {
+  --network-both-size: min(560px, 40%);
+
+  &::after {
+    inset-inline: 0;
+    width: auto;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360'%3E%3Cg fill='none' stroke='%23c9d8ea' stroke-width='1.2'%3E%3Cpath d='M30 60L170 20L330 110L250 300L80 250ZM170 20L250 300M30 60L330 110M80 250L330 110M330 110L410 40M250 300L400 330M80 250L10 340'/%3E%3C/g%3E%3Cg fill='%23b5c9e0'%3E%3Ccircle cx='30' cy='60' r='4'/%3E%3Ccircle cx='170' cy='20' r='3'/%3E%3Ccircle cx='330' cy='110' r='5'/%3E%3Ccircle cx='250' cy='300' r='3.5'/%3E%3Ccircle cx='80' cy='250' r='4.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360'%3E%3Cg transform='translate(420 0) scale(-1 1)'%3E%3Cg fill='none' stroke='%23c9d8ea' stroke-width='1.2'%3E%3Cpath d='M30 60L170 20L330 110L250 300L80 250ZM170 20L250 300M30 60L330 110M80 250L330 110M330 110L410 40M250 300L400 330M80 250L10 340'/%3E%3C/g%3E%3Cg fill='%23b5c9e0'%3E%3Ccircle cx='30' cy='60' r='4'/%3E%3Ccircle cx='170' cy='20' r='3'/%3E%3Ccircle cx='330' cy='110' r='5'/%3E%3Ccircle cx='250' cy='300' r='3.5'/%3E%3Ccircle cx='80' cy='250' r='4.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(circle at 1px 1px, rgb(181 201 224 / 55%) 1px, transparent 0);
+    background-size: var(--network-both-size) auto, var(--network-both-size) auto, 14px 14px;
+    background-position: right top, left top, 0 0;
+    background-repeat: repeat-y, repeat-y, repeat;
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 55%) 12%, rgb(0 0 0 / 14%) 40%, rgb(0 0 0 / 14%) 60%, #000 88%, #000 100%);
+  }
+}
+
 @media (max-width: 767px) {
   .bg-network { --network-width: 60%; }
+
+  // En móvil las redes se atenúan para no estorbar la lectura.
+  .bg-network--both::after { opacity: 0.6; }
 }
 
 // Solo puntos (más sutil).

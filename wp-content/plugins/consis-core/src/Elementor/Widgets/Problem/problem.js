@@ -10,8 +10,8 @@
  * Estados (sin saltos: cada transición ocurre cuando las dos posiciones coinciden):
  *  - reposo: absoluta en su sitio, al nivel del widget (se mueve con la página);
  *  - fija:   position fixed a la altura de --fc-top (bajo el header fijo);
- *  - tope:   absoluta, con su borde inferior 24 px antes del final del contenido
- *            (el footer empieza ahí).
+ *  - tope:   absoluta, con su borde inferior 24 px antes del primer elemento posterior
+ *            `.consis-fc-stop` o `.c-case-inline` ("Caso de éxito"); si no hay, antes del footer.
  * Solo escritorio (> 1024 px) y fuera del editor. Sin JS la tarjeta queda
  * absoluta en reposo; con "reducir movimiento" el comportamiento es el mismo
  * (no hay animación, solo posición).
@@ -51,28 +51,49 @@ const setup = (host) => {
     return Number.isFinite(value) ? value : 76;
   };
 
+  // Topes por prioridad: marca manual o preguntas frecuentes (ocupan todo el ancho, ver SCSS);
+  // si no hay, "Caso de éxito"; si tampoco, el footer.
+  const STOP_SELECTORS = ['.consis-fc-stop, .elementor-widget-consis-faq', '.c-case-inline'];
+
+  // Primer elemento tope posterior al host. Se usa el propio widget (no su sección de primer
+  // nivel): en varias internas comparte sección con Tabs/Hub/Caso de éxito.
+  const stopSection = () => {
+    for (const selector of STOP_SELECTORS) {
+      for (const el of page.querySelectorAll(selector)) {
+        if (host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) return el;
+      }
+    }
+    return null;
+  };
+
   const place = () => {
     frame = 0;
     if (!DESKTOP.matches) return;
 
     const gap = px('--fc-gap', 75);
     const rootRect = root.getBoundingClientRect();
-    const pageBottom = page.getBoundingClientRect().bottom;
-    const top = headerH() + 24;
+    const stopEl = stopSection();
+    // Límite inferior (coordenada de viewport): top del elemento tope o final del documento.
+    const pageBottom = stopEl ? stopEl.getBoundingClientRect().top : page.getBoundingClientRect().bottom;
+    // Fija: centrada en el área visible bajo el header; si no cabe, pegada arriba (header + 24).
+    const header = headerH();
+    const top = Math.max(header + 24, Math.round(header + (window.innerHeight - header - hostH) / 2));
     const scrollY = window.scrollY;
 
     host.style.setProperty('--fc-left', `${Math.round(rootRect.right + gap)}px`);
 
-    const stopAbs = pageBottom + scrollY - BOTTOM_GAP - hostH; // coordenada de documento del tope
     let next;
     let abs;
 
     // En reposo la tarjeta va --fc-offset por debajo del inicio del widget (como en el diseño).
     const offset = Number.parseFloat(getComputedStyle(inner).getPropertyValue('--fc-offset')) || px('--fc-offset', 14);
+    const restAbs = rootRect.top + offset + scrollY; // coordenada de documento en reposo
+    // Coordenada de documento del tope; nunca por encima del reposo (contenido corto).
+    const stopAbs = Math.max(pageBottom + scrollY - BOTTOM_GAP - hostH, restAbs);
 
     if (rootRect.top + offset >= top) {
       next = 'rest';
-      abs = rootRect.top + offset + scrollY;
+      abs = restAbs;
     } else if (pageBottom - BOTTOM_GAP - hostH < top) {
       next = 'stop';
       abs = stopAbs;
@@ -82,7 +103,7 @@ const setup = (host) => {
 
     host.classList.toggle('is-float-fixed', next === 'fixed');
     if (next === 'fixed') {
-      host.style.top = '';
+      host.style.top = `${top}px`;
     } else {
       host.style.top = `${Math.round(abs)}px`;
     }

@@ -238,9 +238,14 @@ body.consis-float-card {
   // Opt-out de la columna: el widget vuelve a centrarse en toda la anchura del
   // contenedor (p. ej. las preguntas frecuentes del render, centradas en la
   // página). Clase CSS del widget: consis-fc-wide. Pasa por debajo de la tarjeta.
-  body.consis-float-card:not(.elementor-editor-active) [data-elementor-type="wp-page"] > .e-con.e-parent > .e-con-inner > .elementor-widget.consis-fc-wide {
+  // Las preguntas frecuentes lo llevan siempre: la tarjeta se detiene encima de ellas (problem.js).
+  body.consis-float-card:not(.elementor-editor-active) [data-elementor-type="wp-page"] > .e-con.e-parent > .e-con-inner > .elementor-widget.consis-fc-wide,
+  body.consis-float-card:not(.elementor-editor-active) [data-elementor-type="wp-page"] > .e-con.e-parent > .e-con-inner > .elementor-widget-consis-faq {
     max-width: none;
     margin-inline-end: calc((var(--fc-w) + var(--fc-gap)) * -1);
+    // Widgets con ancho propio (elementor-widget__width-initial: 100% de la columna reducida).
+    --container-widget-width: calc(100% + var(--fc-w) + var(--fc-gap));
+    width: calc(100% + var(--fc-w) + var(--fc-gap));
   }
 }
 

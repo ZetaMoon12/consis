@@ -68,6 +68,7 @@ final class Manager implements Service {
 		Widgets\Photo_Carousel\Photo_Carousel::class,
 		Widgets\Illustrated_Cards\Illustrated_Cards::class,
 		Widgets\Form\Form::class,
+		Widgets\Contact_Intro\Contact_Intro::class,
 	];
 
 	public function register(): void {

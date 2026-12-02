@@ -25,6 +25,9 @@ final class Form extends Widget_Base {
 	use Has_Theme_Color;
 	use Has_Reveal_Animation;
 
+	/** Variantes de estilo admitidas por el control `variant`. */
+	private const VARIANTS = [ 'card', 'dark', 'plain', 'outline' ];
+
 	protected function slug(): string {
 		return 'form';
 	}
@@ -82,9 +85,10 @@ final class Form extends Widget_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'card',
 				'options' => [
-					'card'  => esc_html__( 'Tarjeta blanca', 'consis-core' ),
-					'dark'  => esc_html__( 'Tarjeta oscura', 'consis-core' ),
-					'plain' => esc_html__( 'Sin tarjeta', 'consis-core' ),
+					'card'    => esc_html__( 'Tarjeta blanca', 'consis-core' ),
+					'dark'    => esc_html__( 'Tarjeta oscura', 'consis-core' ),
+					'plain'   => esc_html__( 'Sin tarjeta', 'consis-core' ),
+					'outline' => esc_html__( 'Tarjeta con borde degradado (Contacto)', 'consis-core' ),
 				],
 			]
 		);
@@ -123,7 +127,7 @@ final class Form extends Widget_Base {
 
 		return [
 			'html'    => $html,
-			'variant' => in_array( $settings['variant'] ?? '', [ 'card', 'dark', 'plain' ], true ) ? $settings['variant'] : 'card',
+			'variant' => in_array( $settings['variant'] ?? '', self::VARIANTS, true ) ? $settings['variant'] : 'card',
 			'anchor'  => sanitize_html_class( (string) ( $settings['anchor'] ?? '' ) ),
 		];
 	}

@@ -4,6 +4,7 @@
     "type": "page",
     "page_settings": {
         "consis_theme_color": "azul",
+        "consis_float_card": "yes",
         "template": "elementor_header_footer"
     },
     "content": [

@@ -73,6 +73,8 @@ falla). Se puede relanzar a mano desde Actions (*Run workflow*).
   `--c-accent`, `--c-accent-2`, `--c-accent-deep` y `--c-glow`.
 - **Fondos reutilizables** (Avanzado → Clases CSS de un contenedor):
   `bg-network`, `bg-dots`, `bg-dark-glow`, `bg-accent-deep`, `bg-surface`.
+  `bg-network--left` espeja la red a la izquierda y `bg-network--both` la pone
+  a los dos lados (Contacto); `--both` se usa junto con `bg-network`, no con `--left`.
 - **Fuente**: Outfit local (WOFF2, 400/600/700/800) en el grupo *Consis (local)*
   del selector de Elementor. Google Fonts está desactivado.
 - **Widgets** (desde la Fase 3): `src/Elementor/Widgets/<Nombre>/` con
@@ -106,10 +108,14 @@ servicios en `inc/Core` (Assets, Fonts, Layout, Performance, Entries).
 | `Content/Case_View.php` | Marcado del caso (widget Listado de casos y plantilla single). |
 | `Content/Seo.php` | Título/descripción/imagen/noindex por entrada, Open Graph, JSON-LD Organization + WebSite + BreadcrumbList (+ BlogPosting). |
 | `PostTypes/Layout.php` | CPT `consis_layout` (header/footer editables con Elementor). |
-| `Elementor/Widgets/*` | 35 widgets (Hero, FAQ, Tabs, Problema, Comparativa, Pasos, Cadena, Funcionalidades, Hub, Caso embebido, Listado de casos, Listado del blog, Tarjetas de recursos, Capas apiladas, Puzzle de módulos, Tarjeta destacada, Imagen con lista, Formulario, Globo, etc.). |
+| `Elementor/Widgets/*` | 40 widgets (Hero, FAQ, Tabs, Problema, Comparativa, Pasos, Cadena, Funcionalidades, Hub, Caso embebido, Listado de casos, Listado del blog, Tarjetas de recursos, Capas apiladas, Puzzle de módulos, Tarjeta destacada, Imagen con lista, Intro de contacto, Formulario, Globo, etc.). `Formulario` tiene variantes Tarjeta blanca, Tarjeta oscura, Sin tarjeta y Tarjeta con borde degradado (Contacto, `outline`). `Intro de contacto` (`consis-contact-intro`) muestra breadcrumb (automático, manual u oculto), etiqueta, imagen 586:235, título h1 y texto; sin animación por defecto y con la imagen en carga prioritaria (LCP). |
 | `assets/src/runtime` | `motion.js` (entradas con GSAP bajo demanda), `counter.js`, `lottie-loader.js` (Lottie y video de heros, incluido el alfa apilado para Safari). |
 | `assets/src/shared` | Módulos compartidos por varios widgets: `carousel.js` (Swiper con avance automático), `alpha-video.js` (video con alfa apilado, usado también por `icon-circles.js`), `path-motion.js` (trazo y bolas de Flow serpiente y de Steps 2×2/anillo/zigzag; estilos en `assets/src/scss/_path-motion.scss`). |
 | `src/Support/Inline_Video.php` | Ilustración animada de video con alfa fuera de `Has_Media`: resultados de casos (`Case_View.php`) y tarjetas de Funcionalidades. |
+
+**Página Contacto** (ID 69, `/contacto/`): una sola sección, con el widget
+*Intro de contacto* a la izquierda y el *Formulario* (variante `outline`) con el
+formulario *Agenda una consultoría*. No tiene hero, bloque de oficinas ni CTA.
 
 **Plugins de terceros**: Elementor (gratis), ACF (gratis), Fluent Forms,
 Safe SVG, WP Super Cache, FluentSMTP (sin configurar: queda para producción).
