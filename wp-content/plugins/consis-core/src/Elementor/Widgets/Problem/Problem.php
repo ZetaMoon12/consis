@@ -47,6 +47,23 @@ final class Problem extends Widget_Base {
 		return 'fade';
 	}
 
+	/**
+	 * Atributos data-motion como cadena HTML escapada, para repartirlos entre la
+	 * columna principal y la lateral cuando la raíz usa display: contents
+	 * (variante sticky): una raíz sin caja no se puede animar ni observar.
+	 *
+	 * @param array<string, mixed> $settings Ajustes del widget.
+	 */
+	public function motion_attributes_html( array $settings ): string {
+		$html = '';
+
+		foreach ( $this->motion_attributes( $settings ) as $name => $value ) {
+			$html .= ' ' . esc_attr( (string) $name ) . '="' . esc_attr( (string) $value ) . '"';
+		}
+
+		return $html;
+	}
+
 	protected function register_controls(): void {
 		$this->start_controls_section( 'section_main', [ 'label' => esc_html__( 'Columna principal', 'consis-core' ) ] );
 

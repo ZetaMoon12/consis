@@ -18,14 +18,14 @@
   }
 
   .c-globe__title {
-    margin: 0 0 0.6em;
+    margin: 0 auto 0.6em;
     font-size: fluid(52.2, 30);
     font-weight: 700;
     color: inherit;
   }
 
   .c-globe__subtitle {
-    margin: 0;
+    margin: 0 auto;
     font-size: fluid(20, 16);
     line-height: 1.3;
     color: inherit;
@@ -179,6 +179,10 @@
     opacity: var(--f, 0);
     scale: calc(0.3 + 0.7 * var(--f, 0));
   }
+
+  // "Cortar por abajo": solo la parte superior del globo, recortada por el borde del escenario.
+  // clip-path (y no overflow) para cortar solo por abajo: el brillo y las etiquetas de los lados no se recortan.
+  &--crop &__stage { overflow: visible; clip-path: inset(-30% -50% 0 -50%); }
 
   &--video &__metrics { top: 0; }
 

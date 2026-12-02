@@ -42,7 +42,8 @@
   .c-badges__pill {
     display: inline-flex;
     justify-content: center;
-    min-width: fluid(380, 200);
+    max-width: 100%;
+    min-width: min(#{fluid(380, 200)}, 100%);
     padding: 6px 18px;
     font-size: fluid(23, 14);
     font-weight: 400;

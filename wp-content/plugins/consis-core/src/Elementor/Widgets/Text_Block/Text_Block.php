@@ -86,6 +86,16 @@ final class Text_Block extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'subheads_style',
+			[
+				'label'        => esc_html__( 'Subtítulos (h3) del texto en negrita 20 px', 'consis-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'description'  => esc_html__( 'Los h3 dentro del texto se ven como subtítulo en negrita del tamaño del texto, separados ~40 px del bloque anterior (en vez de títulos grandes).', 'consis-core' ),
+				'return_value' => 'yes',
+			]
+		);
+
 		$this->end_controls_section();
 
 		// Ilustración opcional junto al texto (p. ej. flechas giratorias de Acsel Factory).

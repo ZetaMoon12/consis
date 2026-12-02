@@ -97,7 +97,7 @@
     "isDynamicEntry": true
   },
   "src/Elementor/Widgets/Badges/badges.scss": {
-    "file": "assets/widget-css-badges-Dgw7DiTF.css",
+    "file": "assets/widget-css-badges-DRTeaTDc.css",
     "name": "widget-css-badges",
     "names": [
       "widget-css-badges.css"
@@ -274,7 +274,7 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Globe/globe.scss": {
-    "file": "assets/widget-css-globe-_I3_YPbT.css",
+    "file": "assets/widget-css-globe-BeaCjbHs.css",
     "name": "widget-css-globe",
     "names": [
       "widget-css-globe.css"
@@ -298,7 +298,7 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Hero/hero.scss": {
-    "file": "assets/widget-css-hero-DAQADw2f.css",
+    "file": "assets/widget-css-hero-DpNq9gAf.css",
     "name": "widget-css-hero",
     "names": [
       "widget-css-hero.css"
@@ -386,7 +386,7 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Problem/problem.scss": {
-    "file": "assets/widget-css-problem-BjRFXU35.css",
+    "file": "assets/widget-css-problem-p3jfUPui.css",
     "name": "widget-css-problem",
     "names": [
       "widget-css-problem.css"
@@ -512,7 +512,7 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Text_Block/text-block.scss": {
-    "file": "assets/widget-css-text-block-BESHMheN.css",
+    "file": "assets/widget-css-text-block-B03cXGVx.css",
     "name": "widget-css-text-block",
     "names": [
       "widget-css-text-block.css"

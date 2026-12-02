@@ -18,6 +18,7 @@ use Consis\Core\Elementor\Traits\Has_Media;
 use Consis\Core\Elementor\Traits\Has_Reveal_Animation;
 use Consis\Core\Elementor\Traits\Has_Theme_Color;
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 
@@ -214,6 +215,56 @@ final class Hero extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'media_overlap',
+			[
+				'label'        => esc_html__( 'Medio sobresale del hero', 'consis-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'description'  => esc_html__( 'El fondo oscuro termina a la altura elegida del medio y el resto queda sobre la sección siguiente (que debe llevar relleno superior suficiente). Pensado para la disposición centrada.', 'consis-core' ),
+				'separator'    => 'before',
+				'return_value' => 'yes',
+			]
+		);
+
+		$this->add_responsive_control(
+			'media_overlap_pct',
+			[
+				'label'      => esc_html__( 'Parte del medio fuera del hero (%)', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ '%' ],
+				'range'      => [ '%' => [ 'min' => 0, 'max' => 100 ] ],
+				'default'    => [ 'unit' => '%', 'size' => 50 ],
+				'selectors'  => [ '{{WRAPPER}} .c-hero' => '--hero-overlap-pct: {{SIZE}};' ],
+				'condition'  => [ 'media_overlap' => 'yes' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'media_frame',
+			[
+				'label'       => esc_html__( 'Proporción del medio (ancho / alto)', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 0.5,
+				'max'         => 8,
+				'step'        => 0.01,
+				'default'     => 3.04,
+				'description' => esc_html__( 'Número, p. ej. 3.04 = 1200 × 395. Se usa para calcular cuánto sobresale el medio.', 'consis-core' ),
+				'selectors'   => [ '{{WRAPPER}} .c-hero' => '--hero-media-ratio: {{VALUE}};' ],
+				'condition'   => [ 'media_overlap' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'buttons_on_media',
+			[
+				'label'        => esc_html__( 'Botones sobre el borde inferior del medio', 'consis-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'description'  => esc_html__( 'Los botones se centran montados sobre el borde inferior del medio (la mitad dentro y la mitad fuera). Requiere "Medio sobresale del hero".', 'consis-core' ),
+				'return_value' => 'yes',
+				'condition'    => [ 'media_overlap' => 'yes' ],
+			]
+		);
+
 		$this->add_responsive_control(
 			'align',
 			[
@@ -320,7 +371,17 @@ final class Hero extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'breadcrumb_typography',
-				'selector' => '{{WRAPPER}} .c-hero__breadcrumb, {{WRAPPER}} .c-hero__label',
+				'selector' => '{{WRAPPER}} .c-hero__breadcrumb',
+				'global'   => [ 'default' => 'globals/typography?id=small' ],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'label_typography',
+				'label'    => esc_html__( 'Tipografía de la etiqueta de página', 'consis-core' ),
+				'selector' => '{{WRAPPER}} .c-hero__label',
 				'global'   => [ 'default' => 'globals/typography?id=small' ],
 			]
 		);
@@ -391,6 +452,27 @@ final class Hero extends Widget_Base {
 			]
 		);
 		$this->register_media_style( 'media', '{{WRAPPER}} .c-hero__media' );
+
+		$this->add_responsive_control(
+			'media_position',
+			[
+				'label'       => esc_html__( 'Encuadre del recorte', 'consis-core' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => 'center 3%',
+				'description' => esc_html__( 'object-position de la imagen cuando se recorta (ej. "center top", "50% 10%"). Vacío = centrado.', 'consis-core' ),
+				'selectors'   => [ '{{WRAPPER}} .c-hero__media img, {{WRAPPER}} .c-hero__media video' => 'object-position: {{VALUE}};' ],
+				'condition'   => [ 'media_type!' => 'none' ],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'      => 'media_border',
+				'selector'  => '{{WRAPPER}} .c-hero__media',
+				'condition' => [ 'media_type!' => 'none' ],
+			]
+		);
 		$this->end_controls_section();
 
 		$this->start_controls_section(

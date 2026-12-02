@@ -14,6 +14,9 @@ defined( 'ABSPATH' ) || exit;
 
 $consis_media = 'none' !== ( $settings['media_type'] ?? 'none' );
 $consis_cls   = [ 'c-text-block' ];
+if ( 'yes' === ( $settings['subheads_style'] ?? '' ) ) {
+	$consis_cls[] = 'c-text-block--subheads';
+}
 if ( $consis_media ) {
 	$consis_cls[] = 'c-text-block--media';
 	$consis_cls[] = 'start' === ( $settings['media_side'] ?? 'end' ) ? 'c-text-block--media-start' : 'c-text-block--media-end';

@@ -137,6 +137,65 @@
     margin-inline: auto;
   }
 
+  // ------------------------------------------------ Medio que sobresale del hero
+  // El fondo oscuro es la propia caja del hero, que termina a media foto: el
+  // medio lleva un margen inferior negativo (en % del ancho de su columna, que
+  // equivale a un % de su alto porque la proporción es fija) y el hero deja de
+  // recortar. El z-index lo pone por encima de la sección blanca siguiente.
+  // Con "botones sobre el medio" el botón comparte la celda del medio, alineado
+  // al borde inferior del medio, y se centra sobre él con translate.
+  &--overlap {
+    --hero-media-ratio: 3.04;
+    --hero-overlap-pct: 50;
+    --hero-overlap-mb: calc(-1% * var(--hero-overlap-pct) / var(--hero-media-ratio));
+
+    z-index: 2;
+    overflow: visible;
+  }
+
+  &--overlap &__inner { padding-bottom: 0; }
+
+  &--overlap &__grid { gap: 0; }
+
+  &--overlap &__content { margin-bottom: clamp(24px, 2.3vw, 44px); }
+
+  &--overlap &__title { margin-bottom: clamp(8px, 0.65vw, 12px); }
+
+  &--overlap &__subtitle { margin-bottom: 0; }
+
+  &--overlap &__content { max-width: none; }
+
+  &--overlap &__media {
+    max-width: 100%;
+    margin-bottom: var(--hero-overlap-mb);
+    overflow: hidden;
+    aspect-ratio: var(--hero-media-ratio);
+
+    img {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &--btn-over &__media { grid-row: 2; grid-column: 1; }
+
+  &--btn-over &__buttons {
+    position: relative;
+    z-index: 3;
+    grid-row: 2;
+    grid-column: 1;
+    align-self: end;
+    justify-self: center;
+    width: auto;
+    margin-bottom: var(--hero-overlap-mb);
+    translate: 0 50%;
+  }
+
+  &--btn-over &__btn {
+    flex: 0 0 auto;
+    padding: 0.5em 2.5em;
+  }
+
   // ------------------------------------------------ Fondo claro
   &.c-bg--light &__title { color: var(--c-navy, #203669); }
   &.c-bg--light &__subtitle { color: var(--c-navy, #203669); }
@@ -148,12 +207,57 @@
     &__grid { grid-template-columns: minmax(0, 1fr); }
     &--reverse &__content { order: 0; }
     &__media { max-width: min(520px, 100%); margin-inline: auto; }
+
+    // Con medio: etiqueta, título, párrafo, medio y, debajo del medio, los botones
+    // (maqueta móvil). `display: contents` deja a los hijos de .c-hero__content
+    // como ítems de la rejilla y `order` mueve los botones tras el medio sin
+    // duplicar HTML. Sin medio no se aplica y los botones siguen bajo el párrafo.
+    &--has-media &__grid {
+      gap: 0;
+      text-align: var(--hero-align);
+    }
+
+    &--has-media &__content { display: contents; }
+    &--has-media &__subtitle { margin-bottom: var(--sp-5, 24px); }
+    &--has-media &__media { order: 1; }
+
+    &--has-media &__buttons {
+      order: 2;
+      margin-top: var(--sp-6, 32px);
+    }
+
+    // Variante con el medio sobresaliendo: conserva su maqueta de escritorio
+    // (texto, medio y botón sobre el borde inferior del medio).
+    &--overlap#{&}--has-media &__content { display: flex; }
+    &--overlap#{&}--has-media &__media { max-width: 100%; }
+    &--overlap#{&}--has-media &__subtitle { margin-bottom: 0; }
+    &--btn-over#{&}--has-media &__buttons { margin: 0 0 var(--hero-overlap-mb); }
   }
 
   @include mobile {
     &__top { margin-bottom: 28px; }
     &__label { display: none; }
     &__buttons { width: 100%; }
+
+    // En móvil el título fluye solo (sin saltos forzados) cuando el medio sobresale.
+    &--overlap &__title br { display: none; }
+
+    // Con medio, los dos botones van en una sola fila; si no caben, se
+    // achican y el texto puede partirse antes que desbordar la pantalla.
+    &--has-media &__buttons {
+      flex-wrap: nowrap;
+      gap: var(--sp-2, 8px);
+    }
+
+    &--has-media &__btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0.7em 0.6em;
+      font-size: clamp(12.5px, 3.5vw, 15px);
+      white-space: normal;
+    }
+
+    &--btn-over#{&}--has-media &__btn { flex: 0 0 auto; }
   }
 }
 

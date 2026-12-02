@@ -45,7 +45,7 @@ $consis_lonlat = static function ( float $x, float $y ) use ( $consis_map_w, $co
 	return [ round( $lon, 2 ), round( max( -85, min( 85, $lat ) ), 2 ) ];
 };
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-globe', $consis_video ? 'c-globe--video' : '' ], $settings, $consis_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-globe', $consis_video ? 'c-globe--video' : '', 'yes' === ( $settings['crop'] ?? '' ) ? 'c-globe--crop' : '' ], $settings, $consis_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="c-globe__head">
 		<?php
 		$widget->render_heading( 'title', 'c-globe__title', $settings );

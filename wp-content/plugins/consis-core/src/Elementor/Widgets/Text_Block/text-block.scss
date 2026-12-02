@@ -23,6 +23,28 @@
   }
 }
 
+// Botón dentro del texto (Consis University): Bold 17.5.
+.c-text-block__text .c-btn {
+  font-size: fluid(17.5, 15);
+  font-weight: 700;
+}
+
+// Subtítulos h3 dentro del texto (Certificaciones y alianzas): Bold 20, pegados a su
+// párrafo y con ~40 px de aire respecto al bloque anterior.
+.c-text-block--subheads .c-text-block__text {
+  h3 {
+    margin: 2em 0 0;
+    font-size: fluid(20, 16);
+    font-weight: 700;
+    line-height: 1.2;
+    color: inherit;
+
+    &:first-child { margin-top: 0; }
+  }
+
+  h3 + p { margin-top: 0; }
+}
+
 // Con ilustración opcional: texto + medio en dos columnas (una sola en móvil).
 .c-text-block--media {
   display: grid;

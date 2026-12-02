@@ -97,6 +97,23 @@ final class Case_Cards extends Widget_Base {
 			]
 		);
 
+		$ov = new Repeater();
+		$ov->add_control( 'case_id', [ 'label' => esc_html__( 'Caso', 'consis-core' ), 'type' => Controls_Manager::SELECT2, 'label_block' => true, 'options' => \Consis\Core\Content\Repository::case_options() ] );
+		$ov->add_control( 'color_1', [ 'label' => esc_html__( 'Color 1', 'consis-core' ), 'type' => Controls_Manager::COLOR ] );
+		$ov->add_control( 'color_2', [ 'label' => esc_html__( 'Color 2', 'consis-core' ), 'type' => Controls_Manager::COLOR ] );
+
+		$this->add_control(
+			'color_overrides',
+			[
+				'label'       => esc_html__( 'Colores propios de esta sección', 'consis-core' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $ov->get_controls(),
+				'title_field' => '{{{ case_id }}}',
+				'description' => esc_html__( 'Opcional: sustituye el color del caso solo en esta sección (el caso y su página mantienen el suyo).', 'consis-core' ),
+				'condition'   => [ 'source' => 'query' ],
+			]
+		);
+
 		$repeater = new Repeater();
 		$repeater->add_control( 'eyebrow', [ 'label' => esc_html__( 'Cliente · país', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Cliente · País' ] );
 		$repeater->add_control( 'title', [ 'label' => esc_html__( 'Titular', 'consis-core' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2 ] );
@@ -172,6 +189,12 @@ final class Case_Cards extends Widget_Base {
 				$cases = array_slice( $cases, 0, max( 1, (int) ( $settings['query_count'] ?? 3 ) ) );
 			}
 			$page = get_page_by_path( 'plataforma/casos-de-exito' );
+			$over = [];
+			foreach ( (array) ( $settings['color_overrides'] ?? [] ) as $o ) {
+				if ( ! empty( $o['case_id'] ) && sanitize_hex_color( (string) ( $o['color_1'] ?? '' ) ) && sanitize_hex_color( (string) ( $o['color_2'] ?? '' ) ) ) {
+					$over[ (int) $o['case_id'] ] = [ $o['color_1'], $o['color_2'] ];
+				}
+			}
 			foreach ( $cases as $case ) {
 				$cards[] = [
 					'_id'     => 'p' . $case['id'],
@@ -179,8 +202,8 @@ final class Case_Cards extends Widget_Base {
 					'title'   => $case['card_title'] ?: $case['headline'],
 					'text'    => $case['summary'],
 					'url'     => $page ? get_permalink( $page ) . '#case-' . $case['slug'] : $case['url'],
-					'c1'      => $case['color_1'],
-					'c2'      => $case['color_2'],
+					'c1'      => $over[ $case['id'] ][0] ?? $case['color_1'],
+					'c2'      => $over[ $case['id'] ][1] ?? $case['color_2'],
 				];
 			}
 		} else {

@@ -17,8 +17,17 @@ $consis_layout = 'centered' === ( $settings['layout'] ?? 'split' ) ? 'centered' 
 $consis_bg     = in_array( $settings['background'] ?? 'dark', [ 'dark', 'deep', 'light', 'none' ], true ) ? $settings['background'] : 'dark';
 $consis_label  = trim( (string) ( $settings['page_label'] ?? '' ) );
 $consis_media  = 'none' !== ( $settings['media_type'] ?? 'none' );
+$consis_over   = $consis_media && 'yes' === ( $settings['media_overlap'] ?? '' );
+$consis_btn_on = $consis_over && 'yes' === ( $settings['buttons_on_media'] ?? '' );
+$consis_btns   = '' !== trim( (string) ( $settings['btn1_text'] ?? '' ) . (string) ( $settings['btn2_text'] ?? '' ) );
+$consis_render_buttons = static function () use ( $widget, $settings ): void {
+	echo '<div class="c-hero__buttons c-btns">';
+	$widget->render_button( 'btn1', 'c-hero__btn c-hero__btn--1', $settings );
+	$widget->render_button( 'btn2', 'c-hero__btn c-hero__btn--2', $settings );
+	echo '</div>';
+};
 ?>
-<section <?php echo $widget->root_attributes( [ 'c-hero', 'c-hero--' . $consis_layout, 'c-bg--' . $consis_bg, 'yes' === ( $settings['reverse'] ?? '' ) ? 'c-hero--reverse' : '', $consis_media ? 'c-hero--has-media' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section <?php echo $widget->root_attributes( [ 'c-hero', 'c-hero--' . $consis_layout, 'c-bg--' . $consis_bg, 'yes' === ( $settings['reverse'] ?? '' ) ? 'c-hero--reverse' : '', $consis_media ? 'c-hero--has-media' : '', $consis_over ? 'c-hero--overlap' : '', $consis_btn_on && $consis_btns ? 'c-hero--btn-over' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="c-hero__inner">
 		<?php if ( $crumbs || '' !== $consis_label ) : ?>
 			<div class="c-hero__top">
@@ -52,17 +61,30 @@ $consis_media  = 'none' !== ( $settings['media_type'] ?? 'none' );
 				<?php $widget->render_heading( 'title', 'c-hero__title', $settings ); ?>
 				<?php $widget->render_heading( 'subtitle', 'c-hero__subtitle', $settings ); ?>
 
-				<?php if ( '' !== trim( (string) ( $settings['btn1_text'] ?? '' ) . (string) ( $settings['btn2_text'] ?? '' ) ) ) : ?>
-					<div class="c-hero__buttons c-btns">
-						<?php
-						$widget->render_button( 'btn1', 'c-hero__btn c-hero__btn--1', $settings );
-						$widget->render_button( 'btn2', 'c-hero__btn c-hero__btn--2', $settings );
-						?>
-					</div>
+				<?php if ( $consis_btns && ! $consis_btn_on ) : ?>
+					<?php $consis_render_buttons(); ?>
 				<?php endif; ?>
 			</div>
 
-			<?php $widget->render_media( 'media', 'c-hero__media', $settings ); ?>
+			<?php
+			if ( $consis_over ) {
+				// Medio más ancho que la columna por defecto: que el navegador elija una imagen acorde.
+				$consis_sizes = static function ( $attr ) {
+					if ( is_array( $attr ) ) {
+						$attr['sizes'] = '(max-width: 1248px) 100vw, 1200px';
+					}
+					return $attr;
+				};
+				add_filter( 'wp_get_attachment_image_attributes', $consis_sizes, 100 );
+				$widget->render_media( 'media', 'c-hero__media', $settings );
+				remove_filter( 'wp_get_attachment_image_attributes', $consis_sizes, 100 );
+			} else {
+				$widget->render_media( 'media', 'c-hero__media', $settings );
+			}
+			?>
+			<?php if ( $consis_btns && $consis_btn_on ) : ?>
+				<?php $consis_render_buttons(); ?>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>

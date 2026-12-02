@@ -81,6 +81,31 @@ final class Badges extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'pills_gap',
+			[
+				'label'      => esc_html__( 'Separación vertical entre píldoras', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-badges__pills' => 'row-gap: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_control(
+			'pills_equal',
+			[
+				'label'        => esc_html__( 'Píldoras del ancho de la columna', 'consis-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'description'  => esc_html__( 'Todas las píldoras ocupan el ancho disponible (el texto largo se parte en vez de cortarse). Úsalo con 1 columna.', 'consis-core' ),
+				'return_value' => 'yes',
+				'selectors'    => [
+					'{{WRAPPER}} .c-badges__pills' => 'grid-template-columns: minmax(0, 1fr);',
+					'{{WRAPPER}} .c-badges__pill'  => 'width: 100%; min-width: 0; padding-inline: 10px;',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_media', [ 'label' => esc_html__( 'Imagen', 'consis-core' ) ] );

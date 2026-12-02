@@ -203,6 +203,27 @@ final class Globe extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'crop',
+			[
+				'label'        => esc_html__( 'Cortar el globo por abajo', 'consis-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'description'  => esc_html__( 'Oculta lo que sobra de "Parte visible del globo": solo se ve la mitad superior, cortada por el borde inferior (como en el diseño). Quita el relleno inferior del contenedor para que el corte coincida con el borde de la sección.', 'consis-core' ),
+				'return_value' => 'yes',
+			]
+		);
+
+		$this->add_responsive_control(
+			'head_width',
+			[
+				'label'      => esc_html__( 'Ancho del bloque de título', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'custom' ],
+				'range'      => [ 'px' => [ 'min' => 280, 'max' => 1400 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-globe__head' => 'max-width: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
 		$this->end_controls_section();
 
 		// Estilo.

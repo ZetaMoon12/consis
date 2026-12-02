@@ -115,3 +115,49 @@
     &__side { max-width: 420px; }
   }
 }
+
+// ---------------------------------------------------------------- Lateral fijo a toda la sección
+// El aside debe acompañar a TODOS los widgets hermanos del contenedor, pero un
+// sticky solo se mueve dentro de su bloque contenedor. Por eso, en escritorio y
+// fuera del editor, el contenedor padre pasa a ser una rejilla (contenido | lateral)
+// y el widget "se disuelve" (display: contents) para que su columna principal y su
+// aside sean celdas de esa rejilla; el aside ocupa todas las filas. Depende solo
+// de la clase c-problem--sticky, no de ningún data-id.
+@include desktop {
+  body:not(.elementor-editor-active) :is(.e-con-inner, .e-con):has(> .elementor-widget > .c-problem--sticky:not(.c-problem--no-side)) {
+    --problem-gap: clamp(32px, 6vw, 96px);
+    --problem-stack: var(--row-gap, var(--gap, 20px));
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-flow: row;
+    align-items: start;
+    column-gap: var(--problem-gap);
+    row-gap: 0; // el hueco entre filas pasa a margen para que el aside no sume huecos al abarcar filas vacías
+
+    > * {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    > * + * { margin-top: var(--problem-stack); }
+
+    > .elementor-widget:has(> .c-problem--sticky:not(.c-problem--no-side)) {
+      display: contents;
+
+      > .c-problem--sticky {
+        display: contents;
+
+        > .c-problem__main { grid-column: 1; grid-row: 1; }
+
+        > .c-problem__side {
+          grid-column: 2;
+          grid-row: 1 / span 99;
+          align-self: start;
+          width: var(--problem-side, 300px);
+          max-width: none;
+        }
+      }
+    }
+  }
+}
