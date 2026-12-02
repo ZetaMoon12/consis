@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 $consis_items    = is_array( $settings['items'] ?? null ) ? $settings['items'] : [];
 $consis_carousel = 'carousel' === ( $settings['layout'] ?? 'grid' );
-$consis_variant  = in_array( $settings['variant'] ?? 'illustration', [ 'illustration', 'photo', 'horizontal', 'text' ], true ) ? $settings['variant'] : 'illustration';
+$consis_variant  = in_array( $settings['variant'] ?? 'illustration', [ 'illustration', 'photo', 'horizontal', 'text', 'outline' ], true ) ? $settings['variant'] : 'illustration';
 if ( ! $consis_items ) {
 	return;
 }
@@ -51,6 +51,9 @@ $consis_extra = $consis_carousel ? [ 'data-consis-carousel' => (string) wp_json_
 							<span class="c-features__media">
 								<?php echo wp_get_attachment_image( (int) $consis_item['image']['id'], 'medium_large', false, [ 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(max-width: 767px) 90vw, 400px' ] ); ?>
 							</span>
+						<?php endif; ?>
+						<?php if ( 'outline' === $consis_variant ) : ?>
+							<svg class="c-features__check" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="c-feat-ck-<?php echo esc_attr( $widget->get_id() ); ?>" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18376d"/><stop offset="1" stop-color="#4a7fc4"/></linearGradient></defs><circle cx="24" cy="24" r="20.5" fill="none" stroke="url(#c-feat-ck-<?php echo esc_attr( $widget->get_id() ); ?>)" stroke-width="3"/><path d="M14.5 24.5l6.5 6.5 12.5-13" fill="none" stroke="url(#c-feat-ck-<?php echo esc_attr( $widget->get_id() ); ?>)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 						<?php endif; ?>
 						<span class="c-features__body">
 						<span class="c-features__title"><?php echo esc_html( (string) ( $consis_item['title'] ?? '' ) ); ?></span>

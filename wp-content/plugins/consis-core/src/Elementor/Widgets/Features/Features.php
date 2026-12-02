@@ -121,6 +121,7 @@ final class Features extends Widget_Base {
 					'photo'        => esc_html__( 'Foto a sangre + título y texto', 'consis-core' ),
 					'horizontal'   => esc_html__( 'Imagen a la izquierda, texto a la derecha', 'consis-core' ),
 					'text'         => esc_html__( 'Solo texto (tarjeta con borde)', 'consis-core' ),
+					'outline'      => esc_html__( 'Solo texto con borde en degradado azul y check (diseño de las internas de Servicios)', 'consis-core' ),
 				],
 			]
 		);

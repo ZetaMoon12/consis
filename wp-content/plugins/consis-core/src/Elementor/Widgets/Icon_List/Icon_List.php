@@ -196,6 +196,58 @@ final class Icon_List extends Widget_Base {
 			]
 		);
 
+		// Tarjeta oscura: medidas del diseño de las internas de Servicios (todo opcional; vacío = sin cambios).
+		$this->add_responsive_control(
+			'card_indent',
+			[
+				'label'       => esc_html__( 'Tarjeta: sangría del contenido (% del ancho)', 'consis-core' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ '%' ],
+				'range'       => [ '%' => [ 'min' => 0, 'max' => 60 ] ],
+				'description' => esc_html__( 'Desplaza el título y la lista hacia la derecha (tarjeta sin ilustración).', 'consis-core' ),
+				'selectors'   => [
+					'{{WRAPPER}} .c-icon-list--card:not(.c-icon-list--has-media) .c-icon-list__title, {{WRAPPER}} .c-icon-list--card:not(.c-icon-list--has-media) .c-icon-list__layout' => 'margin-left: {{SIZE}}{{UNIT}};',
+				],
+				'condition'   => [ 'variant' => 'card' ],
+				'separator'   => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_padding',
+			[
+				'label'      => esc_html__( 'Tarjeta: relleno', 'consis-core' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list--card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'condition'  => [ 'variant' => 'card' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_min_height',
+			[
+				'label'      => esc_html__( 'Tarjeta: altura mínima', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 900 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list--card' => 'min-height: {{SIZE}}{{UNIT}};' ],
+				'condition'  => [ 'variant' => 'card' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_radius',
+			[
+				'label'      => esc_html__( 'Tarjeta: radio de las esquinas', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 90 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-icon-list--card' => 'border-radius: {{SIZE}}{{UNIT}};' ],
+				'condition'  => [ 'variant' => 'card' ],
+			]
+		);
+
 		$this->end_controls_section();
 
 		// Estilo.
@@ -210,7 +262,7 @@ final class Icon_List extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
-		$this->register_heading_style( 'title', '{{WRAPPER}} .c-icon-list__title', [ 'typography' => 'h3' ] );
+		$this->register_heading_style( 'title', '{{WRAPPER}} .c-icon-list__title', [ 'typography' => 'h3', 'align' => true ] );
 		$this->end_controls_section();
 
 		$this->start_controls_section(

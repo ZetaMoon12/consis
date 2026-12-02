@@ -199,6 +199,10 @@ final class Stats extends Widget_Base {
 			]
 		);
 
+		$this->add_control( 'border_grad', [ 'label' => esc_html__( 'Borde con degradado (izquierda a derecha)', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'description' => esc_html__( 'Diseño de Servicios: borde de 2 px que va de azul oscuro a azul claro.', 'consis-core' ) ] );
+		$this->add_control( 'border_grad_from', [ 'label' => esc_html__( 'Borde: color izquierdo', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} .c-stats' => '--stats-bg-from: {{VALUE}};' ], 'condition' => [ 'border_grad' => 'yes' ] ] );
+		$this->add_control( 'border_grad_to', [ 'label' => esc_html__( 'Borde: color derecho', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} .c-stats' => '--stats-bg-to: {{VALUE}};' ], 'condition' => [ 'border_grad' => 'yes' ] ] );
+
 		$this->register_card_style( 'item', '{{WRAPPER}} .c-stats__item', [ 'hover' => false ] );
 
 		$this->end_controls_section();

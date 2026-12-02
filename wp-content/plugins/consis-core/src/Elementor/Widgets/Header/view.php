@@ -69,6 +69,21 @@ $consis_columns = static function ( array $tree ) use ( $consis_is_current ): vo
 		<?php
 	}
 };
+
+/**
+ * Enlace "Ver todo" al final del panel de un ítem con enlace propio.
+ *
+ * @param array<string, mixed> $item Ítem del menú principal.
+ */
+$consis_all = static function ( array $item ): void {
+	if ( empty( $item['panel']['link'] ) || '' === $item['url'] ) {
+		return;
+	}
+	$label = '' !== $item['panel']['all'] ? $item['panel']['all'] : $item['title'];
+	?>
+	<p class="c-header__mega-all"><a class="c-header__mega-all-link" href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $label ); ?><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h12M9 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
+	<?php
+};
 ?>
 <div <?php echo $widget->root_attributes( $consis_classes, $settings, [ 'data-consis-header' => '' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="c-header__bar">
@@ -89,13 +104,21 @@ $consis_columns = static function ( array $tree ) use ( $consis_is_current ): vo
 						<?php foreach ( $items as $consis_i => $consis_item ) : ?>
 							<li class="c-header__item<?php echo $consis_item['panel'] ? ' has-mega' : ''; ?><?php echo $consis_item['active'] ? ' is-active' : ''; ?>">
 								<?php if ( $consis_item['panel'] ) : ?>
-									<button type="button" class="c-header__link" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid . '-mega-' . $consis_i ); ?>">
-										<?php echo esc_html( $consis_item['title'] ); ?>
-										<svg class="c-header__chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-									</button>
+									<?php if ( $consis_item['panel']['link'] ) : ?>
+										<a class="c-header__link" href="<?php echo esc_url( $consis_item['url'] ); ?>" aria-haspopup="true" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid . '-mega-' . $consis_i ); ?>" data-mega-link<?php echo $consis_item['active'] ? ' aria-current="page"' : ''; ?>>
+											<?php echo esc_html( $consis_item['title'] ); ?>
+											<svg class="c-header__chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+										</a>
+									<?php else : ?>
+										<button type="button" class="c-header__link" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid . '-mega-' . $consis_i ); ?>">
+											<?php echo esc_html( $consis_item['title'] ); ?>
+											<svg class="c-header__chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+										</button>
+									<?php endif; ?>
 									<div class="c-header__mega" id="<?php echo esc_attr( $uid . '-mega-' . $consis_i ); ?>" hidden>
 										<div class="c-header__mega-inner" style="--mega-cols: <?php echo (int) $consis_item['panel']['columns']; ?>">
 											<?php $consis_columns( $consis_item['panel']['tree'] ); ?>
+											<?php $consis_all( $consis_item ); ?>
 										</div>
 									</div>
 								<?php else : ?>
@@ -126,13 +149,23 @@ $consis_columns = static function ( array $tree ) use ( $consis_is_current ): vo
 				<?php foreach ( $items as $consis_i => $consis_item ) : ?>
 					<?php if ( $consis_item['panel'] ) : ?>
 						<li class="c-header__acc">
-							<button type="button" class="c-header__drawer-link c-header__acc-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid . '-acc-' . $consis_i ); ?>">
-								<?php echo esc_html( $consis_item['title'] ); ?>
-								<svg class="c-header__chev" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 1l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-							</button>
+							<?php if ( $consis_item['panel']['link'] ) : ?>
+								<div class="c-header__acc-row">
+									<a class="c-header__drawer-link" href="<?php echo esc_url( $consis_item['url'] ); ?>"<?php echo $consis_item['active'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $consis_item['title'] ); ?></a>
+									<button type="button" class="c-header__acc-toggle c-header__acc-arrow" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid . '-acc-' . $consis_i ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: item */ __( 'Mostrar accesos de %s', 'consis-core' ), $consis_item['title'] ) ); ?>">
+										<svg class="c-header__chev" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 1l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+									</button>
+								</div>
+							<?php else : ?>
+								<button type="button" class="c-header__drawer-link c-header__acc-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid . '-acc-' . $consis_i ); ?>">
+									<?php echo esc_html( $consis_item['title'] ); ?>
+									<svg class="c-header__chev" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 1l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+								</button>
+							<?php endif; ?>
 							<div class="c-header__acc-panel" id="<?php echo esc_attr( $uid . '-acc-' . $consis_i ); ?>">
 								<div class="c-header__acc-inner">
 									<?php $consis_columns( $consis_item['panel']['tree'] ); ?>
+									<?php $consis_all( $consis_item ); ?>
 								</div>
 							</div>
 						</li>

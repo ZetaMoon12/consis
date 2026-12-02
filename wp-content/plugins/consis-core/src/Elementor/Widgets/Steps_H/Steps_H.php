@@ -90,6 +90,48 @@ final class Steps_H extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'bar_width',
+			[
+				'label'      => esc_html__( 'Ancho de las barras cerradas', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 40, 'max' => 160 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-steps-h' => '--steps-bar: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'bars_gap',
+			[
+				'label'      => esc_html__( 'Separación entre barras', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-steps-h' => 'gap: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'bars_radius',
+			[
+				'label'      => esc_html__( 'Radio de las barras', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-steps-h__item' => 'border-radius: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_control(
+			'mobile_numbers_only',
+			[
+				'label'       => esc_html__( 'Móvil: barras cerradas solo con el número', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'description' => esc_html__( 'En móvil las barras cerradas muestran solo el número (el título sigue disponible para lectores de pantalla).', 'consis-core' ),
+			]
+		);
+
+		$this->add_responsive_control(
 			'max_width',
 			[
 				'label'      => esc_html__( 'Ancho máximo', 'consis-core' ),

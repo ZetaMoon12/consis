@@ -29,7 +29,7 @@ $consis_vars   = sprintf(
 );
 $consis_auto = 'yes' === ( $settings['autoplay'] ?? '' ) ? (string) max( 1000, (int) ( $settings['interval'] ?? 3500 ) ) : '0';
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-steps-h-wrap' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-steps-h-wrap', 'yes' === ( $settings['mobile_numbers_only'] ?? '' ) ? 'c-steps-h-wrap--m-nums' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_heading( 'title', 'c-steps-h__heading', $settings ); ?>
 	<ol class="c-steps-h" style="<?php echo esc_attr( $consis_vars ); ?>" data-consis-steps-h="<?php echo esc_attr( $consis_auto ); ?>">
 		<?php foreach ( $consis_steps as $consis_i => $consis_step ) : ?>

@@ -127,6 +127,23 @@ final class Header extends Widget_Base {
 				'default' => 3,
 			]
 		);
+		$repeater->add_control(
+			'link_parent',
+			[
+				'label'       => esc_html__( 'El ítem también es un enlace', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'description' => esc_html__( 'Escritorio: el clic navega a la URL del ítem y el hover/foco abre el panel. Mobile: el texto es enlace y una flecha aparte abre el acordeón. Añade "Ver todo" al final del panel.', 'consis-core' ),
+			]
+		);
+		$repeater->add_control(
+			'all_label',
+			[
+				'label'     => esc_html__( 'Texto de "Ver todo"', 'consis-core' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => 'Ver todos los recursos',
+				'condition' => [ 'link_parent' => 'yes' ],
+			]
+		);
 
 		$this->add_control(
 			'megas',
@@ -428,6 +445,8 @@ final class Header extends Widget_Base {
 				$panels[ mb_strtolower( $title ) ] = [
 					'tree'    => Menus::tree( $menu ),
 					'columns' => max( 1, min( 5, (int) ( $mega['columns'] ?? 3 ) ) ),
+					'link'    => 'yes' === ( $mega['link_parent'] ?? '' ),
+					'all'     => trim( (string) ( $mega['all_label'] ?? '' ) ),
 				];
 			}
 		}

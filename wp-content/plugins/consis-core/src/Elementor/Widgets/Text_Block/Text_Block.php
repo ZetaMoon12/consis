@@ -118,7 +118,7 @@ final class Text_Block extends Widget_Base {
 
 		$this->start_controls_section( 'section_style', [ 'label' => esc_html__( 'Textos', 'consis-core' ), 'tab' => Controls_Manager::TAB_STYLE ] );
 
-		$this->register_heading_style( 'title', '{{WRAPPER}} .c-text-block__title', [ 'typography' => 'h3' ] );
+		$this->register_heading_style( 'title', '{{WRAPPER}} .c-text-block__title', [ 'typography' => 'h3', 'align' => true ] );
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),

@@ -116,6 +116,24 @@
   &--tiles &__link { margin-top: auto; font-size: fluid(20, 16); font-weight: 700; }
   &--tiles &__card { gap: fluid(10, 8); }
 
+  // Mosaicos planos (diseño de Servicios): degradado horizontal sin sombra, título y texto 17 px,
+  // enlace al pie.
+  &--flat &__grid { gap: fluid(30, 16); }
+
+  &--flat &__card {
+    gap: fluid(14, 10);
+    min-height: 0;
+    padding: fluid(40, 24) fluid(27, 22) fluid(36, 22);
+    background: linear-gradient(90deg, var(--res-1) 0%, var(--res-2) 100%);
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: fluid(20, 16);
+    box-shadow: none;
+  }
+
+  &--flat &__title { font-size: fluid(17, 16); font-weight: 600; }
+  &--flat &__text { flex: 1; margin-top: fluid(8, 4); font-size: fluid(17, 16); line-height: 1.22; }
+  &--flat &__link { margin-top: fluid(34, 20); font-size: fluid(17, 16); font-weight: 600; }
+
   // Resaltado secuencial (diseño AE): mosaicos blancos que se tiñen de uno en uno.
   // En reposo (y sin movimiento) quedan blancos; `.is-lit` lo pone resource-cards.js.
   &--cycle &__card {
@@ -264,3 +282,187 @@
 .c-res .c-res__img,
 .c-res .c-res__thumb { height: 100%; max-width: none; }
 .c-res .c-res__thumb { height: 170px; }
+
+// ---------------------------------------------------------------- Apilado 3D (Reportes)
+// Carrusel de tarjetas apiladas: la activa (data-pos 0) al frente, más grande y con degradado; las
+// vecinas (±1) detrás a los lados, más pequeñas y oscuras, tapadas en parte por la activa. Al cambiar,
+// cada tarjeta viaja a su nueva posición con translate/scale/rotateY en perspectiva y el z-index hace
+// que la siguiente "se ponga encima" de la anterior. Escritorio: lado a lado; móvil: columna vertical.
+// El movimiento va en `.c-res__card` (el `.c-res__item` lo usa la animación de entrada).
+.c-res--stack3d {
+  --stk-side: #073650;
+  --stk-from: #0a4f7c;
+  --stk-to: #00a8e3;
+  --stk-gap: #{fluid(24, 16)};
+  --stk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --stk-dur: 720ms;
+
+  // Ancho del diseño (1200 px a 1920): el widget puede acotarse con "Ancho máximo".
+  max-width: 1200px;
+  container-type: inline-size;
+
+  .c-res__stage {
+    position: relative;
+    padding-block: 4px;
+    overflow-x: clip;
+    outline-offset: 6px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+
+    &:focus-visible { outline: 3px solid var(--c-accent-2, #4fc8e4); border-radius: 24px; }
+  }
+
+  .c-res__stack {
+    display: grid;
+    margin: 0;
+    padding: 0;
+  }
+
+  .c-res__item {
+    position: relative;
+    z-index: 1;
+    display: block;
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: 48.8%;
+    cursor: pointer;
+
+    &[data-pos='0'] { z-index: 3; cursor: default; }
+    &[data-pos='1'],
+    &[data-pos='-1'] { z-index: 2; }
+  }
+
+  .c-res__card {
+    --x: 0%;
+    --y: 0px;
+    --z: 0px;
+    --s: 1;
+    --r: 0deg;
+
+    position: relative;
+    isolation: isolate;
+    gap: fluid(14, 8);
+    justify-content: flex-start;
+    height: auto;
+    aspect-ratio: 586 / 290;
+    padding: fluid(40, 16) fluid(120, 18) fluid(30, 14) fluid(70, 18);
+    overflow: hidden;
+    color: #fff;
+    background: var(--stk-side);
+    border: 2px solid color-mix(in srgb, var(--stk-to) 38%, var(--stk-side));
+    border-radius: fluid(30, 18);
+    box-shadow: 0 10px 24px rgb(2 12 24 / 18%);
+    transform: perspective(1800px) translate3d(var(--x), var(--y), var(--z)) rotateY(var(--r)) scale(var(--s));
+    transition:
+      transform var(--stk-dur) var(--stk-ease),
+      box-shadow var(--stk-dur) var(--stk-ease),
+      border-color var(--stk-dur) ease,
+      opacity calc(var(--stk-dur) * 0.7) ease;
+
+    // Degradado de la activa: se funde por encima del color liso de las vecinas.
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: '';
+      background: linear-gradient(95deg, var(--stk-from) 0%, var(--stk-to) 100%);
+      opacity: 0;
+      transition: opacity var(--stk-dur) ease;
+    }
+  }
+
+  .c-res__title { font-size: fluid(22.5, 16); line-height: 1.2; color: #fff; }
+  .c-res__year { display: block; }
+  .c-res__text { flex: 0 1 auto; margin-top: fluid(26, 8); font-size: fluid(25, 14.5); line-height: 1.1; color: #fff; }
+  .c-res__link { margin-top: auto; font-size: fluid(22, 15); font-weight: 700; color: #fff; }
+
+  // Posiciones (la rotación gira la cara hacia el centro: borde interior más lejos).
+  .c-res__item[data-pos='0'] .c-res__card {
+    background: var(--stk-side);
+    border-color: color-mix(in srgb, #fff 75%, var(--stk-to));
+    box-shadow: 0 22px 46px rgb(0 18 36 / 34%), 0 0 40px color-mix(in srgb, var(--stk-to) 28%, transparent);
+
+    &::before { opacity: 1; }
+  }
+
+  .c-res__item[data-pos='-1'] .c-res__card { --x: -58.6%; --z: -40px; --s: 0.9; --r: 7deg; }
+  .c-res__item[data-pos='1'] .c-res__card { --x: 58.6%; --z: -40px; --s: 0.9; --r: -7deg; }
+
+  // Cualquier otra posición (con más de 3 tarjetas) queda oculta detrás de la activa.
+  .c-res__item:not([data-pos='0'], [data-pos='1'], [data-pos='-1']) {
+    pointer-events: none;
+
+    .c-res__card { --z: -120px; --s: 0.8; opacity: 0; }
+  }
+
+  // Enlace: toda la tarjeta activa es clicable; en las vecinas el clic solo las trae al frente.
+  .c-res__item:not([data-pos='0']) .c-res__link { pointer-events: none; }
+
+  .c-res__link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 6px; }
+
+  .c-res__nav {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: fluid(36, 22);
+  }
+
+  .c-res__arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    color: var(--c-navy, #203669);
+    cursor: pointer;
+    background: #fff;
+    border: 2px solid color-mix(in srgb, var(--c-accent, #0ca8cc) 70%, #fff);
+    border-radius: 50%;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+
+    &:hover:not(:disabled) { color: #fff; background: var(--c-accent, #0ca8cc); }
+    &:focus-visible { outline: 3px solid var(--c-accent-2, #4fc8e4); outline-offset: 3px; }
+    &:disabled { cursor: default; opacity: 0.4; }
+  }
+
+  .c-res__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // Móvil: columna vertical como en el diseño (siguiente arriba, activa en medio y más ancha, anterior abajo).
+  @include mobile {
+    --stk-ch: 50cqw;
+
+    .c-res__stage { padding-block: calc(var(--stk-ch) * 0.95 + var(--stk-gap)); }
+
+    .c-res__item { width: 100%; }
+
+    .c-res__card {
+      aspect-ratio: 2 / 1;
+      padding: 5.5cqw 10cqw 4.5cqw 9cqw;
+      gap: 2cqw;
+      border-radius: 5cqw;
+    }
+
+    .c-res__title { font-size: clamp(14px, 4.1cqw, 18px); }
+    .c-res__text { margin-top: 2.5cqw; font-size: clamp(12.5px, 3.8cqw, 16px); line-height: 1.15; }
+    .c-res__link { font-size: clamp(13px, 3.9cqw, 16px); }
+
+    .c-res__item[data-pos='-1'] .c-res__card { --x: 0%; --y: calc(var(--stk-ch) * 0.95 + var(--stk-gap)); --z: -30px; --s: 0.9; --r: 0deg; }
+    .c-res__item[data-pos='1'] .c-res__card { --x: 0%; --y: calc((var(--stk-ch) * 0.95 + var(--stk-gap)) * -1); --z: -30px; --s: 0.9; --r: 0deg; }
+  }
+
+  @include reduced-motion {
+    .c-res__card,
+    .c-res__card::before,
+    .c-res__arrow { transition: none; }
+  }
+}

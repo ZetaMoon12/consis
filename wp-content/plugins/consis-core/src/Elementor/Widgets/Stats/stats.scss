@@ -44,3 +44,29 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+// Borde con degradado horizontal (opción "Borde con degradado"): máscara que deja solo el aro.
+.c-stats--grad {
+  --stats-bg-from: #31537f;
+  --stats-bg-to: #a8c8ea;
+  --stats-bw: 2px;
+
+  .c-stats__item {
+    position: relative;
+    border-color: transparent;
+    box-shadow: none;
+
+    &::before {
+      position: absolute;
+      inset: -1px;
+      padding: var(--stats-bw);
+      pointer-events: none;
+      content: '';
+      background: linear-gradient(90deg, var(--stats-bg-from), var(--stats-bg-to));
+      border-radius: inherit;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+    }
+  }
+}

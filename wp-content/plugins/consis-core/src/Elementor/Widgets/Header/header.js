@@ -46,7 +46,11 @@ function setupHeader(root) {
     setTimeout(() => {
       if (btn.getAttribute('aria-expanded') === 'false') panel.hidden = true;
     }, 220);
-    if (focus) btn.focus();
+    if (focus) {
+      btn.dataset.noFocusOpen = '1';
+      btn.focus();
+      delete btn.dataset.noFocusOpen;
+    }
   };
 
   const open = (btn) => {
@@ -61,7 +65,37 @@ function setupHeader(root) {
     const item = btn.parentElement;
     let timer;
 
-    btn.addEventListener('click', () => (btn.getAttribute('aria-expanded') === 'true' ? close(btn) : open(btn)));
+    const isLink = btn.tagName === 'A';
+
+    btn.addEventListener('click', (e) => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      if (isLink) {
+        // Enlace con panel: con puntero fino el clic navega; en táctil el
+        // primer toque abre el panel y el segundo navega.
+        if (HOVER.matches || expanded) return;
+        e.preventDefault();
+        open(btn);
+        return;
+      }
+      expanded ? close(btn) : open(btn);
+    });
+
+    // Foco de teclado sobre un enlace con panel: lo abre.
+    if (isLink) {
+      btn.addEventListener('focus', () => {
+        if (!btn.dataset.noFocusOpen && btn.matches(':focus-visible')) {
+          clearTimeout(timer);
+          open(btn);
+        }
+      });
+    }
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      open(btn);
+      panelOf(btn).querySelector('a[href]')?.focus();
+    });
 
     item.addEventListener('mouseenter', () => {
       if (!HOVER.matches) return;

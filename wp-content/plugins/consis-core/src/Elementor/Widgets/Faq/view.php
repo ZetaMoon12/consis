@@ -27,7 +27,7 @@ $consis_variant = 'light' === ( $settings['variant'] ?? 'dark' ) ? 'light' : 'da
 	<div class="c-faq__list">
 		<?php
 		foreach ( $consis_items as $consis_i => $consis_item ) :
-			$consis_open = $consis_first && 0 === $consis_i;
+			$consis_open = ( $consis_first && 0 === $consis_i ) || 'yes' === ( $settings['open_all'] ?? '' );
 			$consis_q    = $consis_uid . '-q' . $consis_i;
 			$consis_a    = $consis_uid . '-a' . $consis_i;
 			?>

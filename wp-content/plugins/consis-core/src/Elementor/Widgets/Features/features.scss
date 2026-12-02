@@ -142,6 +142,34 @@
   &--text &__title { font-size: 1rem; }
   &--text &__text { font-size: 0.875rem; }
 
+  // Tarjeta con borde en degradado azul (fijo, no depende del tema) y check arriba a la derecha
+  // (internas de Servicios: Qué recibes al final del diagnóstico).
+  &--outline &__card {
+    position: relative;
+    gap: 14px;
+    padding: clamp(24px, 2vw, 38px) clamp(22px, 1.9vw, 36px);
+    color: #0a3871;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(135deg, #1b3f78 0%, #5d8fcf 55%, #b4d3f2 100%) border-box;
+    border: 3px solid transparent;
+    border-radius: clamp(26px, 2.4vw, 46px);
+  }
+
+  &--outline &__check {
+    position: absolute;
+    top: clamp(14px, 1.3vw, 24px);
+    right: clamp(14px, 1.5vw, 28px);
+    width: clamp(28px, 2.1vw, 40px);
+    height: clamp(28px, 2.1vw, 40px);
+  }
+
+  &--outline &__grid { gap: clamp(16px, 1.55vw, 30px); }
+  &--outline &__body { gap: 0.55em; }
+  &--outline &__title { padding-right: clamp(28px, 2.4vw, 46px); }
+  &--outline &__title { font-size: clamp(15px, 0.94vw, 18px); font-weight: 700; line-height: 1.25; }
+  &--outline &__text { font-size: clamp(15px, 1.04vw, 20px); font-weight: 400; line-height: 1.2; }
+
   @include mobile {
     &__media { height: 180px; }
     &--horizontal &__card { grid-template-columns: minmax(0, 1fr); }

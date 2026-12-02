@@ -18,7 +18,7 @@ if ( ! $consis_items ) {
 }
 $consis_count = 'yes' === ( $settings['count'] ?? 'yes' );
 ?>
-<ul <?php echo $widget->root_attributes( [ 'c-stats' ], $settings, [ 'role' => 'list' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<ul <?php echo $widget->root_attributes( [ 'c-stats', 'yes' === ( $settings['border_grad'] ?? '' ) ? 'c-stats--grad' : '' ], $settings, [ 'role' => 'list' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php
 	foreach ( $consis_items as $consis_item ) :
 		$consis_num      = (float) ( $consis_item['number'] ?? 0 );

@@ -104,6 +104,15 @@ final class Faq extends Widget_Base {
 		);
 
 		$this->add_control(
+			'open_all',
+			[
+				'label'       => esc_html__( 'Todas abiertas al cargar', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'description' => esc_html__( 'Abre todas las preguntas (desactiva "Solo una abierta a la vez" para que sigan abiertas).', 'consis-core' ),
+			]
+		);
+
+		$this->add_control(
 			'single',
 			[
 				'label'       => esc_html__( 'Solo una abierta a la vez', 'consis-core' ),

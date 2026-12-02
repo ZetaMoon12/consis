@@ -6,6 +6,8 @@
  *  - cards:   tarjetas blancas con título, texto y enlace con flecha.
  *  - tiles:   mosaicos de color (degradado por tarjeta).
  *  - folder:  tarjetas tipo carpeta: cuerpo blanco y pestaña de color (Color 1) arriba a la izquierda.
+ *  - stack3d: carrusel apilado en 3D (Reportes): la activa al frente y las vecinas detrás; al
+ *             pasar, la siguiente se coloca encima de la anterior. Sin Swiper (JS propio, ~3 KB).
  *
  * @package Consis\Core
  */
@@ -55,7 +57,9 @@ final class Resource_Cards extends Widget_Base {
 	 * @param array<string, mixed> $settings Ajustes guardados.
 	 */
 	protected function needs_own_script( array $settings, bool $editor ): bool {
-		return $editor || ( 'yes' === ( $settings['tiles_cycle'] ?? '' ) && 'tiles' === ( $settings['layout'] ?? '' ) );
+		return $editor
+			|| 'stack3d' === ( $settings['layout'] ?? '' )
+			|| ( 'yes' === ( $settings['tiles_cycle'] ?? '' ) && 'tiles' === ( $settings['layout'] ?? '' ) );
 	}
 
 	protected function is_dynamic_content(): bool {
@@ -95,6 +99,7 @@ final class Resource_Cards extends Widget_Base {
 					'cards'   => esc_html__( 'Tarjetas', 'consis-core' ),
 					'tiles'   => esc_html__( 'Mosaicos de color', 'consis-core' ),
 					'folder'  => esc_html__( 'Carpetas (pestaña de color)', 'consis-core' ),
+					'stack3d' => esc_html__( 'Apilado 3D (carrusel)', 'consis-core' ),
 				],
 			]
 		);
@@ -124,7 +129,49 @@ final class Resource_Cards extends Widget_Base {
 			]
 		);
 
-		$this->add_control( 'limit', [ 'label' => esc_html__( 'Máximo', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'default' => 6, 'min' => 1, 'max' => 24, 'condition' => [ 'source!' => 'manual' ] ] );
+		$this->add_control(
+			'stack_start',
+			[
+				'label'       => esc_html__( 'Tarjeta inicial', 'consis-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 2,
+				'min'         => 1,
+				'max'         => 24,
+				'description' => esc_html__( 'Posición de la tarjeta que arranca al frente (en el diseño, la 2.ª).', 'consis-core' ),
+				'condition'   => [ 'layout' => 'stack3d' ],
+			]
+		);
+
+		$this->add_control(
+			'stack_label',
+			[
+				'label'     => esc_html__( 'Nombre accesible del carrusel', 'consis-core' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => 'Reportes',
+				'condition' => [ 'layout' => 'stack3d' ],
+			]
+		);
+
+		$stack_colors = [
+			'stack_color_side' => [ esc_html__( 'Color de las tarjetas de fondo', 'consis-core' ), '--stk-side' ],
+			'stack_color_from' => [ esc_html__( 'Degradado de la activa: inicio', 'consis-core' ), '--stk-from' ],
+			'stack_color_to'   => [ esc_html__( 'Degradado de la activa: final', 'consis-core' ), '--stk-to' ],
+		];
+		foreach ( $stack_colors as $id => [ $label, $var ] ) {
+			$this->add_control(
+				$id,
+				[
+					'label'     => $label,
+					'type'      => Controls_Manager::COLOR,
+					'selectors' => [ '{{WRAPPER}} .c-res--stack3d' => $var . ': {{VALUE}};' ],
+					'condition' => [ 'layout' => 'stack3d' ],
+				]
+			);
+		}
+
+		$this->add_control( 'tiles_flat', [ 'label' => esc_html__( 'Mosaicos planos (diseño de Servicios)', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'default' => '', 'description' => esc_html__( 'Sin sombra, degradado horizontal, título y texto del mismo tamaño (SemiBold 17 / Regular 17), enlace al pie y esquinas de 20 px.', 'consis-core' ), 'condition' => [ 'layout' => 'tiles' ] ] );
+
+		$this->add_control( 'limit',[ 'label' => esc_html__( 'Máximo', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'default' => 6, 'min' => 1, 'max' => 24, 'condition' => [ 'source!' => 'manual' ] ] );
 		$this->add_control( 'link_text', [ 'label' => esc_html__( 'Texto del enlace', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => '', 'description' => esc_html__( 'Vacío: “Descargar reporte” / botón del evento.', 'consis-core' ), 'condition' => [ 'source!' => 'manual' ] ] );
 		$this->add_control( 'empty_text', [ 'label' => esc_html__( 'Texto sin elementos', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Muy pronto anunciaremos nuevas fechas.', 'condition' => [ 'source!' => 'manual' ] ] );
 
@@ -160,7 +207,7 @@ final class Resource_Cards extends Widget_Base {
 				'mobile_default' => '1',
 				'options'        => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
 				'selectors'      => [ '{{WRAPPER}} .c-res__grid' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));' ],
-				'condition'      => [ 'layout!' => 'feature' ],
+				'condition'      => [ 'layout!' => [ 'feature', 'stack3d' ] ],
 			]
 		);
 
@@ -250,7 +297,9 @@ final class Resource_Cards extends Widget_Base {
 
 		return [
 			'items'  => $items,
-			'layout' => in_array( $settings['layout'] ?? '', [ 'feature', 'cards', 'tiles', 'folder' ], true ) ? $settings['layout'] : 'cards',
+			'layout' => in_array( $settings['layout'] ?? '', [ 'feature', 'cards', 'tiles', 'folder', 'stack3d' ], true ) ? $settings['layout'] : 'cards',
+			'start'  => max( 1, (int) ( $settings['stack_start'] ?? 2 ) ),
+			'label'  => trim( (string) ( $settings['stack_label'] ?? '' ) ) ?: __( 'Reportes', 'consis-core' ),
 			'cycle'  => 'yes' === ( $settings['tiles_cycle'] ?? '' ) && 'tiles' === ( $settings['layout'] ?? '' ) ? max( 700, min( 5000, (int) ( $settings['tiles_cycle_step'] ?? 1767 ) ) ) : 0,
 			'empty'  => 'manual' !== $source ? (string) ( $settings['empty_text'] ?? '' ) : '',
 		];

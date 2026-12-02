@@ -31,10 +31,12 @@ final class ThemeColor {
 		'azul'    => [ 'Azul', 'var(--c-blue, #335dcb)', 'var(--c-blue-2, #3f70dd)', 'var(--c-navy, #203669)', 'rgb(51 93 203 / 55%)' ],
 		'verde'   => [ 'Verde', 'var(--c-green, #3ba752)', 'var(--c-green-2, #5cc46e)', 'var(--c-green-deep, #0f2716)', 'rgb(59 167 82 / 50%)' ],
 		'rojo'    => [ 'Rojo', 'var(--c-red, #c10c25)', 'var(--c-red-2, #e40018)', 'var(--c-red-deep, #3d0710)', 'rgb(228 0 24 / 45%)' ],
-		// Variantes con luz intensa (Blog y Eventos): mismo acento, pero la luz del hero y del footer es más viva.
+		// Variantes con luz intensa (Blog, Eventos y Reportes): mismo acento, pero la luz del hero y del footer es más viva.
 		// El sexto valor (--c-glow-hi) solo existe aquí; sin él, el footer y el cierre oscuro derivan la luz del acento.
 		'verde-luz' => [ 'Verde (luz intensa)', 'var(--c-green, #3ba752)', 'var(--c-green-2, #5cc46e)', 'var(--c-green-deep, #0f2716)', 'rgb(34 228 102 / 88%)', 'rgb(34 232 104 / 88%)' ],
 		'rojo-luz'  => [ 'Rojo (luz intensa)', 'var(--c-red, #c10c25)', 'var(--c-red-2, #e40018)', 'var(--c-red-deep, #3d0710)', 'rgb(255 40 48 / 90%)', 'rgb(255 44 50 / 90%)' ],
+		'cian-luz'  => [ 'Cian (luz intensa)', 'var(--c-cyan, #0ca8cc)', 'var(--c-cyan-2, #4fc8e4)', 'var(--c-cyan-deep, #023441)', 'rgb(0 200 255 / 90%)', 'rgb(0 210 255 / 90%)' ],
+		'naranja-luz' => [ 'Naranja (luz intensa)', 'var(--c-orange-hot, #ee7d0c)', 'var(--c-orange-hot-2, #ffa91c)', 'var(--c-orange-deep, #3f2706)', 'rgb(255 180 0 / 95%)', 'rgb(255 214 0 / 95%)' ],
 		'dorado'  => [ 'Dorado', 'var(--c-gold, #f8dc65)', 'var(--c-gold-2, #d8a945)', 'var(--c-gold-deep, #3d2e05)', 'rgb(248 220 101 / 45%)' ],
 		'cian'    => [ 'Cian', 'var(--c-cyan, #0ca8cc)', 'var(--c-cyan-2, #4fc8e4)', 'var(--c-cyan-deep, #023441)', 'rgb(12 168 204 / 50%)' ],
 		'naranja' => [ 'Naranja', 'var(--c-orange, #eaa646)', 'var(--c-orange-2, #f3b553)', 'var(--c-orange-deep, #3f2706)', 'rgb(234 166 70 / 50%)' ],

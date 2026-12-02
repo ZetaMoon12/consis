@@ -101,6 +101,9 @@
     text-wrap: balance;
   }
 
+  // Líneas del título que son bloque en escritorio y fluyen en móvil: <span class="t-line">…</span>.
+  &__title .t-line { display: block; }
+
   &__subtitle {
     max-width: 60ch;
     margin: 0 0 var(--sp-6, 32px);
@@ -236,7 +239,11 @@
 
   @include mobile {
     &__top { margin-bottom: 28px; }
+    &__title .t-line { display: inline; }
     &__label { display: none; }
+    &--m-label &__label { display: block; }
+    &--m-label &__top { flex-direction: column; align-items: flex-start; gap: 14px; }
+    &--m-label &__label { margin: 0; }
     &__buttons { width: 100%; }
 
     // En móvil el título fluye solo (sin saltos forzados) cuando el medio sobresale.
@@ -258,6 +265,19 @@
     }
 
     &--btn-over#{&}--has-media &__btn { flex: 0 0 auto; }
+
+    // Móvil: botón centrado sobre el borde inferior del medio (opción del widget).
+    &--m-btn-over#{&}--has-media &__buttons {
+      position: relative;
+      z-index: 3;
+      justify-content: center;
+      width: auto;
+      margin-top: 0;
+      justify-self: center;
+      translate: 0 -50%;
+    }
+
+    &--m-btn-over#{&}--has-media &__btn { flex: 0 0 auto; padding: 0.6em 2.2em; }
   }
 }
 

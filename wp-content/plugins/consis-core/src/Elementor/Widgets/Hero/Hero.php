@@ -167,6 +167,12 @@ final class Hero extends Widget_Base {
 		$this->register_button_content( 'btn1', [ 'label' => esc_html__( 'Botón principal', 'consis-core' ), 'text' => esc_html__( 'Solicitar demo', 'consis-core' ) ] );
 		$this->register_button_content( 'btn2', [ 'label' => esc_html__( 'Botón secundario', 'consis-core' ), 'style' => 'light' ] );
 
+		$this->add_control( 'mobile_btn_on_media', [ 'label' => esc_html__( 'Móvil: botón montado sobre el borde inferior del medio', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'separator' => 'before', 'description' => esc_html__( 'Solo con medio y sin "Medio sobresale": en móvil (hasta 767 px) el botón se centra sobre el borde inferior del medio (diseño de Servicios).', 'consis-core' ) ] );
+		$this->add_responsive_control( 'crop_ratio', [ 'label' => esc_html__( 'Proporción del recorte del medio (ancho / alto)', 'consis-core' ), 'type' => Controls_Manager::NUMBER, 'min' => 0.5, 'max' => 4, 'step' => 0.01, 'description' => esc_html__( 'Recorta el medio a esa proporción (p. ej. 1.5). Vacío = proporción propia de la imagen. No se usa con "Medio sobresale".', 'consis-core' ), 'selectors' => [ '{{WRAPPER}} .c-hero__media' => 'aspect-ratio: {{VALUE}}; overflow: hidden;', '{{WRAPPER}} .c-hero__media img' => 'width: 100%; height: 100%; object-fit: cover;' ], 'condition' => [ 'media_overlap!' => 'yes' ] ] );
+		$this->add_responsive_control( 'subtitle_max', [ 'label' => esc_html__( 'Ancho máximo del subtítulo', 'consis-core' ), 'type' => Controls_Manager::SLIDER, 'size_units' => [ 'px', '%' ], 'range' => [ 'px' => [ 'min' => 200, 'max' => 1000 ] ], 'selectors' => [ '{{WRAPPER}} .c-hero__subtitle' => 'max-width: {{SIZE}}{{UNIT}};' ] ] );
+		$this->add_responsive_control( 'top_gap', [ 'label' => esc_html__( 'Espacio bajo breadcrumb y etiqueta', 'consis-core' ), 'type' => Controls_Manager::SLIDER, 'size_units' => [ 'px' ], 'range' => [ 'px' => [ 'min' => 0, 'max' => 200 ] ], 'selectors' => [ '{{WRAPPER}} .c-hero__top' => 'margin-bottom: {{SIZE}}{{UNIT}};' ] ] );
+		$this->add_control( 'mobile_label', [ 'label' => esc_html__( 'Móvil: mostrar la etiqueta de página', 'consis-core' ), 'type' => Controls_Manager::SWITCHER, 'description' => esc_html__( 'Por defecto la etiqueta de página solo se ve en tablet y escritorio.', 'consis-core' ) ] );
+
 		$this->end_controls_section();
 
 		// Medio.

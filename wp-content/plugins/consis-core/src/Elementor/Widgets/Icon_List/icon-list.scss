@@ -107,8 +107,8 @@
   padding: clamp(28px, 4.5vw, 56px) clamp(24px, 5vw, 64px);
   color: #fff;
   background:
-    radial-gradient(ellipse 55% 70% at 100% 0%, var(--c-accent, #335dcb) 0%, var(--c-accent-deep, #203669) 38%, transparent 72%),
-    radial-gradient(ellipse 45% 65% at 0% 100%, var(--c-accent, #335dcb) 0%, var(--c-accent-deep, #203669) 40%, transparent 72%),
+    radial-gradient(ellipse 55% 70% at 100% 0%, var(--c-glow-hi, var(--c-accent, #335dcb)) 0%, var(--c-accent-deep, #203669) 38%, transparent 72%),
+    radial-gradient(ellipse 45% 65% at 0% 100%, var(--c-glow-hi, var(--c-accent, #335dcb)) 0%, var(--c-accent-deep, #203669) 40%, transparent 72%),
     #05070c;
   border-radius: clamp(20px, 2.4vw, 32px);
 

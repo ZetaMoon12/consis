@@ -120,6 +120,26 @@
       height: auto;
       clip: auto;
     }
+
+    // Opción "solo número": el panel abierto apila número (arriba) y título + texto (abajo), como el diseño.
+    @at-root .c-steps-h-wrap--m-nums .c-steps-h__item.is-active .c-steps-h__toggle {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 112px;
+      padding: 18px 20px 6px;
+    }
+
+    @at-root .c-steps-h-wrap--m-nums .c-steps-h__item.is-active .c-steps-h__body { padding: 0 20px 20px; }
+
+    // Opción "solo número" en las barras cerradas (diseño de Gerencia).
+    @at-root .c-steps-h-wrap--m-nums .c-steps-h__item:not(.is-active) .c-steps-h__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
   }
 }
 
