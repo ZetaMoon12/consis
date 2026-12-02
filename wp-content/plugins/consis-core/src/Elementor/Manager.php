@@ -62,6 +62,8 @@ final class Manager implements Service {
 		Widgets\Module_Puzzle\Module_Puzzle::class,
 		Widgets\Spotlight\Spotlight::class,
 		Widgets\Media_List\Media_List::class,
+		Widgets\Photo_Carousel\Photo_Carousel::class,
+		Widgets\Illustrated_Cards\Illustrated_Cards::class,
 		Widgets\Form\Form::class,
 	];
 

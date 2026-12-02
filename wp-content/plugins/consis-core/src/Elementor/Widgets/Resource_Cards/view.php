@@ -52,7 +52,12 @@ $consis_arrow = '<svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="tr
 			<ul class="c-res__grid" role="list">
 				<?php
 				foreach ( $items as $consis_i ) :
-					$consis_style = 'tiles' === $layout && $consis_i['c1'] ? sprintf( '--res-1:%s;--res-2:%s;', $consis_i['c1'], $consis_i['c2'] ?: $consis_i['c1'] ) : '';
+					$consis_style = '';
+					if ( 'tiles' === $layout && $consis_i['c1'] ) {
+						$consis_style = sprintf( '--res-1:%s;--res-2:%s;', $consis_i['c1'], $consis_i['c2'] ?: $consis_i['c1'] );
+					} elseif ( 'folder' === $layout && $consis_i['c1'] ) {
+						$consis_style = sprintf( '--res-tab:%s;', $consis_i['c1'] );
+					}
 					?>
 					<li class="c-res__item elementor-repeater-item-<?php echo esc_attr( $consis_i['_id'] ); ?>">
 						<article class="c-res__card c-card"<?php echo '' !== $consis_style ? ' style="' . esc_attr( $consis_style ) . '"' : ''; ?>>

@@ -104,6 +104,15 @@ final class Business_Lines extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'icons_only_closed',
+			[
+				'label'       => esc_html__( 'Móvil: paneles cerrados solo con icono', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'description' => esc_html__( 'En móvil, las barras cerradas muestran solo el icono (el título sigue disponible para lectores de pantalla).', 'consis-core' ),
+			]
+		);
+
 		$this->add_responsive_control(
 			'height',
 			[

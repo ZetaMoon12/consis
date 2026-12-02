@@ -1,0 +1,67 @@
+@use 'mixins' as *;
+
+.c-icards {
+  width: 100%;
+  margin-inline: auto;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    grid-auto-rows: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__card {
+    --ic-border: var(--c-red-2, var(--c-accent-2, #e40018));
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(10px, 1.4vw, 22px) clamp(18px, 1.25vw, 24px) clamp(20px, 2.2vw, 30px);
+    color: var(--c-navy, #203669);
+    background: #fff;
+    // Borde del color de acento con un halo claro hacia fuera, como en el diseño.
+    border: 2px solid var(--ic-border);
+    border-radius: 24px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ic-border) 28%, #fff);
+  }
+
+  &__media {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 clamp(6px, 1vw, 12px);
+  }
+
+  .c-icards__img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 373 / 262;
+    object-fit: contain;
+  }
+
+  .c-icards__title {
+    margin: 0 0 8px;
+    font-size: fluid(19.4, 18.5);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--c-navy, #203669);
+  }
+
+  .c-icards__text {
+    margin: 0;
+    font-size: fluid(16, 15);
+    line-height: 1.35;
+    color: var(--c-blue-deep, #1d3f8f);
+  }
+
+  @include mobile {
+    &__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+:where(.elementor-widget-consis-illustrated-cards) { width: 100%; }

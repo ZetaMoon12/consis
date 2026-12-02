@@ -1,0 +1,1 @@
+import{t as e}from"./carousel-X-9oYSHC.js";e(`.c-carousel[data-consis-carousel]`,`c-carousel`,`consis-card-carousel`);

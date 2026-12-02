@@ -9978,6 +9978,531 @@
                 "post_type": "nav_menu_item",
                 "post_mime_type": "",
                 "comment_count": "0"
+            },
+            {
+                "ID": "851",
+                "post_author": "1",
+                "post_date": "2026-11-07 10:00:00",
+                "post_date_gmt": "2026-11-07 15:00:00",
+                "post_content": "<p>En muchas aseguradoras el cierre mensual del core sigue siendo una maratón de varios días. Se habla de ello como si fuera inevitable, pero casi siempre responde a causas concretas que se pueden medir y corregir.</p><h2>Tres causas frecuentes</h2><ul><li>Conciliaciones manuales entre emisión, recaudo y contabilidad que dependen de hojas de cálculo.</li><li>Procesos por lotes encadenados: si uno falla de madrugada, todo el cierre se corre un día.</li><li>Datos duplicados o inconsistentes entre el core y los sistemas periféricos.</li></ul><h2>Por dónde empezar</h2><p>Mide cuánto tarda cada etapa del cierre durante dos meses y ataca primero la más larga. Automatizar una sola conciliación suele liberar más tiempo que rediseñar todo el proceso, y deja evidencia para priorizar lo siguiente.</p>",
+                "post_title": "Cierre de mes en el core: por qué tarda días y cómo bajarlo a horas",
+                "post_excerpt": "Tres causas habituales de los cierres largos —conciliaciones manuales, procesos por lotes encadenados y datos duplicados— y cómo atacarlas por orden de impacto.",
+                "post_status": "publish",
+                "comment_status": "open",
+                "ping_status": "open",
+                "post_password": "",
+                "post_name": "cierre-de-mes-core-seguros",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:31",
+                "post_modified_gmt": "2026-12-02 13:50:31",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/cierre-de-mes-core-seguros/",
+                "menu_order": "0",
+                "post_type": "post",
+                "post_mime_type": "",
+                "comment_count": "0"
+            },
+            {
+                "ID": "852",
+                "post_author": "1",
+                "post_date": "2026-11-04 10:00:00",
+                "post_date_gmt": "2026-11-04 15:00:00",
+                "post_content": "<p>Cuando se mide la satisfacción de un asegurado después de un siniestro, el momento que más pesa no es el pago sino el primer contacto: qué tan rápido lo atienden, qué tan claro le dicen los pasos y cuántas veces debe repetir la misma información.</p><h2>Qué cambia con un flujo bien configurado</h2><ul><li>Captura completa de datos en el primer aviso, con validaciones que evitan devoluciones.</li><li>Reglas de asignación y de reserva que no dependen de la memoria de un analista.</li><li>Estado visible para el asegurado y el corredor sin llamar a nadie.</li></ul><p>El resultado se nota en indicadores simples: menos reprocesos, menos llamadas de seguimiento y un ciclo de liquidación más corto. No requiere reemplazar el core, sino configurarlo para que el primer contacto no se pierda.</p>",
+                "post_title": "Siniestros: el primer contacto define la experiencia, no el pago",
+                "post_excerpt": "Cómo reducir los reprocesos de un siniestro desde la primera llamada: datos completos desde el inicio, reglas claras y trazabilidad para el asegurado.",
+                "post_status": "publish",
+                "comment_status": "open",
+                "ping_status": "open",
+                "post_password": "",
+                "post_name": "siniestros-primer-contacto-core",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:31",
+                "post_modified_gmt": "2026-12-02 13:50:31",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/siniestros-primer-contacto-core/",
+                "menu_order": "0",
+                "post_type": "post",
+                "post_mime_type": "",
+                "comment_count": "0"
+            },
+            {
+                "ID": "853",
+                "post_author": "1",
+                "post_date": "2026-11-01 10:00:00",
+                "post_date_gmt": "2026-11-01 15:00:00",
+                "post_content": "<p>Los corredores trabajan con varias aseguradoras a la vez. La que les permita cotizar, emitir y consultar el estado de una póliza sin enviar correos tiene una ventaja difícil de igualar con descuentos.</p><h2>Lo mínimo que debe exponer el core</h2><ul><li>Cotización y emisión por interfaz, con las mismas reglas que usa la operación interna.</li><li>Consulta de estado de pólizas, pagos y siniestros en tiempo real.</li><li>Control de acceso por corredor, con trazabilidad de cada operación.</li></ul><h2>Riesgos que se controlan desde el diseño</h2><p>Limitar la tasa de peticiones, versionar las interfaces y registrar cada cambio evita que una integración mal hecha afecte a toda la red. Hacerlo desde el inicio cuesta menos que corregirlo con corredores ya conectados.</p>",
+                "post_title": "Interfaces abiertas para corredores: menos correos, más pólizas emitidas",
+                "post_excerpt": "Qué debe exponer el core para que los corredores coticen, emitan y consulten sin intermediarios, y qué riesgos conviene controlar desde el diseño.",
+                "post_status": "publish",
+                "comment_status": "open",
+                "ping_status": "open",
+                "post_password": "",
+                "post_name": "interfaces-abiertas-corredores",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:31",
+                "post_modified_gmt": "2026-12-02 13:50:31",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/interfaces-abiertas-corredores/",
+                "menu_order": "0",
+                "post_type": "post",
+                "post_mime_type": "",
+                "comment_count": "0"
+            },
+            {
+                "ID": "854",
+                "post_author": "1",
+                "post_date": "2026-10-29 10:00:00",
+                "post_date_gmt": "2026-10-29 15:00:00",
+                "post_content": "<p>Al planear una migración de core, el foco suele ir a la plataforma nueva. Sin embargo, los retrasos casi siempre vienen de los datos de la plataforma antigua: campos que significan cosas distintas según el año, duplicados, pólizas sin tomador y reglas nunca documentadas.</p><h2>Cómo medirlo antes de comprometer fechas</h2><ul><li>Toma una muestra por ramo y por año, y cuenta cuántos registros pasan las reglas de la plataforma nueva.</li><li>Clasifica los errores: automatizables, manuales y sin solución.</li><li>Estima el esfuerzo de cada grupo y súmalo al cronograma, no al final.</li></ul><p>Con esa medición, la fecha de corte deja de ser una apuesta y se convierte en una consecuencia del trabajo de calidad de datos.</p>",
+                "post_title": "La calidad de los datos decide el plazo de tu migración, no el software",
+                "post_excerpt": "Por qué las migraciones se retrasan por datos y no por tecnología, y cómo medir la calidad con muestras antes de comprometer una fecha de corte.",
+                "post_status": "publish",
+                "comment_status": "open",
+                "ping_status": "open",
+                "post_password": "",
+                "post_name": "datos-calidad-migracion-core",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:31",
+                "post_modified_gmt": "2026-12-02 13:50:31",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/datos-calidad-migracion-core/",
+                "menu_order": "0",
+                "post_type": "post",
+                "post_mime_type": "",
+                "comment_count": "0"
+            },
+            {
+                "ID": "855",
+                "post_author": "1",
+                "post_date": "2026-10-26 10:00:00",
+                "post_date_gmt": "2026-10-26 15:00:00",
+                "post_content": "<p>El lanzamiento de un producto de seguros suele esperar semanas por cambios que en esencia son configuración: una tarifa, una cobertura, una condición. Cuando esos cambios dependen de un ciclo de desarrollo, el mercado se mueve más rápido que la aseguradora.</p><h2>Autonomía con controles</h2><ul><li>Versionado de cada regla, con fecha de vigencia y responsable.</li><li>Ambiente de pruebas para validar el cambio con casos reales antes de publicar.</li><li>Aprobación por roles: quien configura no es quien publica.</li></ul><p>Bien implementado, el área de producto gana velocidad y tecnología recupera tiempo para lo que sí es suyo: arquitectura, seguridad e integraciones.</p>",
+                "post_title": "Reglas de negocio que cambia el área de producto, no tecnología",
+                "post_excerpt": "Qué significa que un analista de producto modifique tarifas y coberturas sin desarrollo, y qué controles hacen falta para que sea seguro.",
+                "post_status": "publish",
+                "comment_status": "open",
+                "ping_status": "open",
+                "post_password": "",
+                "post_name": "reglas-de-negocio-sin-codigo",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:31",
+                "post_modified_gmt": "2026-12-02 13:50:31",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/reglas-de-negocio-sin-codigo/",
+                "menu_order": "0",
+                "post_type": "post",
+                "post_mime_type": "",
+                "comment_count": "0"
+            },
+            {
+                "ID": "856",
+                "post_author": "1",
+                "post_date": "2026-10-23 10:00:00",
+                "post_date_gmt": "2026-10-23 15:00:00",
+                "post_content": "<p>Entre las promesas de la inteligencia artificial y los resultados hay una brecha, pero también hay casos acotados que ya funcionan en aseguradoras de la región. Tienen algo en común: resuelven una decisión concreta, con datos disponibles y con un responsable claro.</p><h2>Tres casos con retorno medible</h2><ul><li>Preselección de riesgos: priorizar las solicitudes que requieren revisión humana.</li><li>Lectura de documentos: extraer datos de formularios y anexos sin digitación manual.</li><li>Alertas de inconsistencias entre lo declarado y lo registrado en el core.</li></ul><p>En los tres, el modelo es la parte pequeña del proyecto. El trabajo está en integrar el resultado al flujo del suscriptor y medir el efecto en tiempos y en calidad de la decisión.</p>",
+                "post_title": "IA en suscripción: tres casos que sí funcionan hoy en aseguradoras",
+                "post_excerpt": "Casos acotados de inteligencia artificial en suscripción con retorno medible: preselección de riesgos, lectura de documentos y alertas de inconsistencias.",
+                "post_status": "publish",
+                "comment_status": "open",
+                "ping_status": "open",
+                "post_password": "",
+                "post_name": "ia-en-suscripcion-casos-reales",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:31",
+                "post_modified_gmt": "2026-12-02 13:50:31",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/ia-en-suscripcion-casos-reales/",
+                "menu_order": "0",
+                "post_type": "post",
+                "post_mime_type": "",
+                "comment_count": "0"
+            },
+            {
+                "ID": "857",
+                "post_author": "1",
+                "post_date": "2026-10-20 10:00:00",
+                "post_date_gmt": "2026-10-20 15:00:00",
+                "post_content": "<p>Las revisiones de continuidad operativa suelen empezar por lo mismo: qué sistemas son críticos, cuánto tiempo puede estar caído cada uno y cuándo se probó por última vez la recuperación. Tener las respuestas escritas y con fecha cambia el tono de la conversación.</p><h2>Evidencia que conviene tener lista</h2><ul><li>Inventario de sistemas críticos con su tiempo máximo tolerable de caída.</li><li>Informe de la última prueba de recuperación, con resultados y acciones pendientes.</li><li>Procedimiento alterno para emitir pólizas y atender siniestros sin el core.</li></ul><p>No se trata de acumular documentos, sino de demostrar que la organización sabe qué hacer en las primeras horas de una falla y lo ha ensayado.</p>",
+                "post_title": "Continuidad operativa: lo que el regulador va a preguntarte primero",
+                "post_excerpt": "Las preguntas de continuidad que más se repiten en las revisiones del regulador y la evidencia que conviene tener lista antes de la visita.",
+                "post_status": "publish",
+                "comment_status": "open",
+                "ping_status": "open",
+                "post_password": "",
+                "post_name": "continuidad-operativa-regulador",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:31",
+                "post_modified_gmt": "2026-12-02 13:50:31",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/continuidad-operativa-regulador/",
+                "menu_order": "0",
+                "post_type": "post",
+                "post_mime_type": "",
+                "comment_count": "0"
+            },
+            {
+                "ID": "858",
+                "post_author": "1",
+                "post_date": "2026-10-17 10:00:00",
+                "post_date_gmt": "2026-10-17 15:00:00",
+                "post_content": "<p>Una parte grande del trabajo de conciliación en una aseguradora nace de pagos que llegan sin la referencia correcta o que se aplican a la póliza equivocada. La causa rara vez es el banco; suele ser una integración que no valida la información en el momento del pago.</p><h2>Qué debe resolver la integración</h2><ul><li>Validar póliza, cuota y valor antes de aceptar el pago.</li><li>Aplicar el recaudo al instante y notificar al corredor y al asegurado.</li><li>Dejar un rastro único que concilie contabilidad, tesorería y operación.</li></ul><p>Cada partida que no llega a conciliación manual es tiempo que el equipo dedica a otra cosa. Empezar por el canal de mayor volumen suele bastar para ver el efecto en el siguiente cierre.</p>",
+                "post_title": "Recaudo y pagos: integrar bien reduce las conciliaciones manuales",
+                "post_excerpt": "Cómo una integración directa entre el core y los medios de pago reduce partidas por conciliar y acelera la aplicación del recaudo a cada póliza.",
+                "post_status": "publish",
+                "comment_status": "open",
+                "ping_status": "open",
+                "post_password": "",
+                "post_name": "integracion-pagos-recaudo-core",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:31",
+                "post_modified_gmt": "2026-12-02 13:50:31",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/integracion-pagos-recaudo-core/",
+                "menu_order": "0",
+                "post_type": "post",
+                "post_mime_type": "",
+                "comment_count": "0"
+            },
+            {
+                "ID": "867",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:50:32",
+                "post_date_gmt": "2026-12-02 13:50:32",
+                "post_content": "",
+                "post_title": "evento-3d-finanzas",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-3d-finanzas",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:32",
+                "post_modified_gmt": "2026-12-02 13:50:32",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-3d-finanzas.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "868",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:50:37",
+                "post_date_gmt": "2026-12-02 13:50:37",
+                "post_content": "",
+                "post_title": "evento-3d-ia",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-3d-ia",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:37",
+                "post_modified_gmt": "2026-12-02 13:50:37",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-3d-ia.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "869",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:50:41",
+                "post_date_gmt": "2026-12-02 13:50:41",
+                "post_content": "",
+                "post_title": "evento-3d-personas",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-3d-personas",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:41",
+                "post_modified_gmt": "2026-12-02 13:50:41",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-3d-personas.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "870",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:50:45",
+                "post_date_gmt": "2026-12-02 13:50:45",
+                "post_content": "",
+                "post_title": "evento-3d-productos",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-3d-productos",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:45",
+                "post_modified_gmt": "2026-12-02 13:50:45",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-3d-productos.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "871",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:50:49",
+                "post_date_gmt": "2026-12-02 13:50:49",
+                "post_content": "",
+                "post_title": "evento-3d-regulacion",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-3d-regulacion",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:49",
+                "post_modified_gmt": "2026-12-02 13:50:49",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-3d-regulacion.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "872",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:50:53",
+                "post_date_gmt": "2026-12-02 13:50:53",
+                "post_content": "",
+                "post_title": "evento-3d-riesgos",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-3d-riesgos",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:53",
+                "post_modified_gmt": "2026-12-02 13:50:53",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-3d-riesgos.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "873",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:50:58",
+                "post_date_gmt": "2026-12-02 13:50:58",
+                "post_content": "",
+                "post_title": "evento-galeria-cierre",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-galeria-cierre",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:50:58",
+                "post_modified_gmt": "2026-12-02 13:50:58",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-galeria-cierre.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "874",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:51:02",
+                "post_date_gmt": "2026-12-02 13:51:02",
+                "post_content": "",
+                "post_title": "evento-galeria-equipo",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-galeria-equipo",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:51:02",
+                "post_modified_gmt": "2026-12-02 13:51:02",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-galeria-equipo.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "875",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:51:06",
+                "post_date_gmt": "2026-12-02 13:51:06",
+                "post_content": "",
+                "post_title": "evento-galeria-escenario",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-galeria-escenario",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:51:06",
+                "post_modified_gmt": "2026-12-02 13:51:06",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-galeria-escenario.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "876",
+                "post_author": "0",
+                "post_date": "2026-12-02 08:51:11",
+                "post_date_gmt": "2026-12-02 13:51:11",
+                "post_content": "",
+                "post_title": "evento-galeria-stand",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-galeria-stand",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:51:11",
+                "post_modified_gmt": "2026-12-02 13:51:11",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-galeria-stand.webp",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/webp",
+                "comment_count": "0"
+            },
+            {
+                "ID": "877",
+                "post_author": "1",
+                "post_date": "2026-12-02 08:51:40",
+                "post_date_gmt": "2026-12-02 13:51:40",
+                "post_content": "",
+                "post_title": "evento-icono-aportamos",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-icono-aportamos",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:51:40",
+                "post_modified_gmt": "2026-12-02 13:51:40",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-icono-aportamos.svg",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/svg+xml",
+                "comment_count": "0"
+            },
+            {
+                "ID": "878",
+                "post_author": "1",
+                "post_date": "2026-12-02 08:51:42",
+                "post_date_gmt": "2026-12-02 13:51:42",
+                "post_content": "",
+                "post_title": "evento-icono-escuchamos",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-icono-escuchamos",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:51:42",
+                "post_modified_gmt": "2026-12-02 13:51:42",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-icono-escuchamos.svg",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/svg+xml",
+                "comment_count": "0"
+            },
+            {
+                "ID": "879",
+                "post_author": "1",
+                "post_date": "2026-12-02 08:51:44",
+                "post_date_gmt": "2026-12-02 13:51:44",
+                "post_content": "",
+                "post_title": "evento-icono-actualizamos",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "evento-icono-actualizamos",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-02 08:51:44",
+                "post_modified_gmt": "2026-12-02 13:51:44",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/evento-icono-actualizamos.svg",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/svg+xml",
+                "comment_count": "0"
             }
         ],
         "postmeta": [
@@ -12751,7 +13276,7 @@
                 "meta_id": "1031",
                 "post_id": "200",
                 "meta_key": "_elementor_data",
-                "meta_value": "[{\"id\":\"a3eac4b\",\"elType\":\"container\",\"settings\":{\"content_width\":\"full\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":true},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"}},\"elements\":[{\"id\":\"e47211d\",\"elType\":\"widget\",\"settings\":{\"logo\":{\"id\":27,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/11\\/consis-logo.svg\"},\"logo_light\":{\"id\":28,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/11\\/consis-logo-blanco.svg\"},\"menu\":\"3\",\"megas\":[{\"_id\":\"095dc90\",\"item_title\":\"Plataforma\",\"panel_menu\":\"4\",\"columns\":3},{\"_id\":\"07373ca\",\"item_title\":\"Soluciones\",\"panel_menu\":\"5\",\"columns\":3},{\"_id\":\"c7e4a91\",\"item_title\":\"Recursos\",\"panel_menu\":\"31\",\"columns\":4}],\"btn1_text\":\"Contacto\",\"btn1_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/contacto\\/\"},\"btn1_style\":\"outline\",\"btn2_text\":\"Agenda una consultor\\u00eda\",\"btn2_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/contacto\\/#agenda\"},\"btn2_style\":\"fill\",\"sticky\":\"yes\"},\"elements\":[],\"widgetType\":\"consis-header\"}],\"isInner\":false}]"
+                "meta_value": "[{\"id\":\"a3eac4b\",\"elType\":\"container\",\"settings\":{\"content_width\":\"full\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":true},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"}},\"elements\":[{\"id\":\"e47211d\",\"elType\":\"widget\",\"settings\":{\"logo\":{\"id\":27,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/11\\/consis-logo.svg\"},\"logo_light\":{\"id\":28,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/11\\/consis-logo-blanco.svg\"},\"menu\":\"3\",\"megas\":[{\"_id\":\"095dc90\",\"item_title\":\"Plataforma\",\"panel_menu\":\"4\",\"columns\":3},{\"_id\":\"07373ca\",\"item_title\":\"Soluciones\",\"panel_menu\":\"5\",\"columns\":3}],\"btn1_text\":\"Contacto\",\"btn1_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/contacto\\/\"},\"btn1_style\":\"outline\",\"btn2_text\":\"Agenda una consultor\\u00eda\",\"btn2_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/contacto\\/#agenda\"},\"btn2_style\":\"fill\",\"sticky\":\"yes\"},\"elements\":[],\"widgetType\":\"consis-header\"}],\"isInner\":false}]"
             },
             {
                 "meta_id": "1032",
@@ -20263,7 +20788,7 @@
                 "meta_id": "3068",
                 "post_id": "64",
                 "meta_key": "_elementor_data",
-                "meta_value": "[{\"id\":\"e2f8e30\",\"elType\":\"container\",\"settings\":{\"content_width\":\"full\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":true},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"}},\"elements\":[{\"id\":\"e4e0717\",\"elType\":\"widget\",\"settings\":{\"breadcrumb\":\"auto\",\"title_text\":\"Ideas para modernizar tu <br>core sin reemplazarlo todo\",\"subtitle_text\":\"An\\u00e1lisis directo, sin relleno gen\\u00e9rico, para CIOs y l\\u00edderes de transformaci\\u00f3n digital de aseguradoras en LATAM.<br><br>Cada art\\u00edculo pasa un filtro antes de publicarse: si pudiera desaparecer de la conversaci\\u00f3n del sector sin que nadie note la ausencia de informaci\\u00f3n real, no se publica. Vas a encontrar an\\u00e1lisis con datos verificables del mercado asegurador de la regi\\u00f3n, argumentos que puedes llevar a tu comit\\u00e9 con la fuente citada, y cero contenido escrito para el algoritmo. Un art\\u00edculo por semana, con la profundidad que una decisi\\u00f3n de core merece.\",\"btn1_text\":\"\",\"btn2_text\":\"\",\"layout\":\"centered\",\"background\":\"dark\",\"media_type\":\"none\",\"consis_motion\":\"none\",\"min_height\":{\"unit\":\"px\",\"size\":718,\"sizes\":[]},\"min_height_tablet\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"page_label\":\"Blog\",\"subtitle_max_width\":{\"unit\":\"px\",\"size\":1000,\"sizes\":[]},\"padding\":{\"unit\":\"px\",\"top\":\"75\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"40\",\"right\":\"32\",\"bottom\":\"330\",\"left\":\"32\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"28\",\"right\":\"20\",\"bottom\":\"150\",\"left\":\"20\",\"isLinked\":false},\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(26px, 3.047vw, 58.5px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\",\"title_typography_line_height\":{\"unit\":\"em\",\"size\":1,\"sizes\":[]},\"subtitle_typography_typography\":\"custom\",\"subtitle_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.911vw, 17.5px)\",\"sizes\":[]},\"subtitle_typography_font_weight\":\"400\",\"subtitle_typography_line_height\":{\"unit\":\"em\",\"size\":1.2,\"sizes\":[]},\"breadcrumb_typography_typography\":\"custom\",\"breadcrumb_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(11px, 0.646vw, 12.4px)\",\"sizes\":[]},\"label_typography_typography\":\"custom\",\"label_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 1.021vw, 19.6px)\",\"sizes\":[]},\"label_typography_font_weight\":\"600\",\"title_spacing\":{\"unit\":\"px\",\"size\":44,\"sizes\":[]},\"content_max_width\":{\"unit\":\"px\",\"size\":1000,\"sizes\":[]},\"title_spacing_mobile\":{\"unit\":\"px\",\"size\":20,\"sizes\":[]}},\"elements\":[],\"widgetType\":\"consis-hero\"}],\"isInner\":false},{\"id\":\"b0317a4\",\"elType\":\"container\",\"settings\":{\"content_width\":\"boxed\",\"css_classes\":\"bg-network bg-network--left\",\"flex_align_items\":\"stretch\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"24\",\"bottom\":\"62\",\"left\":\"24\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"24\",\"bottom\":\"72\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"20\",\"bottom\":\"56\",\"left\":\"20\",\"isLinked\":false},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"flex_gap_mobile\":{\"unit\":\"px\",\"size\":56,\"column\":\"56\",\"row\":\"56\"}},\"elements\":[{\"id\":\"694726c\",\"elType\":\"widget\",\"settings\":{\"title_text\":\"\",\"per_page\":4,\"featured\":\"yes\",\"show_meta\":\"\",\"show_excerpt\":\"\",\"pagination\":\"yes\",\"btn_text\":\"Suscr\\u00edbete al blog\",\"btn_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/contacto\\/?motivo=blog#agenda\"},\"_element_width\":\"initial\",\"_element_custom_width\":{\"unit\":\"%\",\"size\":100},\"consis_motion\":\"slide-up\",\"consis_motion_stagger\":{\"size\":90},\"_margin\":{\"unit\":\"px\",\"top\":\"-237\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":false},\"_margin_tablet\":{\"unit\":\"px\",\"top\":\"-150\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":false},\"_margin_mobile\":{\"unit\":\"px\",\"top\":\"-110\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":false},\"btn_typography_typography\":\"custom\",\"btn_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.885vw, 17px)\",\"sizes\":[]},\"btn_typography_font_weight\":\"600\"},\"elements\":[],\"widgetType\":\"consis-blog-grid\"}],\"isInner\":false}]"
+                "meta_value": "[{\"id\":\"e2f8e30\",\"elType\":\"container\",\"settings\":{\"content_width\":\"full\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":true},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"}},\"elements\":[{\"id\":\"e4e0717\",\"elType\":\"widget\",\"settings\":{\"breadcrumb\":\"auto\",\"title_text\":\"Ideas para modernizar tu <br>core sin reemplazarlo todo\",\"subtitle_text\":\"An\\u00e1lisis directo, sin relleno gen\\u00e9rico, para CIOs y l\\u00edderes de transformaci\\u00f3n digital de aseguradoras en LATAM.<br><br>Cada art\\u00edculo pasa un filtro antes de publicarse: si pudiera desaparecer de la conversaci\\u00f3n del sector sin que nadie note la ausencia de informaci\\u00f3n real, no se publica. Vas a encontrar an\\u00e1lisis con datos verificables del mercado asegurador de la regi\\u00f3n, argumentos que puedes llevar a tu comit\\u00e9 con la fuente citada, y cero contenido escrito para el algoritmo. Un art\\u00edculo por semana, con la profundidad que una decisi\\u00f3n de core merece.\",\"btn1_text\":\"\",\"btn2_text\":\"\",\"layout\":\"centered\",\"background\":\"dark\",\"media_type\":\"none\",\"consis_motion\":\"none\",\"min_height\":{\"unit\":\"px\",\"size\":718,\"sizes\":[]},\"min_height_tablet\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"page_label\":\"Blog\",\"subtitle_max_width\":{\"unit\":\"px\",\"size\":1000,\"sizes\":[]},\"padding\":{\"unit\":\"px\",\"top\":\"75\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"40\",\"right\":\"32\",\"bottom\":\"330\",\"left\":\"32\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"28\",\"right\":\"20\",\"bottom\":\"150\",\"left\":\"20\",\"isLinked\":false},\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(26px, 3.047vw, 58.5px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\",\"title_typography_line_height\":{\"unit\":\"em\",\"size\":1,\"sizes\":[]},\"subtitle_typography_typography\":\"custom\",\"subtitle_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.911vw, 17.5px)\",\"sizes\":[]},\"subtitle_typography_font_weight\":\"400\",\"subtitle_typography_line_height\":{\"unit\":\"em\",\"size\":1.2,\"sizes\":[]},\"breadcrumb_typography_typography\":\"custom\",\"breadcrumb_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(11px, 0.646vw, 12.4px)\",\"sizes\":[]},\"label_typography_typography\":\"custom\",\"label_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 1.021vw, 19.6px)\",\"sizes\":[]},\"label_typography_font_weight\":\"600\",\"title_spacing\":{\"unit\":\"px\",\"size\":44,\"sizes\":[]},\"content_max_width\":{\"unit\":\"px\",\"size\":1000,\"sizes\":[]},\"title_spacing_mobile\":{\"unit\":\"px\",\"size\":20,\"sizes\":[]}},\"elements\":[],\"widgetType\":\"consis-hero\"}],\"isInner\":false},{\"id\":\"b0317a4\",\"elType\":\"container\",\"settings\":{\"content_width\":\"boxed\",\"css_classes\":\"bg-network bg-network--left\",\"flex_align_items\":\"stretch\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"24\",\"bottom\":\"62\",\"left\":\"24\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"24\",\"bottom\":\"72\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"20\",\"bottom\":\"56\",\"left\":\"20\",\"isLinked\":false},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"flex_gap_mobile\":{\"unit\":\"px\",\"size\":56,\"column\":\"56\",\"row\":\"56\"}},\"elements\":[{\"id\":\"694726c\",\"elType\":\"widget\",\"settings\":{\"title_text\":\"\",\"per_page\":6,\"featured\":\"yes\",\"show_meta\":\"\",\"show_excerpt\":\"\",\"pagination\":\"yes\",\"btn_text\":\"Suscr\\u00edbete al blog\",\"btn_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/contacto\\/?motivo=blog#agenda\"},\"_element_width\":\"initial\",\"_element_custom_width\":{\"unit\":\"%\",\"size\":100},\"consis_motion\":\"slide-up\",\"consis_motion_stagger\":{\"size\":90},\"_margin\":{\"unit\":\"px\",\"top\":\"-187\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":false},\"_margin_tablet\":{\"unit\":\"px\",\"top\":\"-100\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":false},\"_margin_mobile\":{\"unit\":\"px\",\"top\":\"-65\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":false},\"btn_typography_typography\":\"custom\",\"btn_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(20px, 1.25vw, 24px)\",\"sizes\":[]},\"btn_typography_font_weight\":\"600\"},\"elements\":[],\"widgetType\":\"consis-blog-grid\"}],\"isInner\":false}]"
             },
             {
                 "meta_id": "3069",
@@ -20311,7 +20836,7 @@
                 "meta_id": "3089",
                 "post_id": "67",
                 "meta_key": "_elementor_data",
-                "meta_value": "[{\"id\":\"26e3dc1\",\"elType\":\"container\",\"settings\":{\"content_width\":\"full\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":true},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"}},\"elements\":[{\"id\":\"9042d8a\",\"elType\":\"widget\",\"settings\":{\"breadcrumb\":\"auto\",\"title_text\":\"Encu\\u00e9ntranos en Fasecolda 2026\",\"subtitle_text\":\"Del 29 de septiembre al 2 de octubre, Hotel Hilton, Cartagena. Stand #6, con mesa de reuniones dedicada.\",\"btn1_text\":\"Agenda una reuni\\u00f3n en Fasecolda\",\"btn2_text\":\"\",\"layout\":\"centered\",\"background\":\"dark\",\"media_type\":\"image\",\"consis_motion\":\"none\",\"min_height\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"min_height_tablet\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"page_label\":\"Eventos\",\"btn1_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/evento\\/fasecolda-2026\\/\"},\"buttons_on_media\":\"yes\",\"padding\":{\"unit\":\"px\",\"top\":\"75\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"40\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"28\",\"right\":\"20\",\"bottom\":\"0\",\"left\":\"20\",\"isLinked\":false},\"media_image\":{\"id\":390,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/11\\/evento-fasecolda.webp\"},\"media_image_size\":\"consis-hero\",\"media_priority\":\"yes\",\"media_position\":\"center 32%\",\"media_overlap\":\"yes\",\"media_overlap_pct\":{\"unit\":\"%\",\"size\":45,\"sizes\":[]},\"media_frame\":3.08,\"media_frame_mobile\":1.8,\"media_radius\":{\"unit\":\"px\",\"top\":\"24\",\"right\":\"24\",\"bottom\":\"24\",\"left\":\"24\",\"isLinked\":true},\"media_border_border\":\"solid\",\"media_border_width\":{\"unit\":\"px\",\"top\":\"2\",\"right\":\"2\",\"bottom\":\"2\",\"left\":\"2\",\"isLinked\":true},\"media_border_color\":\"#d1242c\",\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(26px, 2.932vw, 56.3px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\",\"title_typography_line_height\":{\"unit\":\"em\",\"size\":1,\"sizes\":[]},\"subtitle_typography_typography\":\"custom\",\"subtitle_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.911vw, 17.5px)\",\"sizes\":[]},\"subtitle_typography_font_weight\":\"400\",\"btn1_typography_typography\":\"custom\",\"btn1_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.911vw, 17.5px)\",\"sizes\":[]},\"btn1_typography_font_weight\":\"600\",\"breadcrumb_typography_typography\":\"custom\",\"breadcrumb_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(11px, 0.646vw, 12.4px)\",\"sizes\":[]},\"label_typography_typography\":\"custom\",\"label_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 1.021vw, 19.6px)\",\"sizes\":[]},\"label_typography_font_weight\":\"600\",\"subtitle_max_width\":{\"unit\":\"px\",\"size\":1000,\"sizes\":[]},\"title_spacing\":{\"unit\":\"px\",\"size\":64,\"sizes\":[]},\"subtitle_spacing\":{\"unit\":\"px\",\"size\":31,\"sizes\":[]},\"title_spacing_tablet\":{\"unit\":\"px\",\"size\":32,\"sizes\":[]},\"title_spacing_mobile\":{\"unit\":\"px\",\"size\":20,\"sizes\":[]}},\"elements\":[],\"widgetType\":\"consis-hero\"}],\"isInner\":false},{\"id\":\"d1bab32\",\"elType\":\"container\",\"settings\":{\"content_width\":\"boxed\",\"css_classes\":\"bg-network bg-network--left\",\"flex_align_items\":\"stretch\",\"padding\":{\"unit\":\"px\",\"top\":\"286\",\"right\":\"24\",\"bottom\":\"140\",\"left\":\"24\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"190\",\"right\":\"24\",\"bottom\":\"96\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"130\",\"right\":\"20\",\"bottom\":\"64\",\"left\":\"20\",\"isLinked\":false},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"flex_gap_mobile\":{\"unit\":\"px\",\"size\":56,\"column\":\"56\",\"row\":\"56\"}},\"elements\":[{\"id\":\"ev7c0a1\",\"elType\":\"widget\",\"widgetType\":\"consis-text-block\",\"settings\":{\"title_text\":\"\",\"text\":\"<p>Consis International estar\\u00e1 presente en la convenci\\u00f3n de Fasecolda 2026, con stand propio y mesa de reuniones dedicada para conversaciones uno a uno con tu equipo.<\\/p>\",\"align\":\"center\",\"max_width\":{\"unit\":\"px\",\"size\":810,\"sizes\":[]},\"center_block\":\"yes\",\"text_typography_typography\":\"custom\",\"text_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(18px, 1.406vw, 27px)\",\"sizes\":[]},\"text_typography_font_weight\":\"400\",\"text_typography_line_height\":{\"unit\":\"em\",\"size\":1.2,\"sizes\":[]},\"text_typography_line_height_tablet\":{\"unit\":\"em\",\"size\":1.35,\"sizes\":[]},\"text_typography_line_height_mobile\":{\"unit\":\"em\",\"size\":1.35,\"sizes\":[]}},\"elements\":[]}],\"isInner\":false}]"
+                "meta_value": "[{\"id\":\"26e3dc1\",\"elType\":\"container\",\"settings\":{\"content_width\":\"full\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":true},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"}},\"elements\":[{\"id\":\"9042d8a\",\"elType\":\"widget\",\"settings\":{\"breadcrumb\":\"auto\",\"title_text\":\"Estamos donde el sector asegurador <br>discute su futuro\",\"subtitle_text\":\"Participamos en los encuentros donde la industria aseguradora de Latinoam\\u00e9rica define hacia d\\u00f3nde va. Llevamos m\\u00e1s de 39 a\\u00f1os de experiencia en el core de seguros a cada conversaci\\u00f3n y volvemos con lo que el mercado necesita resolver.\",\"btn1_text\":\"Agenda una reuni\\u00f3n en Fasecolda\",\"btn2_text\":\"\",\"layout\":\"centered\",\"background\":\"dark\",\"media_type\":\"image\",\"consis_motion\":\"none\",\"min_height\":{\"unit\":\"px\",\"size\":460,\"sizes\":[]},\"min_height_tablet\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"page_label\":\"Eventos\",\"btn1_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/evento\\/fasecolda-2026\\/\"},\"buttons_on_media\":\"yes\",\"padding\":{\"unit\":\"px\",\"top\":\"75\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"40\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"28\",\"right\":\"20\",\"bottom\":\"0\",\"left\":\"20\",\"isLinked\":false},\"media_image\":{\"id\":390,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/11\\/evento-fasecolda.webp\"},\"media_image_size\":\"consis-hero\",\"media_priority\":\"yes\",\"media_position\":\"center 32%\",\"media_overlap\":\"yes\",\"media_overlap_pct\":{\"unit\":\"%\",\"size\":45,\"sizes\":[]},\"media_frame\":3.05,\"media_frame_mobile\":1.8,\"media_radius\":{\"unit\":\"px\",\"top\":\"24\",\"right\":\"24\",\"bottom\":\"24\",\"left\":\"24\",\"isLinked\":true},\"media_border_border\":\"solid\",\"media_border_width\":{\"unit\":\"px\",\"top\":\"2\",\"right\":\"2\",\"bottom\":\"2\",\"left\":\"2\",\"isLinked\":true},\"media_border_color\":\"#d1242c\",\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(26px, 3.047vw, 58.5px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\",\"title_typography_line_height\":{\"unit\":\"em\",\"size\":1,\"sizes\":[]},\"subtitle_typography_typography\":\"custom\",\"subtitle_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.911vw, 17.5px)\",\"sizes\":[]},\"subtitle_typography_font_weight\":\"400\",\"btn1_typography_typography\":\"custom\",\"btn1_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.911vw, 17.5px)\",\"sizes\":[]},\"btn1_typography_font_weight\":\"700\",\"breadcrumb_typography_typography\":\"custom\",\"breadcrumb_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(11px, 0.646vw, 12.4px)\",\"sizes\":[]},\"label_typography_typography\":\"custom\",\"label_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 1.021vw, 19.6px)\",\"sizes\":[]},\"label_typography_font_weight\":\"600\",\"subtitle_max_width\":{\"unit\":\"px\",\"size\":830,\"sizes\":[]},\"title_spacing\":{\"unit\":\"px\",\"size\":22,\"sizes\":[]},\"subtitle_spacing\":{\"unit\":\"px\",\"size\":-26,\"sizes\":[]},\"title_spacing_tablet\":{\"unit\":\"px\",\"size\":32,\"sizes\":[]},\"title_spacing_mobile\":{\"unit\":\"px\",\"size\":20,\"sizes\":[]},\"subtitle_typography_line_height\":{\"unit\":\"em\",\"size\":1.2,\"sizes\":[]},\"subtitle_spacing_tablet\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"subtitle_spacing_mobile\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]}},\"elements\":[],\"widgetType\":\"consis-hero\"}],\"isInner\":false},{\"id\":\"d1bab32\",\"elType\":\"container\",\"settings\":{\"content_width\":\"boxed\",\"css_classes\":\"bg-network bg-network--left\",\"flex_direction\":\"column\",\"flex_align_items\":\"stretch\",\"padding\":{\"unit\":\"px\",\"top\":\"319\",\"right\":\"24\",\"bottom\":\"107\",\"left\":\"24\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"190\",\"right\":\"24\",\"bottom\":\"88\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"120\",\"right\":\"20\",\"bottom\":\"56\",\"left\":\"20\",\"isLinked\":false},\"flex_gap\":{\"unit\":\"px\",\"size\":140,\"column\":\"140\",\"row\":\"140\"},\"flex_gap_tablet\":{\"unit\":\"px\",\"size\":96,\"column\":\"96\",\"row\":\"96\"},\"flex_gap_mobile\":{\"unit\":\"px\",\"size\":40,\"column\":\"40\",\"row\":\"40\"}},\"elements\":[{\"id\":\"ev3a001\",\"elType\":\"widget\",\"widgetType\":\"consis-photo-carousel\",\"settings\":{\"photos\":[{\"_id\":\"ph01a01\",\"image\":{\"id\":876,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-galeria-stand.webp\"},\"alt\":\"Stand de Consis International en un evento del sector\"},{\"_id\":\"ph01a02\",\"image\":{\"id\":874,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-galeria-equipo.webp\"},\"alt\":\"Equipo de Consis en el stand\"},{\"_id\":\"ph01a03\",\"image\":{\"id\":875,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-galeria-escenario.webp\"},\"alt\":\"Auditorio de un encuentro del sector asegurador con patrocinadores\"},{\"_id\":\"ph01a04\",\"image\":{\"id\":873,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-galeria-cierre.webp\"},\"alt\":\"Mesa de reuniones del stand de Consis\"}],\"bleed\":\"yes\",\"per_view\":3,\"per_view_tablet\":3,\"per_view_mobile\":2},\"elements\":[]},{\"id\":\"ev3b001\",\"elType\":\"widget\",\"widgetType\":\"consis-business-lines\",\"settings\":{\"title_text\":\"Aportar, escuchar, actualizarnos\",\"head_spacing\":{\"unit\":\"px\",\"size\":26,\"sizes\":[]},\"head_spacing_mobile\":{\"unit\":\"px\",\"size\":16,\"sizes\":[]},\"icons_only_closed\":\"yes\",\"height\":{\"unit\":\"px\",\"size\":358,\"sizes\":[]},\"height_tablet\":{\"unit\":\"px\",\"size\":320,\"sizes\":[]},\"bar_width\":{\"unit\":\"px\",\"size\":81,\"sizes\":[]},\"bar_width_tablet\":{\"unit\":\"px\",\"size\":64,\"sizes\":[]},\"icon_size\":{\"unit\":\"px\",\"size\":57,\"sizes\":[]},\"icon_size_tablet\":{\"unit\":\"px\",\"size\":44,\"sizes\":[]},\"icon_size_mobile\":{\"unit\":\"px\",\"size\":40,\"sizes\":[]},\"radius\":{\"unit\":\"px\",\"size\":16,\"sizes\":[]},\"items\":[{\"_id\":\"ln01a01\",\"image\":{\"id\":877,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-icono-aportamos.svg\"},\"title\":\"Aportamos experiencia\",\"text\":\"Compartimos lo que vemos en la operaci\\u00f3n diaria de aseguradoras de la regi\\u00f3n, desde el lanzamiento de un producto hasta la adaptaci\\u00f3n a un cambio regulatorio.\",\"link_text\":\"\",\"color_1\":\"#b8541d\",\"color_2\":\"#f0b45a\"},{\"_id\":\"ln01a02\",\"image\":{\"id\":878,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-icono-escuchamos.svg\"},\"title\":\"Escuchamos al sector\",\"text\":\"Escuchamos a aseguradoras, reguladores y aliados en cada encuentro para entender qu\\u00e9 necesita el mercado y qu\\u00e9 le exige hoy a su operaci\\u00f3n.\",\"link_text\":\"\",\"color_1\":\"#1f7436\",\"color_2\":\"#3fb456\"},{\"_id\":\"ln01a03\",\"image\":{\"id\":879,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-icono-actualizamos.svg\"},\"title\":\"Nos actualizamos\",\"text\":\"Volvemos de cada encuentro con lo aprendido para llevarlo al producto y mantener el core al ritmo del mercado y de la regulaci\\u00f3n.\",\"link_text\":\"\",\"color_1\":\"#b8541d\",\"color_2\":\"#f0b45a\"}],\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(22px, 1.823vw, 35px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\"},\"elements\":[]}],\"isInner\":false},{\"id\":\"ev5a001\",\"elType\":\"container\",\"settings\":{\"content_width\":\"boxed\",\"css_classes\":\"bg-dark-glow bg-dark-glow--tr\",\"flex_direction\":\"column\",\"flex_align_items\":\"stretch\",\"padding\":{\"unit\":\"px\",\"top\":\"175\",\"right\":\"24\",\"bottom\":\"72\",\"left\":\"24\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"88\",\"right\":\"24\",\"bottom\":\"56\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"64\",\"right\":\"20\",\"bottom\":\"40\",\"left\":\"20\",\"isLinked\":false},\"flex_gap\":{\"unit\":\"px\",\"size\":85,\"column\":\"85\",\"row\":\"85\"},\"flex_gap_mobile\":{\"unit\":\"px\",\"size\":40,\"column\":\"40\",\"row\":\"40\"}},\"elements\":[{\"id\":\"ev5b001\",\"elType\":\"widget\",\"widgetType\":\"consis-text-block\",\"settings\":{\"title_text\":\"El futuro InsurTech que se discute hoy\",\"text\":\"<p>En los foros del sector se repiten las mismas preguntas. Todas terminan en un cambio de producto, de tarifa o de integraci\\u00f3n, y ese cambio se ejecuta en el core.<\\/p>\",\"align\":\"left\",\"max_width\":{\"unit\":\"px\",\"size\":850,\"sizes\":[]},\"center_block\":\"yes\",\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(26px, 1.901vw, 36.5px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\",\"text_typography_typography\":\"custom\",\"text_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.859vw, 16.5px)\",\"sizes\":[]},\"text_typography_font_weight\":\"400\",\"text_typography_line_height\":{\"unit\":\"em\",\"size\":1.3,\"sizes\":[]}},\"elements\":[]},{\"id\":\"ev5c001\",\"elType\":\"widget\",\"widgetType\":\"consis-illustrated-cards\",\"settings\":{\"cards\":[{\"_id\":\"ic01a01\",\"image\":{\"id\":867,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-3d-finanzas.webp\"},\"title\":\"Finanzas abiertas e integraci\\u00f3n\",\"text\":\"Compartir datos de forma segura con bancos, canales y terceros exige un core abierto, con APIs y reglas claras.\"},{\"_id\":\"ic01a02\",\"image\":{\"id\":868,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-3d-ia.webp\"},\"title\":\"Inteligencia artificial con criterio\",\"text\":\"La IA promete eficiencia en suscripci\\u00f3n, siniestros y servicio. Su resultado depende de la calidad de los datos y de la arquitectura que la sostiene.\"},{\"_id\":\"ic01a03\",\"image\":{\"id\":872,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-3d-riesgos.webp\"},\"title\":\"Riesgos catastr\\u00f3ficos y reaseguro\",\"text\":\"Los eventos clim\\u00e1ticos y s\\u00edsmicos recientes presionan tarifas, contratos y cesiones. Responder r\\u00e1pido pide sistemas que recalculen y reporten con precisi\\u00f3n.\"},{\"_id\":\"ic01a04\",\"image\":{\"id\":870,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-3d-productos.webp\"},\"title\":\"Nuevos productos y m\\u00e1s cobertura\",\"text\":\"Seguros param\\u00e9tricos, microseguros y coberturas para segmentos que hoy est\\u00e1n por fuera del sistema ampl\\u00edan el mercado. Lanzarlos a tiempo depende de la flexibilidad del core.\"},{\"_id\":\"ic01a05\",\"image\":{\"id\":871,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-3d-regulacion.webp\"},\"title\":\"Regulaci\\u00f3n y supervisi\\u00f3n en evoluci\\u00f3n\",\"text\":\"Marcos m\\u00e1s proporcionales y nuevas exigencias de reporte cambian la operaci\\u00f3n. Adaptarse sin rehacer sistemas es una ventaja competitiva.\"},{\"_id\":\"ic01a06\",\"image\":{\"id\":869,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/12\\/evento-3d-personas.webp\"},\"title\":\"De cubrir eventos a acompa\\u00f1ar personas\",\"text\":\"La industria avanza hacia relaciones continuas con el asegurado. Ese modelo necesita una visi\\u00f3n \\u00fanica del cliente en todos los ramos.\"}],\"max_width\":{\"unit\":\"px\",\"size\":850,\"sizes\":[]},\"columns\":2,\"columns_tablet\":2,\"columns_mobile\":1,\"row_gap\":{\"unit\":\"px\",\"size\":16,\"sizes\":[]},\"row_gap_mobile\":{\"unit\":\"px\",\"size\":20,\"sizes\":[]}},\"elements\":[]}],\"isInner\":false},{\"id\":\"ev6a001\",\"elType\":\"container\",\"settings\":{\"content_width\":\"boxed\",\"css_classes\":\"bg-dark-glow bg-dark-glow--top bg-dark-glow--no-tr\",\"flex_align_items\":\"stretch\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"24\",\"bottom\":\"0\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"20\",\"bottom\":\"0\",\"left\":\"20\",\"isLinked\":false}},\"elements\":[{\"id\":\"ev6b001\",\"elType\":\"widget\",\"widgetType\":\"consis-cta\",\"settings\":{\"title_text\":\"Conversemos en el pr\\u00f3ximo encuentro\",\"text_text\":\"Si vas a estar en un evento del sector o quieres llevar alguna de estas preguntas a tu aseguradora, escr\\u00edbenos. Coordinamos una reuni\\u00f3n con nuestro equipo, en persona o virtual.\",\"btn_text\":\"Agenda una reuni\\u00f3n en Fasecolda\",\"btn_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/evento\\/fasecolda-2026\\/\"},\"btn_style\":\"fill\",\"btn2_text\":\"S\\u00edguenos en LinkedIn\",\"btn2_link\":{\"url\":\"#\",\"is_external\":\"\",\"nofollow\":\"\"},\"btn2_style\":\"light\",\"background\":\"none\",\"title_max_width\":{\"unit\":\"px\",\"size\":900,\"sizes\":[]},\"text_max_width\":{\"unit\":\"px\",\"size\":850,\"sizes\":[]},\"title_spacing\":{\"unit\":\"px\",\"size\":28,\"sizes\":[]},\"title_spacing_mobile\":{\"unit\":\"px\",\"size\":12,\"sizes\":[]},\"text_spacing\":{\"unit\":\"px\",\"size\":42,\"sizes\":[]},\"text_spacing_mobile\":{\"unit\":\"px\",\"size\":24,\"sizes\":[]},\"padding\":{\"unit\":\"px\",\"top\":\"36\",\"right\":\"0\",\"bottom\":\"96\",\"left\":\"0\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"32\",\"right\":\"0\",\"bottom\":\"80\",\"left\":\"0\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"24\",\"right\":\"0\",\"bottom\":\"64\",\"left\":\"0\",\"isLinked\":false},\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(28px, 2.214vw, 42.5px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\",\"text_typography_typography\":\"custom\",\"text_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.859vw, 16.5px)\",\"sizes\":[]},\"text_typography_font_weight\":\"400\",\"text_typography_line_height\":{\"unit\":\"em\",\"size\":1.3,\"sizes\":[]},\"btn_typography_typography\":\"custom\",\"btn_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.885vw, 17px)\",\"sizes\":[]},\"btn_typography_font_weight\":\"700\",\"btn2_typography_typography\":\"custom\",\"btn2_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.885vw, 17px)\",\"sizes\":[]},\"btn2_typography_font_weight\":\"700\"},\"elements\":[]}],\"isInner\":false}]"
             },
             {
                 "meta_id": "3090",
@@ -20917,7 +21442,7 @@
                 "meta_id": "4043",
                 "post_id": "63",
                 "meta_key": "_elementor_data",
-                "meta_value": "[{\"id\":\"4458e6a\",\"elType\":\"container\",\"settings\":{\"content_width\":\"full\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":true},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"},\"css_classes\":\"bg-network bg-network--left z-over\"},\"elements\":[{\"id\":\"4e00c03\",\"elType\":\"widget\",\"settings\":{\"btn1_text\":\"\",\"breadcrumb\":\"auto\",\"title_text\":\"Ideas para modernizar <br>tu core sin reemplazarlo todo\",\"subtitle_text\":\"Blog, formaci\\u00f3n con Consis University, reportes de validaci\\u00f3n externa y agenda del sector.\",\"btn1_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/contacto\\/#agenda\"},\"btn2_text\":\"\",\"layout\":\"centered\",\"background\":\"none\",\"media_type\":\"image\",\"consis_motion\":\"none\",\"min_height\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"min_height_tablet\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"page_label\":\"Recursos\",\"padding\":{\"unit\":\"px\",\"top\":\"75\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"40\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"28\",\"right\":\"20\",\"bottom\":\"0\",\"left\":\"20\",\"isLinked\":false},\"media_image\":{\"id\":393,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/11\\/recursos.webp\"},\"media_image_size\":\"consis-hero\",\"media_priority\":\"yes\",\"media_position\":\"center 40%\",\"media_overlap\":\"yes\",\"media_overlap_pct\":{\"unit\":\"%\",\"size\":45,\"sizes\":[]},\"media_frame\":3.08,\"media_frame_mobile\":1.8,\"media_radius\":{\"unit\":\"px\",\"top\":\"24\",\"right\":\"24\",\"bottom\":\"24\",\"left\":\"24\",\"isLinked\":true},\"media_border_border\":\"solid\",\"media_border_width\":{\"unit\":\"px\",\"top\":\"2\",\"right\":\"2\",\"bottom\":\"2\",\"left\":\"2\",\"isLinked\":true},\"media_border_color\":\"#4b7fd6\",\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(26px, 3.047vw, 58.5px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\",\"title_typography_line_height\":{\"unit\":\"em\",\"size\":1,\"sizes\":[]},\"subtitle_typography_typography\":\"custom\",\"subtitle_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.911vw, 17.5px)\",\"sizes\":[]},\"subtitle_typography_font_weight\":\"400\",\"breadcrumb_typography_typography\":\"custom\",\"breadcrumb_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(11px, 0.646vw, 12.4px)\",\"sizes\":[]},\"label_typography_typography\":\"custom\",\"label_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 1.021vw, 19.6px)\",\"sizes\":[]},\"label_typography_font_weight\":\"600\",\"subtitle_max_width\":{\"unit\":\"px\",\"size\":1000,\"sizes\":[]},\"title_spacing\":{\"unit\":\"px\",\"size\":38,\"sizes\":[]},\"subtitle_spacing\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"title_spacing_mobile\":{\"unit\":\"px\",\"size\":20,\"sizes\":[]}},\"elements\":[],\"widgetType\":\"consis-hero\"}],\"isInner\":false},{\"id\":\"6ddc28c\",\"elType\":\"container\",\"settings\":{\"content_width\":\"boxed\",\"css_classes\":\"bg-dark-glow bg-dark-glow--top\",\"flex_align_items\":\"stretch\",\"padding\":{\"unit\":\"px\",\"top\":\"405\",\"right\":\"24\",\"bottom\":\"88\",\"left\":\"24\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"250\",\"right\":\"24\",\"bottom\":\"72\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"110\",\"right\":\"20\",\"bottom\":\"56\",\"left\":\"20\",\"isLinked\":false},\"flex_gap\":{\"unit\":\"px\",\"size\":40,\"column\":\"40\",\"row\":\"40\"},\"flex_gap_mobile\":{\"unit\":\"px\",\"size\":56,\"column\":\"56\",\"row\":\"56\"}},\"elements\":[{\"id\":\"8ec31e3\",\"elType\":\"widget\",\"settings\":{\"title_text\":\"\",\"source\":\"manual\",\"layout\":\"tiles\",\"items\":[{\"title\":\"Blog\",\"text\":\"An\\u00e1lisis sobre core, no-code, IA y reaseguro para l\\u00edderes de aseguradoras en LATAM.\",\"link_text\":\"Ver blog\",\"link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/recursos\\/blog\\/\"},\"color_1\":\"#1a6530\",\"color_2\":\"#39a250\",\"_id\":\"0ae9772\"},{\"title\":\"Consis University\",\"text\":\"Formaci\\u00f3n especializada en Acsel Suite para tu equipo t\\u00e9cnico y de negocio.\",\"link_text\":\"Conocer programas\",\"link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/recursos\\/consis-university\\/\"},\"color_1\":\"#561800\",\"color_2\":\"#feae00\",\"_id\":\"b622e65\"},{\"title\":\"Reportes y Whitepapers\",\"text\":\"Los perfiles de validaci\\u00f3n Celent, disponibles para descarga.\",\"link_text\":\"Ver reportes\",\"link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/recursos\\/reportes\\/\"},\"color_1\":\"#095572\",\"color_2\":\"#00b1e8\",\"_id\":\"2673735\"},{\"title\":\"Eventos\",\"text\":\"Encu\\u00e9ntranos en Fasecolda 2026 y en la agenda del sector.\",\"link_text\":\"Ver eventos\",\"link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/recursos\\/eventos\\/\"},\"color_1\":\"#580002\",\"color_2\":\"#e91d23\",\"_id\":\"f450fab\"}],\"columns\":\"2\",\"max_width\":{\"unit\":\"px\",\"size\":1200,\"sizes\":[]},\"consis_motion\":\"slide-up\",\"consis_motion_stagger\":{\"size\":110}},\"elements\":[],\"widgetType\":\"consis-resource-cards\"}],\"isInner\":false}]"
+                "meta_value": "[{\"id\":\"4458e6a\",\"elType\":\"container\",\"settings\":{\"content_width\":\"full\",\"padding\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"0\",\"left\":\"0\",\"isLinked\":true},\"flex_gap\":{\"unit\":\"px\",\"size\":0,\"column\":\"0\",\"row\":\"0\"},\"css_classes\":\"bg-network bg-network--left z-over\"},\"elements\":[{\"id\":\"4e00c03\",\"elType\":\"widget\",\"settings\":{\"btn1_text\":\"\",\"breadcrumb\":\"auto\",\"title_text\":\"Ideas para modernizar <br>tu core sin reemplazarlo todo\",\"subtitle_text\":\"Blog, formaci\\u00f3n con Consis University, reportes de validaci\\u00f3n externa y agenda del sector.\",\"btn1_link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/contacto\\/#agenda\"},\"btn2_text\":\"\",\"layout\":\"centered\",\"background\":\"none\",\"media_type\":\"image\",\"consis_motion\":\"none\",\"min_height\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"min_height_tablet\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"page_label\":\"Recursos\",\"padding\":{\"unit\":\"px\",\"top\":\"75\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"40\",\"right\":\"32\",\"bottom\":\"0\",\"left\":\"32\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"28\",\"right\":\"20\",\"bottom\":\"0\",\"left\":\"20\",\"isLinked\":false},\"media_image\":{\"id\":393,\"url\":\"{{CONSIS_HOME_JSON}}\\/wp-content\\/uploads\\/2026\\/11\\/recursos.webp\"},\"media_image_size\":\"consis-hero\",\"media_priority\":\"yes\",\"media_position\":\"center 40%\",\"media_overlap\":\"yes\",\"media_overlap_pct\":{\"unit\":\"%\",\"size\":45,\"sizes\":[]},\"media_frame\":3.08,\"media_frame_mobile\":1.8,\"media_radius\":{\"unit\":\"px\",\"top\":\"24\",\"right\":\"24\",\"bottom\":\"24\",\"left\":\"24\",\"isLinked\":true},\"media_border_border\":\"solid\",\"media_border_width\":{\"unit\":\"px\",\"top\":\"2\",\"right\":\"2\",\"bottom\":\"2\",\"left\":\"2\",\"isLinked\":true},\"media_border_color\":\"#4b7fd6\",\"title_typography_typography\":\"custom\",\"title_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(26px, 3.047vw, 58.5px)\",\"sizes\":[]},\"title_typography_font_weight\":\"700\",\"title_typography_line_height\":{\"unit\":\"em\",\"size\":1,\"sizes\":[]},\"subtitle_typography_typography\":\"custom\",\"subtitle_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 0.911vw, 17.5px)\",\"sizes\":[]},\"subtitle_typography_font_weight\":\"400\",\"breadcrumb_typography_typography\":\"custom\",\"breadcrumb_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(11px, 0.646vw, 12.4px)\",\"sizes\":[]},\"label_typography_typography\":\"custom\",\"label_typography_font_size\":{\"unit\":\"custom\",\"size\":\"clamp(15px, 1.021vw, 19.6px)\",\"sizes\":[]},\"label_typography_font_weight\":\"600\",\"subtitle_max_width\":{\"unit\":\"px\",\"size\":1000,\"sizes\":[]},\"title_spacing\":{\"unit\":\"px\",\"size\":38,\"sizes\":[]},\"subtitle_spacing\":{\"unit\":\"px\",\"size\":0,\"sizes\":[]},\"title_spacing_mobile\":{\"unit\":\"px\",\"size\":20,\"sizes\":[]}},\"elements\":[],\"widgetType\":\"consis-hero\"}],\"isInner\":false},{\"id\":\"6ddc28c\",\"elType\":\"container\",\"settings\":{\"content_width\":\"boxed\",\"css_classes\":\"bg-dark-glow bg-dark-glow--top\",\"flex_align_items\":\"stretch\",\"padding\":{\"unit\":\"px\",\"top\":\"405\",\"right\":\"24\",\"bottom\":\"88\",\"left\":\"24\",\"isLinked\":false},\"padding_tablet\":{\"unit\":\"px\",\"top\":\"250\",\"right\":\"24\",\"bottom\":\"72\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"110\",\"right\":\"20\",\"bottom\":\"56\",\"left\":\"20\",\"isLinked\":false},\"flex_gap\":{\"unit\":\"px\",\"size\":40,\"column\":\"40\",\"row\":\"40\"},\"flex_gap_mobile\":{\"unit\":\"px\",\"size\":56,\"column\":\"56\",\"row\":\"56\"}},\"elements\":[{\"id\":\"8ec31e3\",\"elType\":\"widget\",\"settings\":{\"title_text\":\"\",\"source\":\"manual\",\"layout\":\"folder\",\"items\":[{\"title\":\"Blog\",\"text\":\"An\\u00e1lisis sobre core, no-code, IA y reaseguro para l\\u00edderes de aseguradoras en LATAM.\",\"link_text\":\"Ver blog\",\"link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/recursos\\/blog\\/\"},\"color_1\":\"#1f8a3c\",\"color_2\":\"#1f8a3c\",\"_id\":\"0ae9772\"},{\"title\":\"Consis University\",\"text\":\"Formaci\\u00f3n especializada en Acsel Suite para tu equipo t\\u00e9cnico y de negocio.\",\"link_text\":\"Conocer programas\",\"link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/recursos\\/consis-university\\/\"},\"color_1\":\"#c4560e\",\"color_2\":\"#c4560e\",\"_id\":\"b622e65\"},{\"title\":\"Reportes y Whitepapers\",\"text\":\"Los perfiles de validaci\\u00f3n Celent, disponibles para descarga.\",\"link_text\":\"Ver reportes\",\"link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/recursos\\/reportes\\/\"},\"color_1\":\"#0a6a88\",\"color_2\":\"#0a6a88\",\"_id\":\"2673735\"},{\"title\":\"Eventos\",\"text\":\"Encu\\u00e9ntranos en Fasecolda 2026 y en la agenda del sector.\",\"link_text\":\"Ver eventos\",\"link\":{\"url\":\"{{CONSIS_HOME_JSON}}\\/recursos\\/eventos\\/\"},\"color_1\":\"#a81c1c\",\"color_2\":\"#a81c1c\",\"_id\":\"f450fab\"}],\"columns\":\"2\",\"max_width\":{\"unit\":\"px\",\"size\":1200,\"sizes\":[]},\"consis_motion\":\"slide-up\",\"consis_motion_stagger\":{\"size\":110}},\"elements\":[],\"widgetType\":\"consis-resource-cards\"}],\"isInner\":false}]"
             },
             {
                 "meta_id": "4044",
@@ -24326,6 +24851,366 @@
                 "post_id": "398",
                 "meta_key": "_elementor_global_class_usage_indexed",
                 "meta_value": "1"
+            },
+            {
+                "meta_id": "8223",
+                "post_id": "851",
+                "meta_key": "_pingme",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8225",
+                "post_id": "851",
+                "meta_key": "_thumbnail_id",
+                "meta_value": "388"
+            },
+            {
+                "meta_id": "8226",
+                "post_id": "851",
+                "meta_key": "_consis_demo",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8227",
+                "post_id": "852",
+                "meta_key": "_pingme",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8229",
+                "post_id": "852",
+                "meta_key": "_thumbnail_id",
+                "meta_value": "389"
+            },
+            {
+                "meta_id": "8230",
+                "post_id": "852",
+                "meta_key": "_consis_demo",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8231",
+                "post_id": "853",
+                "meta_key": "_pingme",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8233",
+                "post_id": "853",
+                "meta_key": "_thumbnail_id",
+                "meta_value": "386"
+            },
+            {
+                "meta_id": "8234",
+                "post_id": "853",
+                "meta_key": "_consis_demo",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8235",
+                "post_id": "854",
+                "meta_key": "_pingme",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8237",
+                "post_id": "854",
+                "meta_key": "_thumbnail_id",
+                "meta_value": "387"
+            },
+            {
+                "meta_id": "8238",
+                "post_id": "854",
+                "meta_key": "_consis_demo",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8239",
+                "post_id": "855",
+                "meta_key": "_pingme",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8241",
+                "post_id": "855",
+                "meta_key": "_thumbnail_id",
+                "meta_value": "388"
+            },
+            {
+                "meta_id": "8242",
+                "post_id": "855",
+                "meta_key": "_consis_demo",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8243",
+                "post_id": "856",
+                "meta_key": "_pingme",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8245",
+                "post_id": "856",
+                "meta_key": "_thumbnail_id",
+                "meta_value": "389"
+            },
+            {
+                "meta_id": "8246",
+                "post_id": "856",
+                "meta_key": "_consis_demo",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8247",
+                "post_id": "857",
+                "meta_key": "_pingme",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8249",
+                "post_id": "857",
+                "meta_key": "_thumbnail_id",
+                "meta_value": "386"
+            },
+            {
+                "meta_id": "8250",
+                "post_id": "857",
+                "meta_key": "_consis_demo",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8251",
+                "post_id": "858",
+                "meta_key": "_pingme",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8253",
+                "post_id": "858",
+                "meta_key": "_thumbnail_id",
+                "meta_value": "387"
+            },
+            {
+                "meta_id": "8254",
+                "post_id": "858",
+                "meta_key": "_consis_demo",
+                "meta_value": "1"
+            },
+            {
+                "meta_id": "8273",
+                "post_id": "867",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-3d-finanzas.webp"
+            },
+            {
+                "meta_id": "8274",
+                "post_id": "867",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:369;s:6:\"height\";i:286;s:4:\"file\";s:31:\"2026/12/evento-3d-finanzas.webp\";s:8:\"filesize\";i:12148;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:31:\"evento-3d-finanzas-300x233.webp\";s:5:\"width\";i:300;s:6:\"height\";i:233;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:5778;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:31:\"evento-3d-finanzas-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:3460;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:31:\"evento-3d-finanzas-206x160.webp\";s:5:\"width\";i:206;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:3792;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8275",
+                "post_id": "867",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Ilustración 3D roja de finanzas abiertas"
+            },
+            {
+                "meta_id": "8276",
+                "post_id": "868",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-3d-ia.webp"
+            },
+            {
+                "meta_id": "8277",
+                "post_id": "868",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:370;s:6:\"height\";i:286;s:4:\"file\";s:25:\"2026/12/evento-3d-ia.webp\";s:8:\"filesize\";i:10636;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:25:\"evento-3d-ia-300x232.webp\";s:5:\"width\";i:300;s:6:\"height\";i:232;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:4256;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:25:\"evento-3d-ia-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:2304;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:25:\"evento-3d-ia-207x160.webp\";s:5:\"width\";i:207;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:2524;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8278",
+                "post_id": "868",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Ilustración 3D roja de un chip de inteligencia artificial"
+            },
+            {
+                "meta_id": "8289",
+                "post_id": "869",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-3d-personas.webp"
+            },
+            {
+                "meta_id": "8290",
+                "post_id": "869",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:370;s:6:\"height\";i:286;s:4:\"file\";s:31:\"2026/12/evento-3d-personas.webp\";s:8:\"filesize\";i:15488;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:31:\"evento-3d-personas-300x232.webp\";s:5:\"width\";i:300;s:6:\"height\";i:232;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:7594;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:31:\"evento-3d-personas-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:4212;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:31:\"evento-3d-personas-207x160.webp\";s:5:\"width\";i:207;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:4732;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8291",
+                "post_id": "869",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Ilustración 3D roja de un portátil con personas"
+            },
+            {
+                "meta_id": "8292",
+                "post_id": "870",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-3d-productos.webp"
+            },
+            {
+                "meta_id": "8293",
+                "post_id": "870",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:370;s:6:\"height\";i:286;s:4:\"file\";s:32:\"2026/12/evento-3d-productos.webp\";s:8:\"filesize\";i:7968;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:32:\"evento-3d-productos-300x232.webp\";s:5:\"width\";i:300;s:6:\"height\";i:232;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:4030;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:32:\"evento-3d-productos-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:2566;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:32:\"evento-3d-productos-207x160.webp\";s:5:\"width\";i:207;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:2696;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8294",
+                "post_id": "870",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Ilustración 3D roja de un engranaje con una caja de producto"
+            },
+            {
+                "meta_id": "8295",
+                "post_id": "871",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-3d-regulacion.webp"
+            },
+            {
+                "meta_id": "8296",
+                "post_id": "871",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:369;s:6:\"height\";i:286;s:4:\"file\";s:33:\"2026/12/evento-3d-regulacion.webp\";s:8:\"filesize\";i:4884;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:33:\"evento-3d-regulacion-300x233.webp\";s:5:\"width\";i:300;s:6:\"height\";i:233;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:2328;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:33:\"evento-3d-regulacion-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:1482;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:33:\"evento-3d-regulacion-206x160.webp\";s:5:\"width\";i:206;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:1534;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8297",
+                "post_id": "871",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Ilustración 3D de una lupa"
+            },
+            {
+                "meta_id": "8298",
+                "post_id": "872",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-3d-riesgos.webp"
+            },
+            {
+                "meta_id": "8299",
+                "post_id": "872",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:369;s:6:\"height\";i:286;s:4:\"file\";s:30:\"2026/12/evento-3d-riesgos.webp\";s:8:\"filesize\";i:7396;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:30:\"evento-3d-riesgos-300x233.webp\";s:5:\"width\";i:300;s:6:\"height\";i:233;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:3720;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:30:\"evento-3d-riesgos-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:2474;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:30:\"evento-3d-riesgos-206x160.webp\";s:5:\"width\";i:206;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:2542;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8300",
+                "post_id": "872",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Ilustración 3D roja de una señal de advertencia"
+            },
+            {
+                "meta_id": "8301",
+                "post_id": "873",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-galeria-cierre.webp"
+            },
+            {
+                "meta_id": "8302",
+                "post_id": "873",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:324;s:6:\"height\";i:327;s:4:\"file\";s:34:\"2026/12/evento-galeria-cierre.webp\";s:8:\"filesize\";i:28656;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:34:\"evento-galeria-cierre-297x300.webp\";s:5:\"width\";i:297;s:6:\"height\";i:300;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:14832;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:34:\"evento-galeria-cierre-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:5652;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:34:\"evento-galeria-cierre-159x160.webp\";s:5:\"width\";i:159;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:6104;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8303",
+                "post_id": "873",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Mesa de reuniones del stand de Consis"
+            },
+            {
+                "meta_id": "8304",
+                "post_id": "874",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-galeria-equipo.webp"
+            },
+            {
+                "meta_id": "8305",
+                "post_id": "874",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:368;s:6:\"height\";i:327;s:4:\"file\";s:34:\"2026/12/evento-galeria-equipo.webp\";s:8:\"filesize\";i:41190;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:34:\"evento-galeria-equipo-300x267.webp\";s:5:\"width\";i:300;s:6:\"height\";i:267;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:17428;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:34:\"evento-galeria-equipo-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:6550;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:34:\"evento-galeria-equipo-180x160.webp\";s:5:\"width\";i:180;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:7596;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8306",
+                "post_id": "874",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Equipo de Consis en el stand"
+            },
+            {
+                "meta_id": "8307",
+                "post_id": "875",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-galeria-escenario.webp"
+            },
+            {
+                "meta_id": "8308",
+                "post_id": "875",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:368;s:6:\"height\";i:327;s:4:\"file\";s:37:\"2026/12/evento-galeria-escenario.webp\";s:8:\"filesize\";i:30756;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:37:\"evento-galeria-escenario-300x267.webp\";s:5:\"width\";i:300;s:6:\"height\";i:267;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:12922;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:37:\"evento-galeria-escenario-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:5140;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:37:\"evento-galeria-escenario-180x160.webp\";s:5:\"width\";i:180;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:6338;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8309",
+                "post_id": "875",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Auditorio de un encuentro del sector asegurador con patrocinadores"
+            },
+            {
+                "meta_id": "8310",
+                "post_id": "876",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-galeria-stand.webp"
+            },
+            {
+                "meta_id": "8311",
+                "post_id": "876",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:369;s:6:\"height\";i:327;s:4:\"file\";s:33:\"2026/12/evento-galeria-stand.webp\";s:8:\"filesize\";i:35050;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:33:\"evento-galeria-stand-300x266.webp\";s:5:\"width\";i:300;s:6:\"height\";i:266;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:15072;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:33:\"evento-galeria-stand-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:5858;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:33:\"evento-galeria-stand-181x160.webp\";s:5:\"width\";i:181;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:7058;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "8312",
+                "post_id": "876",
+                "meta_key": "_wp_attachment_image_alt",
+                "meta_value": "Stand de Consis International en un evento del sector"
+            },
+            {
+                "meta_id": "8323",
+                "post_id": "877",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-icono-aportamos.svg"
+            },
+            {
+                "meta_id": "8324",
+                "post_id": "877",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:4:{s:5:\"width\";i:64;s:6:\"height\";i:64;s:4:\"file\";s:34:\"2026/12/evento-icono-aportamos.svg\";s:5:\"sizes\";a:11:{s:9:\"thumbnail\";a:5:{s:5:\"width\";s:3:\"150\";s:6:\"height\";s:3:\"150\";s:4:\"crop\";s:1:\"1\";s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:6:\"medium\";a:5:{s:5:\"width\";s:3:\"300\";s:6:\"height\";s:3:\"300\";s:4:\"crop\";b:0;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:12:\"medium_large\";a:5:{s:5:\"width\";s:3:\"768\";s:6:\"height\";s:1:\"0\";s:4:\"crop\";b:0;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:5:\"large\";a:5:{s:5:\"width\";s:4:\"1024\";s:6:\"height\";s:4:\"1024\";s:4:\"crop\";b:0;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:9:\"1536x1536\";a:5:{s:5:\"width\";i:1536;s:6:\"height\";i:1536;s:4:\"crop\";i:0;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:9:\"2048x2048\";a:5:{s:5:\"width\";i:2048;s:6:\"height\";i:2048;s:4:\"crop\";i:0;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-card\";a:5:{s:5:\"width\";i:640;s:6:\"height\";i:420;s:4:\"crop\";i:1;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:14:\"consis-card-2x\";a:5:{s:5:\"width\";i:1280;s:6:\"height\";i:840;s:4:\"crop\";i:1;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-hero\";a:5:{s:5:\"width\";i:1200;s:6:\"height\";i:0;s:4:\"crop\";i:0;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:14:\"consis-hero-2x\";a:5:{s:5:\"width\";i:2400;s:6:\"height\";i:0;s:4:\"crop\";i:0;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-logo\";a:5:{s:5:\"width\";i:320;s:6:\"height\";i:160;s:4:\"crop\";i:0;s:4:\"file\";s:26:\"evento-icono-aportamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}}}"
+            },
+            {
+                "meta_id": "8325",
+                "post_id": "878",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-icono-escuchamos.svg"
+            },
+            {
+                "meta_id": "8326",
+                "post_id": "878",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:4:{s:5:\"width\";i:64;s:6:\"height\";i:64;s:4:\"file\";s:35:\"2026/12/evento-icono-escuchamos.svg\";s:5:\"sizes\";a:11:{s:9:\"thumbnail\";a:5:{s:5:\"width\";s:3:\"150\";s:6:\"height\";s:3:\"150\";s:4:\"crop\";s:1:\"1\";s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:6:\"medium\";a:5:{s:5:\"width\";s:3:\"300\";s:6:\"height\";s:3:\"300\";s:4:\"crop\";b:0;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:12:\"medium_large\";a:5:{s:5:\"width\";s:3:\"768\";s:6:\"height\";s:1:\"0\";s:4:\"crop\";b:0;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:5:\"large\";a:5:{s:5:\"width\";s:4:\"1024\";s:6:\"height\";s:4:\"1024\";s:4:\"crop\";b:0;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:9:\"1536x1536\";a:5:{s:5:\"width\";i:1536;s:6:\"height\";i:1536;s:4:\"crop\";i:0;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:9:\"2048x2048\";a:5:{s:5:\"width\";i:2048;s:6:\"height\";i:2048;s:4:\"crop\";i:0;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-card\";a:5:{s:5:\"width\";i:640;s:6:\"height\";i:420;s:4:\"crop\";i:1;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:14:\"consis-card-2x\";a:5:{s:5:\"width\";i:1280;s:6:\"height\";i:840;s:4:\"crop\";i:1;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-hero\";a:5:{s:5:\"width\";i:1200;s:6:\"height\";i:0;s:4:\"crop\";i:0;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:14:\"consis-hero-2x\";a:5:{s:5:\"width\";i:2400;s:6:\"height\";i:0;s:4:\"crop\";i:0;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-logo\";a:5:{s:5:\"width\";i:320;s:6:\"height\";i:160;s:4:\"crop\";i:0;s:4:\"file\";s:27:\"evento-icono-escuchamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}}}"
+            },
+            {
+                "meta_id": "8327",
+                "post_id": "879",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/evento-icono-actualizamos.svg"
+            },
+            {
+                "meta_id": "8328",
+                "post_id": "879",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:4:{s:5:\"width\";i:64;s:6:\"height\";i:64;s:4:\"file\";s:37:\"2026/12/evento-icono-actualizamos.svg\";s:5:\"sizes\";a:11:{s:9:\"thumbnail\";a:5:{s:5:\"width\";s:3:\"150\";s:6:\"height\";s:3:\"150\";s:4:\"crop\";s:1:\"1\";s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:6:\"medium\";a:5:{s:5:\"width\";s:3:\"300\";s:6:\"height\";s:3:\"300\";s:4:\"crop\";b:0;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:12:\"medium_large\";a:5:{s:5:\"width\";s:3:\"768\";s:6:\"height\";s:1:\"0\";s:4:\"crop\";b:0;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:5:\"large\";a:5:{s:5:\"width\";s:4:\"1024\";s:6:\"height\";s:4:\"1024\";s:4:\"crop\";b:0;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:9:\"1536x1536\";a:5:{s:5:\"width\";i:1536;s:6:\"height\";i:1536;s:4:\"crop\";i:0;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:9:\"2048x2048\";a:5:{s:5:\"width\";i:2048;s:6:\"height\";i:2048;s:4:\"crop\";i:0;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-card\";a:5:{s:5:\"width\";i:640;s:6:\"height\";i:420;s:4:\"crop\";i:1;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:14:\"consis-card-2x\";a:5:{s:5:\"width\";i:1280;s:6:\"height\";i:840;s:4:\"crop\";i:1;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-hero\";a:5:{s:5:\"width\";i:1200;s:6:\"height\";i:0;s:4:\"crop\";i:0;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:14:\"consis-hero-2x\";a:5:{s:5:\"width\";i:2400;s:6:\"height\";i:0;s:4:\"crop\";i:0;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}s:11:\"consis-logo\";a:5:{s:5:\"width\";i:320;s:6:\"height\";i:160;s:4:\"crop\";i:0;s:4:\"file\";s:29:\"evento-icono-actualizamos.svg\";s:9:\"mime-type\";s:13:\"image/svg+xml\";}}}"
             }
         ],
         "terms": [
@@ -24739,7 +25624,7 @@
                 "taxonomy": "category",
                 "description": "",
                 "parent": "0",
-                "count": "4"
+                "count": "11"
             },
             {
                 "term_taxonomy_id": "29",
@@ -24747,7 +25632,7 @@
                 "taxonomy": "category",
                 "description": "",
                 "parent": "0",
-                "count": "2"
+                "count": "3"
             },
             {
                 "term_taxonomy_id": "30",
@@ -25190,6 +26075,46 @@
             {
                 "object_id": "847",
                 "term_taxonomy_id": "31",
+                "term_order": "0"
+            },
+            {
+                "object_id": "851",
+                "term_taxonomy_id": "28",
+                "term_order": "0"
+            },
+            {
+                "object_id": "852",
+                "term_taxonomy_id": "28",
+                "term_order": "0"
+            },
+            {
+                "object_id": "853",
+                "term_taxonomy_id": "28",
+                "term_order": "0"
+            },
+            {
+                "object_id": "854",
+                "term_taxonomy_id": "28",
+                "term_order": "0"
+            },
+            {
+                "object_id": "855",
+                "term_taxonomy_id": "28",
+                "term_order": "0"
+            },
+            {
+                "object_id": "856",
+                "term_taxonomy_id": "29",
+                "term_order": "0"
+            },
+            {
+                "object_id": "857",
+                "term_taxonomy_id": "28",
+                "term_order": "0"
+            },
+            {
+                "object_id": "858",
+                "term_taxonomy_id": "28",
                 "term_order": "0"
             }
         ],

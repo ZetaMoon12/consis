@@ -89,6 +89,19 @@
   gap: var(--sp-3, 0.75rem);
 }
 
+// Sección oscura con luz solo arriba-derecha (más amplia que .bg-dark-glow), que se desvanece a negro
+// antes del borde inferior; la siguiente sección oscura (cierre) continúa en negro hasta el footer.
+.bg-dark-glow.bg-dark-glow--top.bg-dark-glow--no-tr {
+  // Cierre oscuro tras una sección con luz propia: sin luz arriba-derecha, solo la de abajo que enlaza con el footer.
+  background-image: radial-gradient(34% 100% at 100% 100%, var(--glow-strong) 0%, transparent 100%);
+}
+
+.bg-dark-glow.bg-dark-glow--tr {
+  background-image: radial-gradient(95% 52% at 100% 0%, var(--c-glow) 0%, transparent 78%),
+    radial-gradient(45% 30% at 0% 0%, color-mix(in srgb, var(--c-glow) 40%, transparent) 0%, transparent 100%);
+}
+
+
 // ---------------------------------------------------------------- Medios
 .c-media {
   position: relative;

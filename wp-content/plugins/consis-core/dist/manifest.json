@@ -1,12 +1,17 @@
 {
+  "_a11y-CA5rT6ii.js": {
+    "file": "assets/a11y-CA5rT6ii.js",
+    "name": "a11y"
+  },
   "_alpha-video-C8ONJq-k.js": {
     "file": "assets/alpha-video-C8ONJq-k.js",
     "name": "alpha-video"
   },
-  "_carousel-CWvJa8Po.js": {
-    "file": "assets/carousel-CWvJa8Po.js",
+  "_carousel-X-9oYSHC.js": {
+    "file": "assets/carousel-X-9oYSHC.js",
     "name": "carousel",
     "imports": [
+      "_a11y-CA5rT6ii.js",
       "_pause-toggle-DL166Kh-.js"
     ]
   },
@@ -63,7 +68,7 @@
     ]
   },
   "assets/src/scss/common.scss": {
-    "file": "assets/core-css-common-P4b-z_Vg.css",
+    "file": "assets/core-css-common-DX3QlvIO.css",
     "name": "core-css-common",
     "names": [
       "core-css-common.css"
@@ -105,8 +110,14 @@
     "src": "src/Elementor/Widgets/Badges/badges.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Blog_Grid/blog-grid.js": {
+    "file": "assets/widget-js-blog-grid-1XAu8i1V.js",
+    "name": "widget-js-blog-grid",
+    "src": "src/Elementor/Widgets/Blog_Grid/blog-grid.js",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Blog_Grid/blog-grid.scss": {
-    "file": "assets/widget-css-blog-grid-C1XGVslv.css",
+    "file": "assets/widget-css-blog-grid-DLqOr3ih.css",
     "name": "widget-css-blog-grid",
     "names": [
       "widget-css-blog-grid.css"
@@ -121,7 +132,7 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Business_Lines/business-lines.scss": {
-    "file": "assets/widget-css-business-lines-Bg9FMW8D.css",
+    "file": "assets/widget-css-business-lines-g8OKzF1E.css",
     "name": "widget-css-business-lines",
     "names": [
       "widget-css-business-lines.css"
@@ -130,12 +141,12 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Card_Carousel/card-carousel.js": {
-    "file": "assets/widget-js-card-carousel-DBgeMbnW.js",
+    "file": "assets/widget-js-card-carousel-CVsk-7bM.js",
     "name": "widget-js-card-carousel",
     "src": "src/Elementor/Widgets/Card_Carousel/card-carousel.js",
     "isEntry": true,
     "imports": [
-      "_carousel-CWvJa8Po.js"
+      "_carousel-X-9oYSHC.js"
     ]
   },
   "src/Elementor/Widgets/Card_Carousel/card-carousel.scss": {
@@ -190,7 +201,7 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Cta/cta.scss": {
-    "file": "assets/widget-css-cta-CCTQEfot.css",
+    "file": "assets/widget-css-cta-C6B7D3e_.css",
     "name": "widget-css-cta",
     "names": [
       "widget-css-cta.css"
@@ -214,12 +225,12 @@
     "isEntry": true
   },
   "src/Elementor/Widgets/Features/features.js": {
-    "file": "assets/widget-js-features-CxXE-Epr.js",
+    "file": "assets/widget-js-features-CmBmZKT-.js",
     "name": "widget-js-features",
     "src": "src/Elementor/Widgets/Features/features.js",
     "isEntry": true,
     "imports": [
-      "_carousel-CWvJa8Po.js"
+      "_carousel-X-9oYSHC.js"
     ]
   },
   "src/Elementor/Widgets/Features/features.scss": {
@@ -343,6 +354,15 @@
     "src": "src/Elementor/Widgets/Icon_List/icon-list.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Illustrated_Cards/illustrated-cards.scss": {
+    "file": "assets/widget-css-illustrated-cards-BrB9WTLL.css",
+    "name": "widget-css-illustrated-cards",
+    "names": [
+      "widget-css-illustrated-cards.css"
+    ],
+    "src": "src/Elementor/Widgets/Illustrated_Cards/illustrated-cards.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Logos/logos.js": {
     "file": "assets/widget-js-logos-CnB-pe4I.js",
     "name": "widget-js-logos",
@@ -376,6 +396,24 @@
     "src": "src/Elementor/Widgets/Module_Puzzle/module-puzzle.scss",
     "isEntry": true
   },
+  "src/Elementor/Widgets/Photo_Carousel/photo-carousel.js": {
+    "file": "assets/widget-js-photo-carousel-svPPRhci.js",
+    "name": "widget-js-photo-carousel",
+    "src": "src/Elementor/Widgets/Photo_Carousel/photo-carousel.js",
+    "isEntry": true,
+    "imports": [
+      "_a11y-CA5rT6ii.js"
+    ]
+  },
+  "src/Elementor/Widgets/Photo_Carousel/photo-carousel.scss": {
+    "file": "assets/widget-css-photo-carousel-0iXOJOcy.css",
+    "name": "widget-css-photo-carousel",
+    "names": [
+      "widget-css-photo-carousel.css"
+    ],
+    "src": "src/Elementor/Widgets/Photo_Carousel/photo-carousel.scss",
+    "isEntry": true
+  },
   "src/Elementor/Widgets/Posts_Grid/posts-grid.scss": {
     "file": "assets/widget-css-posts-grid-BOhC1tt5.css",
     "name": "widget-css-posts-grid",
@@ -404,7 +442,7 @@
     ]
   },
   "src/Elementor/Widgets/Resource_Cards/resource-cards.scss": {
-    "file": "assets/widget-css-resource-cards-BY95fOeb.css",
+    "file": "assets/widget-css-resource-cards-DE4K9f8c.css",
     "name": "widget-css-resource-cards",
     "names": [
       "widget-css-resource-cards.css"

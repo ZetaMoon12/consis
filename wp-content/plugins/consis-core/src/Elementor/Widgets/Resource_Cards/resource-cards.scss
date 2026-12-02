@@ -154,6 +154,50 @@
     &--cycle &__card::before { transition: none; }
   }
 
+  // ------------------------------------------------------------ Carpetas
+  // Cuerpo blanco con radio grande y borde azul claro; pestaña de color (--res-tab) arriba a la
+  // izquierda con la esquina derecha en diagonal. Toda la tarjeta es clicable (::after del enlace).
+  &--folder &__grid { gap: fluid(100, 56) fluid(28, 16); }
+
+  &--folder &__card {
+    --res-tab: var(--c-accent, #335dcb);
+    --res-tab-h: #{fluid(34, 22)};
+
+    isolation: isolate;
+    gap: fluid(10, 8);
+    min-height: fluid(270, 200);
+    padding: fluid(32, 22) fluid(28, 20) fluid(26, 20);
+    background: #fff;
+    border: 2px solid color-mix(in srgb, var(--c-accent, #335dcb) 40%, #fff);
+    border-radius: fluid(32, 22);
+    transition: transform 240ms var(--ease-out, ease), box-shadow 240ms var(--ease-out, ease);
+
+    &::before {
+      position: absolute;
+      top: calc(-2px - var(--res-tab-h));
+      left: -2px;
+      z-index: -1;
+      width: fluid(228, 150);
+      height: calc(var(--res-tab-h) + 2px);
+      content: '';
+      background: var(--res-tab);
+      border-radius: fluid(14, 10) 0 0 0;
+      clip-path: polygon(0 0, calc(100% - var(--res-tab-h)) 0, 100% 100%, 0 100%);
+    }
+  }
+
+  &--folder &__title { font-size: fluid(40, 28); line-height: 1.1; }
+  &--folder &__text { flex: 0 1 auto; font-size: fluid(17.5, 14); line-height: 1.25; }
+  &--folder &__link { margin-top: auto; font-size: fluid(20, 16); font-weight: 700; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &--folder &__card:hover,
+    &--folder &__card:focus-within {
+      box-shadow: 0 16px 36px rgb(4 8 20 / 28%);
+      transform: translateY(-4px);
+    }
+  }
+
   // ------------------------------------------------------------ Destacado
   &__feature {
     display: grid;
@@ -206,7 +250,8 @@
 
   @include mobile {
     &__grid,
-    &--tiles &__grid { grid-template-columns: minmax(0, 1fr); }
+    &--tiles &__grid,
+    &--folder &__grid { grid-template-columns: minmax(0, 1fr); }
 
     &__media { aspect-ratio: 4 / 3; }
   }

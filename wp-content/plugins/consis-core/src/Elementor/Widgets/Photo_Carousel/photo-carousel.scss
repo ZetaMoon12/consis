@@ -1,0 +1,53 @@
+@use 'mixins' as *;
+
+.c-pcar {
+  --pc-n: 3;
+  --pc-gap: 30px;
+  --pc-ratio: 1.165;
+
+  width: 100%;
+
+  &__track {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__slide {
+    flex: 0 0 calc((100% - (var(--pc-n) - 1) * var(--pc-gap)) / var(--pc-n));
+    width: calc((100% - (var(--pc-n) - 1) * var(--pc-gap)) / var(--pc-n));
+    height: auto;
+    margin-right: var(--pc-gap);
+  }
+
+  .c-pcar__img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: var(--pc-ratio);
+    object-fit: cover;
+    border-radius: 24px;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  // Sin JS la tira se desplaza con scroll nativo.
+  &__viewport:not(.swiper-initialized) &__track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    > * { scroll-snap-align: start; }
+  }
+
+  // Sangrado: la tira sigue hasta el borde derecho de la ventana y ahí se corta.
+  &--bleed &__viewport {
+    overflow: visible;
+    clip-path: inset(-40px -100vw -40px 0);
+  }
+
+  &:not(.c-pcar--bleed) &__viewport { overflow: hidden; }
+}
+
+:where(.elementor-widget-consis-photo-carousel) { width: 100%; }

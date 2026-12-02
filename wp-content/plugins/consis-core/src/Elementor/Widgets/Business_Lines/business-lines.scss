@@ -135,6 +135,23 @@
 
     .c-lines__title { white-space: normal; opacity: 1; }
 
+    // Opción "solo icono" en las barras cerradas (título oculto de forma accesible).
+    @at-root .c-lines-wrap--icons .c-lines__item:not(.is-active) .c-lines__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    // Con "solo icono", el panel abierto apila icono y título (como el diseño).
+    @at-root .c-lines-wrap--icons .c-lines__item.is-active .c-lines__toggle {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
     &__content { min-width: 0; padding: 12px 18px 20px; }
   }
 }

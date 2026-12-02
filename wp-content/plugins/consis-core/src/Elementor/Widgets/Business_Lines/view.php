@@ -20,7 +20,7 @@ $consis_auto  = 'yes' === ( $settings['autoplay'] ?? '' ) && count( $consis_item
 	? ' data-autoplay="' . esc_attr( (string) max( 1500, (int) ( $settings['autoplay_interval'] ?? 3500 ) ) ) . '"'
 	: '';
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-lines-wrap' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-lines-wrap', 'yes' === ( $settings['icons_only_closed'] ?? '' ) ? 'c-lines-wrap--icons' : '' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings ); ?>
 
 	<?php if ( $consis_items ) : ?>

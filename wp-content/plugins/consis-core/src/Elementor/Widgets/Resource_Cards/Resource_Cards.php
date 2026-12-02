@@ -5,6 +5,7 @@
  *  - feature: imagen grande con botón superpuesto y texto debajo.
  *  - cards:   tarjetas blancas con título, texto y enlace con flecha.
  *  - tiles:   mosaicos de color (degradado por tarjeta).
+ *  - folder:  tarjetas tipo carpeta: cuerpo blanco y pestaña de color (Color 1) arriba a la izquierda.
  *
  * @package Consis\Core
  */
@@ -93,6 +94,7 @@ final class Resource_Cards extends Widget_Base {
 					'feature' => esc_html__( 'Destacado (imagen grande)', 'consis-core' ),
 					'cards'   => esc_html__( 'Tarjetas', 'consis-core' ),
 					'tiles'   => esc_html__( 'Mosaicos de color', 'consis-core' ),
+					'folder'  => esc_html__( 'Carpetas (pestaña de color)', 'consis-core' ),
 				],
 			]
 		);
@@ -133,7 +135,7 @@ final class Resource_Cards extends Widget_Base {
 		$repeater->add_control( 'text', [ 'label' => esc_html__( 'Texto', 'consis-core' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3 ] );
 		$repeater->add_control( 'link_text', [ 'label' => esc_html__( 'Texto del enlace', 'consis-core' ), 'type' => Controls_Manager::TEXT, 'default' => 'Ver más' ] );
 		$repeater->add_control( 'link', [ 'label' => esc_html__( 'Enlace', 'consis-core' ), 'type' => Controls_Manager::URL ] );
-		$repeater->add_control( 'color_1', [ 'label' => esc_html__( 'Color 1 (mosaicos)', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'default' => '#1f7436' ] );
+		$repeater->add_control( 'color_1', [ 'label' => esc_html__( 'Color 1 (mosaicos / pestaña de la carpeta)', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'default' => '#1f7436' ] );
 		$repeater->add_control( 'color_2', [ 'label' => esc_html__( 'Color 2 (mosaicos)', 'consis-core' ), 'type' => Controls_Manager::COLOR, 'default' => '#3fb456' ] );
 
 		$this->add_control(
@@ -248,7 +250,7 @@ final class Resource_Cards extends Widget_Base {
 
 		return [
 			'items'  => $items,
-			'layout' => in_array( $settings['layout'] ?? '', [ 'feature', 'cards', 'tiles' ], true ) ? $settings['layout'] : 'cards',
+			'layout' => in_array( $settings['layout'] ?? '', [ 'feature', 'cards', 'tiles', 'folder' ], true ) ? $settings['layout'] : 'cards',
 			'cycle'  => 'yes' === ( $settings['tiles_cycle'] ?? '' ) && 'tiles' === ( $settings['layout'] ?? '' ) ? max( 700, min( 5000, (int) ( $settings['tiles_cycle_step'] ?? 1767 ) ) ) : 0,
 			'empty'  => 'manual' !== $source ? (string) ( $settings['empty_text'] ?? '' ) : '',
 		];

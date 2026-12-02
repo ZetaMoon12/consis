@@ -39,6 +39,22 @@
 
   &__btn { margin-top: var(--sp-2, 8px); }
 
+  // Dos botones: en fila (escritorio) y apilados a ancho de contenido (móvil).
+  &__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 24px;
+    justify-content: var(--cta-justify);
+    margin-top: var(--sp-2, 8px);
+
+    .c-cta__btn { margin-top: 0; }
+
+    @include mobile {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
   // Variante tarjeta: el fondo va en la caja.
   &--boxed { padding-block: var(--sp-section, 80px); }
 

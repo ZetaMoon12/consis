@@ -21,7 +21,14 @@ $consis_boxed = 'yes' === ( $settings['boxed'] ?? '' );
 			<?php
 			$widget->render_heading( 'title', 'c-cta__title', $settings );
 			$widget->render_heading( 'text', 'c-cta__text', $settings );
-			$widget->render_button( 'btn', 'c-cta__btn', $settings );
+			if ( '' !== trim( (string) ( $settings['btn2_text'] ?? '' ) ) ) {
+				echo '<div class="c-cta__btns">';
+				$widget->render_button( 'btn', 'c-cta__btn', $settings );
+				$widget->render_button( 'btn2', 'c-cta__btn c-cta__btn--2', $settings );
+				echo '</div>';
+			} else {
+				$widget->render_button( 'btn', 'c-cta__btn', $settings );
+			}
 			?>
 		</div>
 	</div>

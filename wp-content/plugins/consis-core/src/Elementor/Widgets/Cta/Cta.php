@@ -65,6 +65,7 @@ final class Cta extends Widget_Base {
 		);
 
 		$this->register_button_content( 'btn', [ 'text' => esc_html__( 'Agenda una consultoría', 'consis-core' ) ] );
+		$this->register_button_content( 'btn2', [ 'label' => esc_html__( 'Segundo botón (opcional)', 'consis-core' ), 'style' => 'light' ] );
 
 		$this->end_controls_section();
 
@@ -143,7 +144,8 @@ final class Cta extends Widget_Base {
 
 		$this->register_heading_style( 'title', '{{WRAPPER}} .c-cta__title', [ 'typography' => 'h2' ] );
 		$this->register_heading_style( 'text', '{{WRAPPER}} .c-cta__text', [ 'label' => esc_html__( 'Texto', 'consis-core' ), 'typography' => 'lead' ] );
-		$this->register_button_style( 'btn', '{{WRAPPER}} .c-cta__btn' );
+		$this->register_button_style( 'btn', '{{WRAPPER}} .c-cta__btn:not(.c-cta__btn--2)' );
+		$this->register_button_style( 'btn2', '{{WRAPPER}} .c-cta__btn--2', [ 'label' => esc_html__( 'Segundo botón', 'consis-core' ) ] );
 		$this->register_card_style( 'box', '{{WRAPPER}} .c-cta__box', [ 'label' => esc_html__( 'Caja', 'consis-core' ), 'hover' => false, 'padding' => false ] );
 
 		$this->end_controls_section();

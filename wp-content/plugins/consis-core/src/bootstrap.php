@@ -46,5 +46,6 @@ Plugin::instance()
 	->add( Content\Sync::class )
 	->add( Support\Assets::class )
 	->add( Elementor\Manager::class )
+	->add( Elementor\Widgets\Blog_Grid\Rest::class )
 	->add( Cli\Commands::class )
 	->boot();

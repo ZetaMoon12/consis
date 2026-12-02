@@ -1,5 +1,8 @@
 @use 'mixins' as *;
 
+// Degradado verde del diseño (oscuro a la izquierda, claro a la derecha).
+$blog-green: linear-gradient(105deg, color-mix(in srgb, var(--c-accent, #3ba752) 62%, #000) 0%, var(--c-accent, #3ba752) 100%);
+
 .c-blog {
   max-width: 1200px;
   margin-inline: auto;
@@ -13,38 +16,46 @@
     border-radius: 8px;
   }
 
-  &__feat { margin-bottom: fluid(72, 24); }
-
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: fluid(30, 20);
-    margin: 0;
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
     padding: 0;
-    list-style: none;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
-  &__card {
-    position: relative;
+  // Botón "Suscríbete" entre el destacado y la rejilla (diseño: ~24 px, 388 px de ancho).
+  .c-section__foot {
+    margin-block: fluid(67, 32) fluid(66, 36);
+  }
+
+  .c-section__foot .c-btn.c-section__btn {
+    min-width: fluid(388, 0);
+    padding-block: 0.7em;
+    font-size: fluid(24, 20);
+    font-weight: 600;
+
+    @include mobile { width: 100%; }
+  }
+
+  // ------------------------------------------------------------ Destacado
+  &__feat { margin: 0; }
+
+  &__card--feat {
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
     overflow: hidden;
-    min-height: 220px;
-    aspect-ratio: 1.38;
     color: #fff;
     text-decoration: none;
-    background: linear-gradient(135deg, var(--c-accent-deep, #0d2f17) 0%, var(--c-accent, #1f7436) 100%);
-    border: 2px solid color-mix(in srgb, var(--c-accent, #3ba752) 80%, #fff);
-    border-radius: fluid(24, 18);
+    background: $blog-green;
+    border: 1.5px solid color-mix(in srgb, var(--c-accent, #3ba752) 75%, #fff);
+    border-radius: fluid(30, 20);
     box-shadow: 0 12px 30px rgb(4 8 20 / 18%);
     transition: transform 260ms var(--ease-out, ease), box-shadow 260ms;
-
-    &::after {
-      position: absolute;
-      inset: 0;
-      content: '';
-      background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / 78%) 100%);
-    }
 
     &:hover {
       transform: translateY(-3px);
@@ -57,14 +68,126 @@
       outline: 3px solid var(--c-accent-2, #3fb456);
       outline-offset: 3px;
     }
+  }
 
-    &.is-noimage::after { background: radial-gradient(circle at 80% 10%, rgb(255 255 255 / 18%), transparent 60%); }
+  &__card--feat &__media {
+    aspect-ratio: 4.72;
+    background: linear-gradient(135deg, var(--c-accent-deep, #0d2f17), var(--c-accent, #1f7436));
 
-    &--feat {
-      aspect-ratio: 3.09;
-      min-height: 0;
-      border-color: color-mix(in srgb, var(--c-accent, #3ba752) 80%, #fff);
+    @include mobile { aspect-ratio: 2.3; }
+  }
+
+  &__card--feat &__body {
+    align-content: center;
+    min-height: fluid(135, 64);
+    padding: fluid(24, 12) fluid(20, 14);
+  }
+
+  &__card--feat &__title {
+    max-width: 24em;
+    font-size: fluid(32.8, 15);
+    line-height: 1.2;
+    color: #fff;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
+
+  // -------------------------------------------------------------- Rejilla
+  &__results {
+    scroll-margin-top: 110px;
+    transition: opacity 200ms ease;
+
+    &:focus { outline: none; }
+
+    &:focus-visible { outline: none; }
+
+    &.is-loading {
+      opacity: 0.45;
+      pointer-events: none;
     }
+
+    &.is-entering .c-blog__item { animation: c-blog-in 380ms var(--ease-out, ease) both; }
+
+    &.is-entering .c-blog__item:nth-child(2) { animation-delay: 50ms; }
+    &.is-entering .c-blog__item:nth-child(3) { animation-delay: 100ms; }
+    &.is-entering .c-blog__item:nth-child(4) { animation-delay: 150ms; }
+    &.is-entering .c-blog__item:nth-child(5) { animation-delay: 200ms; }
+    &.is-entering .c-blog__item:nth-child(6) { animation-delay: 250ms; }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: fluid(30, 20);
+    row-gap: fluid(41, 28);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__grid > &__item { display: flex; }
+
+  &__card:not(&__card--feat) {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    isolation: isolate;
+    padding: fluid(13, 10);
+    overflow: hidden;
+    color: var(--c-navy, #203669);
+    text-decoration: none;
+    background: #fff;
+    border: 1.5px solid var(--c-accent, #3ba752);
+    border-radius: fluid(26, 20);
+    transition: transform 260ms var(--ease-out, ease), box-shadow 260ms;
+
+    // Estado verde (hover/foco): se funde con un velo para animar el degradado.
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: '';
+      background: $blog-green;
+      opacity: 0;
+      transition: opacity 320ms ease;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      color: #fff;
+      box-shadow: 0 16px 36px rgb(4 8 20 / 18%);
+    }
+
+    &:hover::before,
+    &:focus-visible::before,
+    &:active::before { opacity: 1; }
+
+    &:hover { transform: translateY(-3px); }
+
+    &:hover .c-blog__img { transform: scale(1.04); }
+
+    &:focus-visible {
+      outline: 3px solid var(--c-accent-2, #3fb456);
+      outline-offset: 3px;
+    }
+  }
+
+  &__card:not(&__card--feat) &__media {
+    flex: none;
+    aspect-ratio: 1.38;
+    border-radius: fluid(18, 14);
+  }
+
+  &__card:not(&__card--feat) &__body { padding: fluid(36, 24) fluid(6, 8) fluid(50, 18); }
+
+  &__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--c-accent-deep, #0d2f17), var(--c-accent, #1f7436));
   }
 
   &__img {
@@ -78,13 +201,11 @@
 
   &__body {
     position: relative;
-    z-index: 1;
     display: grid;
+    flex: 1;
+    align-content: start;
     gap: 6px;
-    padding: fluid(22, 14);
   }
-
-  &__card--feat &__body { max-width: 860px; padding: fluid(28, 16) fluid(22, 16); }
 
   &__meta {
     display: flex;
@@ -92,7 +213,7 @@
     gap: 8px;
     align-items: center;
     font-size: 0.75rem;
-    opacity: 0.9;
+    opacity: 0.85;
   }
 
   &__draft {
@@ -104,12 +225,17 @@
   }
 
   &__title {
-    font-size: fluid(20, 15);
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: fluid(18.9, 16);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.3;
+    text-wrap: pretty;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    transition: color 320ms ease;
   }
-
-  &__card--feat &__title { font-size: fluid(32.8, 18); }
 
   &__excerpt { font-size: 0.875rem; opacity: 0.9; }
 
@@ -120,37 +246,67 @@
     border-radius: 18px;
   }
 
+  // ------------------------------------------------------------ Paginador
   &__pages {
-    margin-top: 32px;
+    margin-top: fluid(48, 32);
 
     ul {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
+      align-items: center;
+      justify-content: center;
       margin: 0;
       padding: 0;
       list-style: none;
     }
+  }
 
-    a,
-    span {
-      display: grid;
-      place-items: center;
-      min-width: 42px;
-      height: 42px;
-      padding: 0 14px;
-      color: inherit;
-      text-decoration: none;
-      border: 1px solid var(--c-border, #cedae2);
-      border-radius: 999px;
-    }
+  &__pg {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    white-space: nowrap;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--c-navy, #203669);
+    text-decoration: none;
+    background: #fff;
+    border: 1.5px solid var(--c-accent, #3ba752);
+    border-radius: 999px;
+    transition: background-color 240ms ease, color 240ms ease, transform 160ms ease;
 
-    .current {
+    &:hover,
+    &:focus-visible {
       color: #fff;
-      background: var(--c-accent, #1f7436);
-      border-color: transparent;
+      background: $blog-green;
+      transform: translateY(-1px);
     }
+
+    &:focus-visible {
+      outline: 3px solid var(--c-accent-2, #3fb456);
+      outline-offset: 3px;
+    }
+
+    &.is-current {
+      color: #fff;
+      background: $blog-green;
+    }
+
+    &--gap {
+      min-width: 0;
+      padding: 0 4px;
+      background: none;
+      border: 0;
+    }
+
+    &--prev,
+    &--next { padding-inline: 20px; }
   }
 
   @include tablet-down {
@@ -158,9 +314,47 @@
   }
 
   @include mobile {
-    &__grid { grid-template-columns: minmax(0, 1fr); }
-    &__card--feat { aspect-ratio: 4 / 3; min-height: 280px; }
-    &__card { aspect-ratio: 4 / 3; }
+    &__grid { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+
+    // En táctil no hay hover: el diseño alterna blanco/verde.
+    &__grid > &__item:nth-child(even) &__card {
+      color: #fff;
+
+      &::before { opacity: 1; }
+    }
+
+    &__pages { margin-top: 40px; }
+
+    &__pg { min-width: 40px; height: 40px; padding: 0 12px; }
+
+    &__pg--prev,
+    &__pg--next { padding-inline: 14px; }
+  }
+
+  @include reduced-motion {
+    &__results,
+    &__results.is-entering .c-blog__item { animation: none; transition: none; }
+
+    &__card,
+    &__card::before,
+    &__img,
+    &__title,
+    &__pg { transition: none !important; }
+
+    &__card:hover,
+    &__pg:hover { transform: none !important; }
+  }
+}
+
+@keyframes c-blog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
