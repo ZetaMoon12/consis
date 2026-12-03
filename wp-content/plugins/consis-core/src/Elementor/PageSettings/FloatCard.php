@@ -28,6 +28,9 @@ final class FloatCard {
 	/** Internas de Soluciones (hijas de /soluciones/): textos alineados a la izquierda por decisión del cliente. */
 	public const INNER_CLASS = 'consis-solution-inner';
 
+	/** Internas de Plataforma (hijas de /plataforma/): mismas reglas móviles que Soluciones. */
+	public const PLATFORM_CLASS = 'consis-platform-inner';
+
 	/** @var array<int, bool> */
 	private static array $cache = [];
 
@@ -96,12 +99,24 @@ final class FloatCard {
 	 * @return mixed
 	 */
 	public function body_class( $classes ) {
+		// Raíz de Plataforma y Acsel Suite: mismo diseño de hero (texto ancho, globo grande). Se identifica por slug, no por ID.
+		if ( is_array( $classes ) && is_singular( 'page' ) ) {
+			$consis_post = (int) get_queried_object_id();
+			$consis_slug = (string) get_post_field( 'post_name', $consis_post );
+			$consis_par  = (int) get_post_field( 'post_parent', $consis_post );
+			if ( ( 'plataforma' === $consis_slug && ! $consis_par ) || ( 'acsel-suite' === $consis_slug && $consis_par && 'plataforma' === get_post_field( 'post_name', $consis_par ) ) ) {
+				$classes[] = 'consis-platform-suite';
+			}
+		}
+
 		if ( is_array( $classes ) && is_singular() && self::is_active( (int) get_queried_object_id() ) ) {
 			$classes[] = self::BODY_CLASS;
 
 			$parent = get_post_field( 'post_parent', (int) get_queried_object_id() );
 			if ( $parent && 'soluciones' === get_post_field( 'post_name', (int) $parent ) ) {
 				$classes[] = self::INNER_CLASS;
+			} elseif ( $parent && 'plataforma' === get_post_field( 'post_name', (int) $parent ) ) {
+				$classes[] = self::PLATFORM_CLASS;
 			}
 		}
 

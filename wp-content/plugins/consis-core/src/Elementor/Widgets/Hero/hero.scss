@@ -343,3 +343,38 @@
     }
   }
 }
+
+// ---------------------------------------------------------------- Plataforma y Acsel Suite (body.consis-platform-suite)
+// Diseño: título de 56 px en 2 líneas, párrafo ancho y globo grande (circuitos incluidos) que sube tras el
+// texto. La clase del body sale de PageSettings/FloatCard.php (slug, no ID).
+body.consis-platform-suite .elementor-element .c-hero--centered {
+  .c-hero__content { max-width: 1100px; }
+
+  .c-hero__title {
+    font-size: clamp(28px, 4vw, 56px);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .c-hero__subtitle { max-width: 1060px; }
+
+  .c-hero__media {
+    max-width: min(880px, 100%);
+    margin-top: calc(-1 * clamp(24px, 16.7vw, 240px));
+    margin-bottom: calc(-1 * clamp(0px, 8.3vw, 120px));
+  }
+
+  .c-hero__inner { padding-bottom: 0; }
+
+  .c-hero__content { position: relative; z-index: 1; }
+
+  @include tablet-down {
+    .c-hero__media { max-width: min(640px, 100%); }
+  }
+
+  @include mobile {
+    .c-hero__title { font-size: 28px; line-height: 1.1; text-wrap: pretty; }
+    .c-hero__subtitle { max-width: none; margin-bottom: 12px; font-size: 13px; line-height: 1.35; }
+    .c-hero__media { max-width: min(400px, 112%); margin-top: -12px; }
+  }
+}

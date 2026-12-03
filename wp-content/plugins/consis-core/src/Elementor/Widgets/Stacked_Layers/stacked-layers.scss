@@ -4,8 +4,8 @@
   --layers-step: 15.7%; // 157 px de 1000 en la composicion de AE.
   --layers-cycle: 5.2s;
 
-  container-type: inline-size;
-
+  // Sin container-type: la contención de tamaño en línea hacía que, dentro de un contenedor flex en columna
+  // (móvil), el widget se midiera con ancho 0 y colapsara a altura 0.
   width: 100%;
   max-width: 420px;
   margin-inline: auto;
@@ -52,7 +52,7 @@
   // Entrada (AE): cada capa sube ~1000 px en 0,733 s con 0,133 s de desfase.
   &.is-animated.is-pending &__item {
     opacity: 0;
-    transform: translateY(100cqw);
+    transform: translateY(min(100vw, 420px));
   }
 
   &.is-animated &__item {
@@ -86,3 +86,6 @@
   17.3% { translate: var(--slide, -42%) 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
   26.9%, 100% { translate: 0 0; }
 }
+
+// Plataforma y Acsel Suite: la pila del diseño mide ~340 px de ancho (~390 de alto), no los 420 px por defecto.
+body.consis-platform-suite .elementor-element.elementor-element .c-layers { max-width: 340px; }

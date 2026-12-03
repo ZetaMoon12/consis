@@ -94,6 +94,28 @@ final class Tabs extends Widget_Base {
 		);
 
 		$this->add_control(
+			'mobile_accordion',
+			[
+				'label'       => esc_html__( 'Acordeón en móvil', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => '',
+				'condition'   => [ 'layout' => 'tabs' ],
+				'description' => esc_html__( 'En móvil (hasta 767px) cada pestaña pasa a cabecera de acordeón con su panel debajo. El escritorio no cambia.', 'consis-core' ),
+			]
+		);
+
+		$this->add_control(
+			'image_side',
+			[
+				'label'       => esc_html__( 'Texto del encabezado a la izquierda e imagen a la derecha', 'consis-core' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => '',
+				'condition'   => [ 'layout' => 'tabs' ],
+				'description' => esc_html__( 'Para una pestaña con solo imagen: en escritorio el título y subtítulo quedan a la izquierda y la imagen a la derecha. En móvil se apilan.', 'consis-core' ),
+			]
+		);
+
+		$this->add_control(
 			'autoplay',
 			[
 				'label'       => esc_html__( 'Recorrer las pestañas al entrar', 'consis-core' ),

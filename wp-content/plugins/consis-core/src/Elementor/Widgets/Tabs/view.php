@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 $consis_tabs  = is_array( $settings['tabs'] ?? null ) ? $settings['tabs'] : [];
 $consis_uid   = 'tabs-' . $widget->get_id();
 $consis_icons = 'icons' === ( $settings['layout'] ?? 'tabs' );
+$consis_acc   = ! $consis_icons && 'yes' === ( $settings['mobile_accordion'] ?? '' );
+$consis_side  = ! $consis_icons && 'yes' === ( $settings['image_side'] ?? '' );
 $consis_attrs = [ 'data-consis-tabs' => '' ];
 if ( 'yes' === ( $settings['autoplay'] ?? '' ) && count( $consis_tabs ) > 1 ) {
 	$consis_attrs['data-autoplay'] = (string) max( 1500, (int) ( $settings['autoplay_interval'] ?? 2800 ) );
@@ -73,7 +75,7 @@ $consis_panel = static function ( array $tab, int $i, string $uid ): void {
  *
  * @param array<string, mixed> $tab Pestaña.
  */
-$consis_tab = static function ( array $tab, int $i, string $uid, bool $icons ) use ( $consis_icon ): void {
+$consis_tab = static function ( array $tab, int $i, string $uid, bool $icons, bool $chev = false ) use ( $consis_icon ): void {
 	$icon = $icons ? $consis_icon( $tab ) : '';
 	?>
 	<button type="button" class="c-tabs__tab<?php echo '' !== $icon ? ' has-icon' : ''; ?>" role="tab" id="<?php echo esc_attr( "{$uid}-t{$i}" ); ?>" aria-controls="<?php echo esc_attr( "{$uid}-p{$i}" ); ?>" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" tabindex="<?php echo 0 === $i ? '0' : '-1'; ?>">
@@ -88,15 +90,15 @@ $consis_tab = static function ( array $tab, int $i, string $uid, bool $icons ) u
 	<?php
 };
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-tabs', $consis_icons ? 'c-tabs--icons' : '' ], $settings, $consis_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-tabs', $consis_icons ? 'c-tabs--icons' : '', $consis_acc ? 'c-tabs--accordion' : '', $consis_side ? 'c-tabs--side' : '' ], $settings, $consis_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_section_head( $settings ); ?>
 
-	<?php if ( $consis_tabs && $consis_icons ) : ?>
+	<?php if ( $consis_tabs && ( $consis_icons || $consis_acc ) ) : ?>
 		<div class="c-tabs__list" role="tablist" style="--tabs-n: <?php echo (int) count( $consis_tabs ); ?>">
 			<?php foreach ( $consis_tabs as $consis_i => $consis_t ) : ?>
 				<div class="c-tabs__item">
 					<?php
-					$consis_tab( $consis_t, (int) $consis_i, $consis_uid, true );
+					$consis_tab( $consis_t, (int) $consis_i, $consis_uid, $consis_icons, $consis_acc );
 					$consis_panel( $consis_t, (int) $consis_i, $consis_uid );
 					?>
 				</div>

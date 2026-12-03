@@ -268,6 +268,78 @@
   }
 }
 
+// ---------------------------------------------------------------------------
+// Acordeón en móvil (opt-in con .c-tabs--accordion, layout "tabs"): en escritorio
+// las etiquetas siguen en una fila y el panel debajo; en ≤767px cada pestaña es
+// una cabecera de acordeón con chevron.
+// ---------------------------------------------------------------------------
+.c-tabs--accordion {
+  .c-tabs__list {
+    display: grid;
+    grid-template-columns: repeat(var(--tabs-n, 2), auto);
+    gap: 0 16px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .c-tabs__item { display: contents; }
+  .c-tabs__tab { grid-row: 1; }
+  .c-tabs__chev { display: none; }
+
+  .c-tabs__panel {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-top: clamp(28px, 4vw, 48px);
+  }
+
+  @include mobile {
+    .c-tabs__list { display: block; }
+    .c-tabs__item { display: block; border-bottom: 1px solid rgb(255 255 255 / 28%); }
+    .c-tabs__item:last-child { border-bottom: 0; }
+
+    .c-tabs__tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 0;
+      text-align: left;
+      opacity: 1;
+
+      &::after { display: none; }
+    }
+
+    .c-tabs__chev {
+      display: block;
+      flex: 0 0 auto;
+      transition: transform 260ms var(--ease-out, ease);
+    }
+
+    .c-tabs__tab[aria-selected='true'] .c-tabs__chev { transform: rotate(180deg); }
+    .c-tabs__panel { margin-top: 0; padding: 8px 0 28px; }
+    .c-tabs__panel[hidden] { display: none; }
+    .c-tabs__image { margin-bottom: 4px; }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Imagen al lado (opt-in con .c-tabs--side): encabezado a la izquierda e imagen a la derecha en escritorio.
+// ---------------------------------------------------------------------------
+@include desktop {
+  .c-tabs--side {
+    display: grid;
+    // Tope del 55%: con image_column al 100% (pestaña solo imagen) la columna de texto quedaba a 0.
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--tabs-image, 45%), 55%));
+    column-gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+
+    .c-section__head { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+    .c-tabs__list { grid-column: 1; grid-row: 2; margin: 24px 0 0; }
+    .c-tabs__panel { grid-column: 2; grid-row: 1 / span 3; }
+    .c-section__foot { grid-column: 1; grid-row: 3; }
+  }
+}
+
 // Internas de solución (Ajustes de página → Tarjeta flotante): la imagen de Arquitectura es una franja 820 × 288 del diseño.
 @include desktop {
   body.consis-float-card .c-tabs__image img { aspect-ratio: 820 / 288; }
