@@ -207,3 +207,26 @@
     .c-flow__node--solid .c-flow__title { max-width: none; font-size: 1.5rem; }
   }
 }
+
+// Internas de solución (Ajustes de página → Tarjeta flotante): serpiente del render (títulos de extremo 33 px,
+// pasos de 20 px, línea más gruesa y a todo el ancho de la columna).
+body.consis-float-card .c-flow-wrap--snake {
+  max-width: 820px;
+
+  .c-flow__stage { --path-width: 5px; --path-ball: 22px; }
+}
+
+body.consis-float-card .c-flow--snake {
+  row-gap: clamp(20px, 2.1vw, 40px);
+
+  .c-flow__node--solid .c-flow__title {
+    max-width: 9.5em;
+    font-size: clamp(1.4rem, 1.72vw, 2.1rem);
+  }
+
+  .c-flow__node--outline .c-flow__title,
+  .c-flow__node--note .c-flow__title { font-size: clamp(1rem, 1.04vw, 1.25rem); }
+
+  .c-flow__node--outline .c-flow__text,
+  .c-flow__node--note .c-flow__text { font-size: clamp(0.9rem, 1.04vw, 1.25rem); line-height: 1.2; }
+}

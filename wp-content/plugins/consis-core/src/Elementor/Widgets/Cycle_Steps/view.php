@@ -23,7 +23,8 @@ if ( $consis_n < 2 ) {
 $consis_w  = (float) Cycle_Steps::W;
 $consis_h  = (float) Cycle_Steps::H;
 $consis_cx = 600.0;
-$consis_cy = 348.0;
+$consis_ring = 'ring' === ( $settings['design'] ?? '' ) && 5 === $consis_n;
+$consis_cy   = $consis_ring ? 372.0 : 348.0;
 $consis_rr = 118.0; // Radio del anillo interior.
 $consis_ra = 345.0; // Radio de los arcos exteriores.
 $consis_nr = 29.0;  // Radio de los nodos.
@@ -60,10 +61,22 @@ if ( 4 === $consis_n ) {
 	}
 }
 
+// Diseño "ring" (Cumplimiento, 5 pasos): sin nodos, anillo central grande y arcos amplios; textos por posición del render.
+if ( $consis_ring ) {
+	$consis_rr     = 140.0;
+	$consis_ra     = 315.0;
+	$consis_arcs   = [];
+	for ( $consis_i = 0; $consis_i < 5; $consis_i++ ) {
+		$consis_mid    = $consis_i * 72 + 36;
+		$consis_arcs[] = [ $consis_mid - 22, $consis_mid + 22 ];
+	}
+	$consis_blocks = [ [ 600, 3, 420, true ], [ 955, 275, 400, true ], [ 880, 555, 440, true ], [ 315, 555, 440, true ], [ 262, 275, 400, true ] ];
+}
+
 $consis_uid     = 'cyc-' . $widget->get_id();
 $consis_animate = 'yes' === ( $settings['animate'] ?? 'yes' );
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-cycle' ], $settings, [ 'data-cycle' => $consis_animate ? 'anim' : 'static' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-cycle', $consis_ring ? 'c-cycle--ring' : '' ], $settings, [ 'data-cycle' => $consis_animate ? 'anim' : 'static' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php $widget->render_heading( 'title', 'c-cycle__title', $settings ); ?>
 
 	<div class="c-cycle__stage">

@@ -25,6 +25,9 @@ final class FloatCard {
 	public const CONTROL    = 'consis_float_card';
 	public const BODY_CLASS = 'consis-float-card';
 
+	/** Internas de Soluciones (hijas de /soluciones/): textos alineados a la izquierda por decisión del cliente. */
+	public const INNER_CLASS = 'consis-solution-inner';
+
 	/** @var array<int, bool> */
 	private static array $cache = [];
 
@@ -95,6 +98,11 @@ final class FloatCard {
 	public function body_class( $classes ) {
 		if ( is_array( $classes ) && is_singular() && self::is_active( (int) get_queried_object_id() ) ) {
 			$classes[] = self::BODY_CLASS;
+
+			$parent = get_post_field( 'post_parent', (int) get_queried_object_id() );
+			if ( $parent && 'soluciones' === get_post_field( 'post_name', (int) $parent ) ) {
+				$classes[] = self::INNER_CLASS;
+			}
 		}
 
 		return $classes;

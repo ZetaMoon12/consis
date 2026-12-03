@@ -75,6 +75,31 @@ final class Cycle_Steps extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'title_gap',
+			[
+				'label'      => esc_html__( 'Espacio bajo el título', 'consis-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 160 ] ],
+				'selectors'  => [ '{{WRAPPER}} .c-cycle__title' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_control(
+			'design',
+			[
+				'label'       => esc_html__( 'Diseño', 'consis-core' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => [
+					''     => esc_html__( 'Anillo con nodos (Servicios)', 'consis-core' ),
+					'ring' => esc_html__( 'Anillo vacío con arcos grandes (Cumplimiento, 5 pasos)', 'consis-core' ),
+				],
+				'description' => esc_html__( 'El diseño "Anillo vacío" solo cambia la composición con 5 pasos: sin nodos, anillo central grande, arcos amplios y textos más grandes.', 'consis-core' ),
+			]
+		);
+
 		$this->add_control(
 			'animate',
 			[

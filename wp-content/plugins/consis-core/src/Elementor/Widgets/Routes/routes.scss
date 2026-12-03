@@ -18,7 +18,7 @@
 
   &__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr) minmax(0, 1fr);
+    grid-template-columns: var(--routes-box, minmax(0, 1fr)) minmax(0, 1.85fr) var(--routes-box, minmax(0, 1fr));
     align-items: stretch;
     gap: 16px;
   }
@@ -174,5 +174,14 @@
   @include mobile {
     &__grid { grid-template-columns: minmax(0, 1fr); }
     &__box { min-height: 0; padding: 22px 20px; }
+  }
+}
+
+// Internas de Soluciones: textos de los bloques origen/destino a la izquierda (decisión del cliente).
+body.consis-solution-inner .c-routes {
+  .c-routes__box,
+  .c-routes__box--target {
+    justify-content: flex-start;
+    text-align: left;
   }
 }

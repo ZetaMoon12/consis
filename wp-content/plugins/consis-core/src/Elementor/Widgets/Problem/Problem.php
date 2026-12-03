@@ -1,8 +1,9 @@
 <?php
 /**
- * Widget Problema + Sidebar sticky: columna de texto (Problema, Propuesta de
+ * Widget Problema + tarjeta lateral: columna de texto (Problema, Propuesta de
  * valor…) y tarjeta lateral con bloques (Sectores y usuarios, Proof points) y
- * botón. La tarjeta puede quedar fija al hacer scroll; en mobile pasa debajo.
+ * botón. Con el ajuste de página "Tarjeta flotante de solución" la tarjeta queda
+ * fija a la derecha de toda la página; si no, va en rejilla y en móvil pasa debajo.
  *
  * @package Consis\Core
  */
@@ -37,7 +38,7 @@ final class Problem extends Widget_Base {
 	}
 
 	public function get_title(): string {
-		return esc_html__( 'Problema + Sidebar sticky', 'consis-core' );
+		return esc_html__( 'Problema + tarjeta lateral', 'consis-core' );
 	}
 
 	public function get_icon(): string {
@@ -46,7 +47,7 @@ final class Problem extends Widget_Base {
 
 	/**
 	 * El JS solo hace falta con la tarjeta flotante de la página (Ajustes de
-	 * página → Tarjeta flotante de solución); la variante sticky antigua es CSS.
+	 * página → Tarjeta flotante de solución); el resto es solo CSS.
 	 *
 	 * @param array<string, mixed> $settings Ajustes guardados.
 	 */
@@ -56,23 +57,6 @@ final class Problem extends Widget_Base {
 
 	protected function default_motion(): string {
 		return 'fade';
-	}
-
-	/**
-	 * Atributos data-motion como cadena HTML escapada, para repartirlos entre la
-	 * columna principal y la lateral cuando la raíz usa display: contents
-	 * (variante sticky): una raíz sin caja no se puede animar ni observar.
-	 *
-	 * @param array<string, mixed> $settings Ajustes del widget.
-	 */
-	public function motion_attributes_html( array $settings ): string {
-		$html = '';
-
-		foreach ( $this->motion_attributes( $settings ) as $name => $value ) {
-			$html .= ' ' . esc_attr( (string) $name ) . '="' . esc_attr( (string) $value ) . '"';
-		}
-
-		return $html;
 	}
 
 	protected function register_controls(): void {
@@ -159,29 +143,6 @@ final class Problem extends Widget_Base {
 		);
 
 		$this->register_button_content( 'btn', [ 'text' => esc_html__( 'Solicitar demo', 'consis-core' ) ] );
-
-		$this->add_control(
-			'sticky',
-			[
-				'label'     => esc_html__( 'Fija al hacer scroll', 'consis-core' ),
-				'description' => esc_html__( 'Variante antigua. Se ignora si la página tiene activada la Tarjeta flotante de solución (Ajustes de página).', 'consis-core' ),
-				'type'      => Controls_Manager::SWITCHER,
-				'default'   => 'yes',
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_responsive_control(
-			'sticky_top',
-			[
-				'label'      => esc_html__( 'Distancia superior al fijarse', 'consis-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [ 'px' => [ 'min' => 0, 'max' => 240 ] ],
-				'selectors'  => [ '{{WRAPPER}} .c-problem' => '--problem-top: {{SIZE}}{{UNIT}};' ],
-				'condition'  => [ 'sticky' => 'yes' ],
-			]
-		);
 
 		$this->add_control(
 			'fc_offset',

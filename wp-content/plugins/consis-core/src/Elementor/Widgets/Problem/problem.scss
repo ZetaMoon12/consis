@@ -2,7 +2,6 @@
 
 .c-problem {
   --problem-side: 300px;
-  --problem-top: calc(var(--consis-header-h, 76px) + 24px);
   --problem-bullet: var(--c-accent, #335dcb);
 
   display: grid;
@@ -51,11 +50,6 @@
     p { margin: 0 0 1em; }
 
     strong { font-weight: 700; }
-  }
-
-  &--sticky &__side {
-    position: sticky;
-    top: var(--problem-top);
   }
 
   &__card {
@@ -111,54 +105,7 @@
   @include tablet-down {
     grid-template-columns: minmax(0, 1fr);
 
-    &--sticky &__side { position: static; }
     &__side { max-width: 420px; }
-  }
-}
-
-// ---------------------------------------------------------------- Lateral fijo a toda la sección
-// El aside debe acompañar a TODOS los widgets hermanos del contenedor, pero un
-// sticky solo se mueve dentro de su bloque contenedor. Por eso, en escritorio y
-// fuera del editor, el contenedor padre pasa a ser una rejilla (contenido | lateral)
-// y el widget "se disuelve" (display: contents) para que su columna principal y su
-// aside sean celdas de esa rejilla; el aside ocupa todas las filas. Depende solo
-// de la clase c-problem--sticky, no de ningún data-id.
-@include desktop {
-  body:not(.elementor-editor-active) :is(.e-con-inner, .e-con):has(> .elementor-widget > .c-problem--sticky:not(.c-problem--no-side)) {
-    --problem-gap: clamp(32px, 6vw, 96px);
-    --problem-stack: var(--row-gap, var(--gap, 20px));
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-auto-flow: row;
-    align-items: start;
-    column-gap: var(--problem-gap);
-    row-gap: 0; // el hueco entre filas pasa a margen para que el aside no sume huecos al abarcar filas vacías
-
-    > * {
-      grid-column: 1;
-      min-width: 0;
-    }
-
-    > * + * { margin-top: var(--problem-stack); }
-
-    > .elementor-widget:has(> .c-problem--sticky:not(.c-problem--no-side)) {
-      display: contents;
-
-      > .c-problem--sticky {
-        display: contents;
-
-        > .c-problem__main { grid-column: 1; grid-row: 1; }
-
-        > .c-problem__side {
-          grid-column: 2;
-          grid-row: 1 / span 99;
-          align-self: start;
-          width: var(--problem-side, 300px);
-          max-width: none;
-        }
-      }
-    }
   }
 }
 
@@ -279,6 +226,12 @@ body.consis-float-card {
   #{$fc-body} > .e-con.e-parent.consis-fc-stop ~ .e-con.e-parent > .e-con-inner .c-case-inline {
     max-width: none;
   }
+
+  // Internas de Soluciones: la tarjeta se detiene al final de Beneficios (consis-fc-stop en el contenedor de
+  // Funcionalidades), pero el carrusel conserva su ancho de columna (820 px del control) como en el diseño.
+  body.consis-solution-inner.consis-float-card:not(.elementor-editor-active) [data-elementor-type="wp-page"] > .e-con.e-parent.consis-fc-stop > .e-con-inner .c-features--carousel {
+    max-width: 820px;
+  }
 }
 
 // Si la tarjeta es más alta que la ventana, que se pueda recorrer sin salirse de la pantalla.
@@ -287,5 +240,74 @@ body.consis-float-card {
     max-height: calc(100vh - var(--fc-top) - 16px);
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+}
+
+// Internas de Soluciones (body.consis-solution-inner): título y entradilla a la izquierda por decisión del
+// cliente. :where() deja la regla en la misma especificidad que la base (gana por orden) y por debajo del
+// selector del control de alineación de Elementor, que sigue mandando.
+:where(body.consis-solution-inner) {
+  .c-problem__title,
+  .c-problem__lead,
+  .c-problem--float .c-problem__title { text-align: left; }
+
+  .c-problem--no-side .c-problem__content h2,
+  .c-problem--no-side .c-problem__content h3 { text-align: left; }
+}
+
+// Internas de Soluciones, MÓVIL: todos los textos de sección centrados (decisión del cliente). Escritorio no
+// cambia. Bloque único para las 5 páginas; se carga aquí porque el widget Problema está en todas. Va después de
+// los controles de alineación de Elementor y con prefijo body.consis-solution-inner (+ .elementor .elementor-element.elementor-element para ganar a
+// `{{WRAPPER}} .c-...`). NO se centra el interior de componentes: filas de icon-list, tarjetas compare,
+// tarjetas del carrusel de Funcionalidades, preguntas/respuestas del FAQ, pasos de steps-h/flow/routes ni la
+// tarjeta lateral de Problema.
+@include mobile {
+  body.consis-solution-inner .elementor .elementor-element.elementor-element {
+    // Títulos y párrafos de sección.
+    .c-problem__title,
+    .c-problem__lead,
+    .c-problem__content,
+    .c-problem__content > h2,
+    .c-problem__content > h3,
+    .c-problem__content > h4,
+    .c-problem__content > p,
+    .c-icon-list__title,
+    .c-cycle__title,
+    .c-flow__heading,
+    .c-steps-h__heading,
+    .c-circles__title,
+    .c-routes__title,
+    .c-section__title,
+    .c-section__subtitle,
+    .c-chain__intro,
+    .c-text-block,
+    .c-text-block__title,
+    .c-text-block__text,
+    .c-text-block__text > h2,
+    .c-text-block__text > h3,
+    .c-text-block__text > h4,
+    .c-text-block__text > p,
+    .c-faq__title { text-align: center; }
+
+    // Los títulos con ancho máximo (p. ej. entradilla de 60ch) se centran como bloque.
+    .c-problem__lead,
+    .c-section__subtitle,
+    .c-chain__intro { margin-inline: auto; }
+
+    // Cabecera de sección con flechas (Funcionalidades): título a todo el ancho y flechas centradas debajo.
+    .c-section__head { justify-content: center; }
+    .c-section__head .c-section__title { flex: 1 1 100%; }
+
+    // Hero: migas, etiqueta, título y párrafo centrados (el botón ya va centrado).
+    .c-hero { --hero-align: center; }
+    .c-hero__top { align-items: center; }
+    .c-hero__breadcrumb ol { justify-content: center; }
+    .c-hero__breadcrumb,
+    .c-hero__label,
+    .c-hero__title,
+    .c-hero__subtitle { text-align: center; }
+
+    // Pasos (Salud): separación entre cada paso.
+    .c-steps-h { gap: 14px; }
   }
 }

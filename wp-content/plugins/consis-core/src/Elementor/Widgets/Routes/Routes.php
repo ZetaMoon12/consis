@@ -90,7 +90,7 @@ final class Routes extends Widget_Base {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [ 'px' => [ 'min' => 100, 'max' => 400 ] ],
-				'selectors'  => [ '{{WRAPPER}} .c-routes__grid' => 'grid-template-columns: {{SIZE}}{{UNIT}} minmax(0, 1fr) {{SIZE}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .c-routes__grid' => '--routes-box: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 

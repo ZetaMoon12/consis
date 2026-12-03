@@ -96,6 +96,14 @@
   }
 }
 
+// Diseño "ring" (5 pasos, Cumplimiento): sin nodos y con textos más grandes.
+.c-cycle--ring {
+  .c-cycle__node { display: none; }
+
+  .c-cycle__step-title { font-size: clamp(9px, 2.65cqw, 26px); }
+  .c-cycle__step-text { font-size: clamp(8.6px, 2cqw, 20px); line-height: 1.1; }
+}
+
 // ---------------------------------------------------------------- Entrada (solo con JS y sin reduced-motion)
 .c-cycle[data-cycle='anim'][data-cycle-ready] {
   .c-cycle__ring,

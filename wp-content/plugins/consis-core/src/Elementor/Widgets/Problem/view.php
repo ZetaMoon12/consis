@@ -2,9 +2,8 @@
 /**
  * Vista del widget Problema + tarjeta lateral.
  *
- * Tres variantes:
+ * Dos variantes:
  * - Normal: columna + tarjeta en rejilla (tarjeta debajo en móvil).
- * - Sticky (antigua, ajuste del widget): tarjeta fija dentro del contenedor.
  * - Flotante (Ajustes de página → Tarjeta flotante de solución): la tarjeta se
  *   fija a la derecha de TODA la página (ver problem.js y _float-card.scss).
  *
@@ -23,10 +22,6 @@ defined( 'ABSPATH' ) || exit;
 $consis_blocks = is_array( $settings['blocks'] ?? null ) ? $settings['blocks'] : [];
 $consis_side   = $consis_blocks || '' !== trim( (string) ( $settings['btn_text'] ?? '' ) );
 $consis_float  = $consis_side && FloatCard::is_active();
-$consis_sticky = ! $consis_float && $consis_side && 'yes' === ( $settings['sticky'] ?? 'yes' );
-// Variante sticky: en escritorio la raíz pasa a display: contents (ver problem.scss)
-// y no tiene caja que animar; el revelado se reparte entre columna y lateral.
-$consis_motion = $consis_sticky ? $widget->motion_attributes_html( $settings ) : '';
 
 $consis_card = static function () use ( $consis_blocks, $settings, $widget ): void {
 	?>
@@ -58,8 +53,8 @@ $consis_card = static function () use ( $consis_blocks, $settings, $widget ): vo
 	<?php
 };
 ?>
-<div <?php echo $widget->root_attributes( [ 'c-problem', $consis_sticky ? 'c-problem--sticky' : '', $consis_float ? 'c-problem--float' : '', $consis_side ? '' : 'c-problem--no-side' ], $consis_sticky ? [ 'consis_motion' => 'none' ] : $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="c-problem__main"<?php echo $consis_motion; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $widget->root_attributes( [ 'c-problem', $consis_float ? 'c-problem--float' : '', $consis_side ? '' : 'c-problem--no-side' ], $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<div class="c-problem__main">
 		<?php $widget->render_heading( 'title', 'c-problem__title', $settings ); ?>
 		<?php if ( '' !== trim( (string) ( $settings['lead'] ?? '' ) ) ) : ?>
 			<p class="c-problem__lead"><?php echo esc_html( $settings['lead'] ); ?></p>
@@ -79,7 +74,7 @@ $consis_card = static function () use ( $consis_blocks, $settings, $widget ): vo
 			</div>
 		</div>
 	<?php elseif ( $consis_side ) : ?>
-		<aside class="c-problem__side"<?php echo $consis_motion; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<aside class="c-problem__side">
 			<?php $consis_card(); ?>
 		</aside>
 	<?php endif; ?>
