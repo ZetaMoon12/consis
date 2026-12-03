@@ -398,3 +398,24 @@ body.consis-platform-inner .c-hub--trio {
 @include mobile {
   body.consis-platform-inner .c-hub--diagram { grid-template-columns: minmax(0, 1fr); }
 }
+
+// Móvil, flujo «serpiente» (p. ej. Protección de Crédito, «Del canal financiero a la póliza»): por petición del
+// cliente (2026-12-03) los pasos van centrados; se mantiene la barra lateral de degradado (padding simétrico para
+// que el texto quede centrado en el espacio útil).
+@include mobile {
+  body:is(.consis-solution-inner, .consis-platform-inner) .elementor .elementor-element.elementor-element .c-flow--snake {
+    align-items: center;
+    padding-right: 22px;
+    text-align: center;
+
+    .c-flow__node {
+      align-items: center;
+      justify-self: center;
+      width: 100%;
+      text-align: center;
+    }
+
+    .c-flow__title,
+    .c-flow__text { margin-inline: auto; text-align: center; }
+  }
+}

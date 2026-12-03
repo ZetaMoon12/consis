@@ -374,7 +374,7 @@ body.consis-platform-suite .elementor-element .c-hero--centered {
 
   @include mobile {
     .c-hero__title { font-size: 28px; line-height: 1.1; text-wrap: pretty; }
-    .c-hero__subtitle { max-width: none; margin-bottom: 12px; font-size: 13px; line-height: 1.35; }
+    .c-hero__subtitle { max-width: none; margin-bottom: 28px; font-size: 13px; line-height: 1.35; }
     .c-hero__media { max-width: min(400px, 112%); margin-top: -12px; }
   }
 }
