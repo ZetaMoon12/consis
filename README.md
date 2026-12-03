@@ -112,13 +112,16 @@ servicios en `inc/Core` (Assets, Fonts, Layout, Performance, Entries).
 | `assets/src/runtime` | `motion.js` (entradas con GSAP bajo demanda), `counter.js`, `lottie-loader.js` (Lottie y video de heros, incluido el alfa apilado para Safari). |
 | `assets/src/shared` | Módulos compartidos por varios widgets: `carousel.js` (Swiper con avance automático), `alpha-video.js` (video con alfa apilado, usado también por `icon-circles.js`), `path-motion.js` (trazo y bolas de Flow serpiente y de Steps 2×2/anillo/zigzag; estilos en `assets/src/scss/_path-motion.scss`). |
 | `src/Support/Inline_Video.php` | Ilustración animada de video con alfa fuera de `Has_Media`: resultados de casos (`Case_View.php`) y tarjetas de Funcionalidades. |
+| `src/Mail/*` | Menú **Leads y correo** (admin): destinatario de los leads (nombre, email, cargo, teléfono), copia (CC, con casilla) y copia oculta, y conexión con **Mailjet** (API Key, Secret Key, remitente validado) con botón de correo de prueba. `Mailjet.php` envía todo `wp_mail` por la API v3.1 (HTTPS) vía `pre_wp_mail` cuando está activo; `Lead_Routing.php` cambia `{wp.admin_email}` de los avisos de Fluent Forms por ese destinatario y añade CC/CCO. La opción `consis_mail_settings` **no viaja con el sync** (cada entorno la configura en su admin; las claves no llegan a git). Las claves admiten las constantes `CONSIS_MAILJET_API_KEY` / `CONSIS_MAILJET_SECRET_KEY`. |
 
 **Página Contacto** (ID 69, `/contacto/`): una sola sección, con el widget
 *Intro de contacto* a la izquierda y el *Formulario* (variante `outline`) con el
 formulario *Agenda una consultoría*. No tiene hero, bloque de oficinas ni CTA.
 
 **Plugins de terceros**: Elementor (gratis), ACF (gratis), Fluent Forms,
-Safe SVG, WP Super Cache, FluentSMTP (sin configurar: queda para producción).
+Safe SVG, WP Super Cache, FluentSMTP (sin configurar; el correo va por Mailjet desde *Leads y correo*).
+
+**Favicon**: icono del sitio (`site_icon`, adjunto *Favicon Consis*, `uploads/2026/12/favicon-consis*.png`); viaja con el snapshot.
 
 **Scripts de construcción de páginas** (fuera del repo):
 `C:\laragon\www\consis-design\_build\pages` (`wp eval-file …`). Respaldos de base
@@ -229,10 +232,13 @@ cadena de valor) vienen en el código del widget y no requieren script.
    servidor es LiteSpeed; en Nginx, FastCGI cache). Mantener excluida
    `/contacto/`. Si hay CDN, cachear `wp-content/uploads` y `dist/` 1 año
    (los archivos de `dist/` llevan hash).
-8. **Correo**: FluentSMTP → conexión SMTP o API (SES, SendGrid, Microsoft 365,
-   Google) con el dominio verificado (SPF, DKIM, DMARC); en Fluent Forms →
-   formulario "Agenda una consultoría" → Notificaciones, cambiar el destinatario
-   `{wp.admin_email}` por el buzón comercial. Enviar un formulario de prueba.
+8. **Correo**: en el admin de producción, menú **Leads y correo** (excepción a
+   "el admin de producción no se edita": estos ajustes no viajan con el sync):
+   destinatario y copias de los leads, API Key y Secret Key de Mailjet y
+   remitente validado en Mailjet (dominio con SPF, DKIM y DMARC). Activar
+   *Enviar los correos del sitio con Mailjet*, pulsar *Enviar correo de prueba*
+   y después enviar el formulario de Contacto. FluentSMTP queda sin uso mientras
+   Mailjet esté activo.
 9. **Compresión**: activar Brotli o gzip en el servidor para HTML, CSS, JS, SVG
    y JSON; `Cache-Control` largo para estáticos con hash.
 10. **Buscadores**: `Ajustes → Lectura → Visibilidad` desmarcado, enviar

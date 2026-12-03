@@ -12928,6 +12928,31 @@
                 "post_type": "attachment",
                 "post_mime_type": "image/webp",
                 "comment_count": "0"
+            },
+            {
+                "ID": "980",
+                "post_author": "0",
+                "post_date": "2026-12-03 14:59:26",
+                "post_date_gmt": "2026-12-03 19:59:26",
+                "post_content": "",
+                "post_title": "Favicon Consis",
+                "post_excerpt": "",
+                "post_status": "inherit",
+                "comment_status": "open",
+                "ping_status": "closed",
+                "post_password": "",
+                "post_name": "favicon-consis",
+                "to_ping": "",
+                "pinged": "",
+                "post_modified": "2026-12-03 14:59:26",
+                "post_modified_gmt": "2026-12-03 19:59:26",
+                "post_content_filtered": "",
+                "post_parent": "0",
+                "guid": "{{CONSIS_HOME}}/wp-content/uploads/2026/12/favicon-consis.png",
+                "menu_order": "0",
+                "post_type": "attachment",
+                "post_mime_type": "image/png",
+                "comment_count": "0"
             }
         ],
         "postmeta": [
@@ -28908,6 +28933,24 @@
                 "post_id": "979",
                 "meta_key": "_wp_attachment_metadata",
                 "meta_value": "a:6:{s:5:\"width\";i:1116;s:6:\"height\";i:960;s:4:\"file\";s:38:\"2026/12/claims-func-salud-corazon.webp\";s:8:\"filesize\";i:31474;s:5:\"sizes\";a:7:{s:6:\"medium\";a:5:{s:4:\"file\";s:38:\"claims-func-salud-corazon-300x258.webp\";s:5:\"width\";i:300;s:6:\"height\";i:258;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:6922;}s:5:\"large\";a:5:{s:4:\"file\";s:39:\"claims-func-salud-corazon-1024x881.webp\";s:5:\"width\";i:1024;s:6:\"height\";i:881;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:30710;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:38:\"claims-func-salud-corazon-150x150.webp\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:3506;}s:12:\"medium_large\";a:5:{s:4:\"file\";s:38:\"claims-func-salud-corazon-768x661.webp\";s:5:\"width\";i:768;s:6:\"height\";i:661;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:21760;}s:11:\"consis-card\";a:5:{s:4:\"file\";s:38:\"claims-func-salud-corazon-640x420.webp\";s:5:\"width\";i:640;s:6:\"height\";i:420;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:16222;}s:14:\"consis-card-2x\";a:5:{s:4:\"file\";s:39:\"claims-func-salud-corazon-1116x840.webp\";s:5:\"width\";i:1116;s:6:\"height\";i:840;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:34506;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:38:\"claims-func-salud-corazon-186x160.webp\";s:5:\"width\";i:186;s:6:\"height\";i:160;s:9:\"mime-type\";s:10:\"image/webp\";s:8:\"filesize\";i:3926;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "10960",
+                "post_id": "980",
+                "meta_key": "_wp_attached_file",
+                "meta_value": "2026/12/favicon-consis.png"
+            },
+            {
+                "meta_id": "10961",
+                "post_id": "980",
+                "meta_key": "_wp_attachment_metadata",
+                "meta_value": "a:6:{s:5:\"width\";i:500;s:6:\"height\";i:500;s:4:\"file\";s:26:\"2026/12/favicon-consis.png\";s:8:\"filesize\";i:30057;s:5:\"sizes\";a:9:{s:6:\"medium\";a:5:{s:4:\"file\";s:26:\"favicon-consis-300x300.png\";s:5:\"width\";i:300;s:6:\"height\";i:300;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:22263;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:26:\"favicon-consis-150x150.png\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:8836;}s:11:\"consis-card\";a:5:{s:4:\"file\";s:26:\"favicon-consis-500x420.png\";s:5:\"width\";i:500;s:6:\"height\";i:420;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:31773;}s:11:\"consis-logo\";a:5:{s:4:\"file\";s:26:\"favicon-consis-160x160.png\";s:5:\"width\";i:160;s:6:\"height\";i:160;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:9600;}s:13:\"site_icon-270\";a:5:{s:4:\"file\";s:26:\"favicon-consis-270x270.png\";s:5:\"width\";i:270;s:6:\"height\";i:270;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:18640;}s:13:\"site_icon-192\";a:5:{s:4:\"file\";s:26:\"favicon-consis-192x192.png\";s:5:\"width\";i:192;s:6:\"height\";i:192;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:12012;}s:13:\"site_icon-180\";a:5:{s:4:\"file\";s:26:\"favicon-consis-180x180.png\";s:5:\"width\";i:180;s:6:\"height\";i:180;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:11012;}s:12:\"site_icon-64\";a:5:{s:4:\"file\";s:24:\"favicon-consis-64x64.png\";s:5:\"width\";i:64;s:6:\"height\";i:64;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:3157;}s:12:\"site_icon-32\";a:5:{s:4:\"file\";s:24:\"favicon-consis-32x32.png\";s:5:\"width\";i:32;s:6:\"height\";i:32;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:1479;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}"
+            },
+            {
+                "meta_id": "10962",
+                "post_id": "980",
+                "meta_key": "_wp_attachment_context",
+                "meta_value": "site-icon"
             }
         ],
         "terms": [
@@ -29903,7 +29946,7 @@
             ],
             "array_version": 3
         },
-        "site_icon": "0",
+        "site_icon": "980",
         "tag_base": "",
         "theme_mods_consis": {
             "nav_menu_locations": {
@@ -29981,6 +30024,9 @@
         "widget_tag_cloud": {
             "_multiwidget": 1
         },
-        "widget_text": []
+        "widget_text": [],
+        "widget_wp_mailjet_form_builder_widget": {
+            "_multiwidget": 1
+        }
     }
 }

@@ -231,7 +231,8 @@ final class Snapshot {
 			return true;
 		}
 		if ( str_starts_with( $name, 'consis_' ) ) {
-			return ! str_starts_with( $name, 'consis_sync_' );
+			// consis_mail_*: destinatarios y claves de Mailjet, propios de cada entorno (no van a git).
+			return ! str_starts_with( $name, 'consis_sync_' ) && ! str_starts_with( $name, 'consis_mail_' );
 		}
 		if ( str_starts_with( $name, 'elementor_' ) ) {
 			foreach ( self::ELEMENTOR_EXCLUDED as $pattern ) {
